@@ -159,7 +159,7 @@ function StatsCard({ stats, isDemo }) {
         <div className="stats-card__divider" />
         <div className="stats-card__metric stats-card__metric--wide">
           <div className="stats-card__num stats-card__num--money">
-            {hasRange ? `${fmtUSD(stats.savingsMin)}–${fmtUSD(stats.savingsMax)}` : '—'}
+            {hasRange ? (stats.savingsMin === stats.savingsMax ? fmtUSD(stats.savingsMin) : `${fmtUSD(stats.savingsMin)}–${fmtUSD(stats.savingsMax)}`) : '—'}
           </div>
           <div className="stats-card__lbl">disputable amount</div>
         </div>
