@@ -1,0 +1,193 @@
+.share-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 1000;
+  animation: fadeIn 200ms ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.share-modal__panel {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+  padding: 28px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: panelIn 280ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes panelIn {
+  from { transform: translateY(20px) scale(0.96); opacity: 0; }
+  to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.share-modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--slate-500);
+  transition: all 120ms ease;
+}
+.share-modal__close:hover {
+  background: var(--slate-100);
+  color: var(--slate-900);
+}
+
+.share-modal__header {
+  margin-bottom: 20px;
+  padding-right: 32px;
+}
+
+.share-modal__title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--slate-900);
+  margin: 0 0 4px;
+  letter-spacing: -0.01em;
+}
+
+.share-modal__sub {
+  font-size: 13.5px;
+  color: var(--slate-500);
+  margin: 0;
+}
+
+/* ---- Preview canvas ---- */
+.share-preview {
+  display: grid;
+  place-items: center;
+  background: var(--slate-50);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.share-canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.share-preview--square .share-canvas { aspect-ratio: 1 / 1; max-width: 360px; }
+.share-preview--landscape .share-canvas { aspect-ratio: 1200 / 630; max-width: 460px; }
+
+/* ---- Format toggle ---- */
+.share-format-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.share-format-toggle__opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--white);
+  border: 1.5px solid var(--slate-200);
+  color: var(--slate-700);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all 140ms ease;
+  cursor: pointer;
+}
+
+.share-format-toggle__opt:hover {
+  border-color: var(--slate-300);
+  background: var(--slate-50);
+}
+
+.share-format-toggle__opt.is-active {
+  border-color: var(--blue-700);
+  background: var(--blue-50);
+  color: var(--blue-700);
+}
+
+.ratio-hint {
+  font-size: 11px;
+  color: var(--slate-500);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.share-format-toggle__opt.is-active .ratio-hint {
+  color: var(--blue-700);
+  opacity: 0.8;
+}
+
+.ratio-icon {
+  display: inline-block;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  margin-bottom: 4px;
+  opacity: 0.65;
+}
+.ratio-icon--square { width: 22px; height: 22px; }
+.ratio-icon--landscape { width: 28px; height: 16px; }
+
+/* ---- Action buttons ---- */
+.share-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.share-btn {
+  flex: 1;
+  padding: 11px 14px;
+  border-radius: var(--radius);
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  color: var(--slate-700);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all 120ms ease;
+}
+.share-btn:hover { background: var(--slate-50); border-color: var(--slate-300); color: var(--slate-900); }
+
+.share-btn--primary {
+  background: var(--blue-700);
+  border-color: var(--blue-700);
+  color: white;
+}
+.share-btn--primary:hover {
+  background: var(--navy-800);
+  border-color: var(--navy-800);
+  color: white;
+}
+
+.share-tip {
+  font-size: 11.5px;
+  color: var(--slate-500);
+  text-align: center;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .share-modal__panel { padding: 22px; }
+  .share-actions { flex-direction: column; }
+  .share-btn { flex: none; }
+}

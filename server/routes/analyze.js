@@ -1,0 +1,149 @@
+import express from 'express';
+import { SYSTEM_PROMPT, buildUserMessage } from '../lib/prompt.js';
+import { getClient } from '../lib/claude.js';
+import { DEMO_ANALYSIS } from '../lib/demoFixture.js';
+import * as store from '../lib/store.js';
+import { parseStats } from '../lib/parseStats.js';
+
+const router = express.Router();
+
+const MODEL = 'claude-sonnet-4-5';
+const MAX_TOKENS = 8192;
+const MAX_BILL_CHARS = 60_000; // hard cap on input so a malicious upload can't cost us $$$
+
+// Demo-mode tuning: chunk the canned response so it streams realistically
+const DEMO_CHUNK_SIZE = 14;       // chars per chunk
+const DEMO_CHUNK_DELAY_MS = 18;   // ms between chunks (~50 chars/sec, feels alive)
+
+function sse(res, event, data) {
+  res.write(`event: ${event}\n`);
+  res.write(`data: ${JSON.stringify(data)}\n\n`);
+}
+
+/**
+ * Stream the canned demo analysis with realistic chunking.
+ */
+async function streamDemo(res, abortedRef) {
+  const text = DEMO_ANALYSIS;
+  for (let i = 0; i < text.length && !abortedRef.aborted; i += DEMO_CHUNK_SIZE) {
+    const chunk = text.slice(i, i + DEMO_CHUNK_SIZE);
+    sse(res, 'delta', { text: chunk });
+    await new Promise(r => setTimeout(r, DEMO_CHUNK_DELAY_MS));
+  }
+  if (!abortedRef.aborted) {
+    sse(res, 'done', {
+      stopReason: 'end_turn',
+      usage: { input_tokens: 0, output_tokens: 0 },
+      demo: true,
+    });
+  }
+}
+
+router.post('/analyze', express.json({ limit: '1mb' }), async (req, res) => {
+  const billText = (req.body?.text || '').trim();
+
+  if (!billText || billText.length < 20) {
+    return res.status(400).json({
+      error: 'Missing or too-short bill text. Send the extracted text in the "text" field.',
+    });
+  }
+
+  if (billText.length > MAX_BILL_CHARS) {
+    return res.status(413).json({
+      error: `Bill text too long (${billText.length} chars). Max ${MAX_BILL_CHARS}.`,
+    });
+  }
+
+  // ---- SSE setup ----
+  res.setHeader('Content-Type', 'text/event-stream');
+  res.setHeader('Cache-Control', 'no-cache, no-transform');
+  res.setHeader('Connection', 'keep-alive');
+  res.setHeader('X-Accel-Buffering', 'no');
+  res.flushHeaders?.();
+
+  // Issue an analysis ID for this request. The frontend uses this to track
+  // payment state through the Stripe redirect cycle.
+  const analysisId = store.newId();
+  await store.create(analysisId);
+  sse(res, 'analysis_id', { analysisId });
+
+  const abortedRef = { aborted: false };
+  res.on('close', () => {
+    if (!res.writableEnded) abortedRef.aborted = true;
+  });
+
+  const client = getClient();
+
+  // ---- Demo mode (no key configured) ----
+  if (!client) {
+    sse(res, 'mode', { demo: true });
+    try {
+      await streamDemo(res, abortedRef);
+      // Save demo stats so the counter populates during testing
+      try {
+        const stats = parseStats(DEMO_ANALYSIS);
+        await store.setSavings(analysisId, stats);
+      } catch (e) {
+        console.error('[analyze:demo] setSavings failed:', e.message);
+      }
+    } catch (err) {
+      console.error('[analyze:demo] error:', err);
+      if (!res.writableEnded) sse(res, 'error', { error: err.message });
+    } finally {
+      if (!res.writableEnded) res.end();
+    }
+    return;
+  }
+
+  // ---- Live mode (real Claude call) ----
+  sse(res, 'mode', { demo: false });
+
+  let accumulated = '';
+  try {
+    const stream = await client.messages.stream({
+      model: MODEL,
+      max_tokens: MAX_TOKENS,
+      system: SYSTEM_PROMPT,
+      messages: [{ role: 'user', content: buildUserMessage(billText) }],
+    });
+
+    for await (const event of stream) {
+      if (abortedRef.aborted) break;
+      if (
+        event.type === 'content_block_delta' &&
+        event.delta?.type === 'text_delta'
+      ) {
+        const chunk = event.delta.text;
+        accumulated += chunk;
+        sse(res, 'delta', { text: chunk });
+      }
+    }
+
+    if (!abortedRef.aborted) {
+      const final = await stream.finalMessage();
+
+      // Persist savings stats so the eventual paid-row update has them.
+      // Errors here are non-fatal — the stream succeeds either way.
+      try {
+        const stats = parseStats(accumulated);
+        await store.setSavings(analysisId, stats);
+      } catch (e) {
+        console.error('[analyze] setSavings failed:', e.message);
+      }
+
+      sse(res, 'done', {
+        stopReason: final.stop_reason,
+        usage: final.usage,
+      });
+    }
+  } catch (err) {
+    console.error('[analyze] error:', err);
+    if (!res.writableEnded) {
+      sse(res, 'error', { error: err?.message || 'Analysis failed. Please try again.' });
+    }
+  } finally {
+    if (!res.writableEnded) res.end();
+  }
+});
+
+export default router;
