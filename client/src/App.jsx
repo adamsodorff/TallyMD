@@ -187,7 +187,7 @@ function App() {
     const form = new FormData()
     form.append('file', file)
 
-    let extractedText
+    let analyzePayload  // { text } for PDFs, { image: { mediaType, dataB64 } } for images
     try {
       setTimeout(() => {
         setStage(prev => (prev === STAGES.UPLOADING ? STAGES.EXTRACTING : prev))
@@ -196,7 +196,12 @@ function App() {
       const res = await fetch(API_BASE + '/api/extract', { method: 'POST', body: form })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || `Extraction failed (${res.status})`)
-      extractedText = data.text
+
+      if (data.kind === 'image') {
+        analyzePayload = { image: { mediaType: data.mediaType, dataB64: data.dataB64 } }
+      } else {
+        analyzePayload = { text: data.text }
+      }
     } catch (err) {
       setError(err.message || 'Could not read your bill.')
       setStage(STAGES.ERROR)
@@ -209,7 +214,7 @@ function App() {
 
     try {
       await streamSSE(API_BASE + '/api/analyze',
-        { text: extractedText },
+        analyzePayload,
         {
           onAnalysisId: (m) => setAnalysisId(m.analysisId),
           onMode: (m) => setIsDemo(Boolean(m.demo)),

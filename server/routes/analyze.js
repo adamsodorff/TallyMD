@@ -1,5 +1,5 @@
 import express from 'express';
-import { SYSTEM_PROMPT, buildUserMessage } from '../lib/prompt.js';
+import { SYSTEM_PROMPT, buildUserMessage, buildUserMessageForImage } from '../lib/prompt.js';
 import { getClient } from '../lib/claude.js';
 import { DEMO_ANALYSIS } from '../lib/demoFixture.js';
 import * as store from '../lib/store.js';
@@ -39,16 +39,27 @@ async function streamDemo(res, abortedRef) {
   }
 }
 
-router.post('/analyze', express.json({ limit: '1mb' }), async (req, res) => {
+router.post('/analyze', express.json({ limit: '15mb' }), async (req, res) => {
   const billText = (req.body?.text || '').trim();
+  const billImage = req.body?.image; // { mediaType, dataB64 } or undefined
 
-  if (!billText || billText.length < 20) {
+  // Validate input — must have either text OR an image, not both, not neither.
+  const hasText = billText.length > 0;
+  const hasImage = billImage && billImage.mediaType && billImage.dataB64;
+
+  if (!hasText && !hasImage) {
     return res.status(400).json({
-      error: 'Missing or too-short bill text. Send the extracted text in the "text" field.',
+      error: 'Missing bill data. Send either { text } or { image: { mediaType, dataB64 } }.',
     });
   }
 
-  if (billText.length > MAX_BILL_CHARS) {
+  if (hasText && hasText < 20 && !hasImage) {
+    return res.status(400).json({
+      error: 'Bill text too short. Send the extracted text in the "text" field.',
+    });
+  }
+
+  if (hasText && billText.length > MAX_BILL_CHARS) {
     return res.status(413).json({
       error: `Bill text too long (${billText.length} chars). Max ${MAX_BILL_CHARS}.`,
     });
@@ -104,7 +115,12 @@ router.post('/analyze', express.json({ limit: '1mb' }), async (req, res) => {
       model: MODEL,
       max_tokens: MAX_TOKENS,
       system: SYSTEM_PROMPT,
-      messages: [{ role: 'user', content: buildUserMessage(billText) }],
+      messages: [{
+        role: 'user',
+        content: hasImage
+          ? buildUserMessageForImage(billImage)
+          : buildUserMessage(billText),
+      }],
     });
 
     for await (const event of stream) {

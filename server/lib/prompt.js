@@ -76,3 +76,24 @@ export function buildUserMessage(billText) {
 ${billText}
 --- END BILL ---`;
 }
+
+/**
+ * Builds a user message for an IMAGE bill — uses Claude's native vision.
+ * Returns the structured `content` array (image block + instruction text).
+ */
+export function buildUserMessageForImage({ mediaType, dataB64 }) {
+  return [
+    {
+      type: 'image',
+      source: {
+        type: 'base64',
+        media_type: mediaType,
+        data: dataB64,
+      },
+    },
+    {
+      type: 'text',
+      text: `The image above is a medical bill. Read every charge, CPT code, line item, and dollar amount visible in the image, then produce the 5-step analysis exactly as instructed. If any text is unclear or partially obscured, note that explicitly in your analysis rather than inventing details.`,
+    },
+  ];
+}

@@ -1,8 +1,8 @@
 import { useState, useCallback, useRef } from 'react'
 import './FileUpload.css'
 
-const ACCEPTED_TYPES = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp']
-const ACCEPTED_EXT = '.pdf,.png,.jpg,.jpeg,.webp'
+const ACCEPTED_TYPES = ['application/pdf', 'image/png', 'image/jpeg', 'image/jpg', 'image/gif', 'image/webp', 'image/heic', 'image/heif']
+const ACCEPTED_EXT = '.pdf,.png,.jpg,.jpeg,.gif,.webp,.heic,.heif'
 const MAX_SIZE_MB = 10
 
 function formatBytes(bytes) {
@@ -20,7 +20,9 @@ export default function FileUpload({ onAnalyze, disabled = false }) {
   const validateAndSet = useCallback((f) => {
     setError('')
     if (!f) return
-    if (!ACCEPTED_TYPES.includes(f.type)) {
+    // Some browsers (Safari) don't set MIME type for HEIC; fall back to extension check
+    const extOk = /\.(pdf|png|jpe?g|gif|webp|heic|heif)$/i.test(f.name || '')
+    if (!ACCEPTED_TYPES.includes(f.type) && !extOk) {
       setError('Unsupported file type. Please upload a PDF or image.')
       return
     }
