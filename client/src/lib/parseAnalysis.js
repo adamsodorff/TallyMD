@@ -68,15 +68,32 @@ export function extractStats(sections) {
   const warningCount = (allText.match(/⚠️/g) || []).length
   const fairCount = (allText.match(/✅/g) || []).length
 
-  // Pull the first $X–$Y or $X-$Y range from the savings section.
-  // Matches en-dash, em-dash, and ASCII hyphen.
+  // Pull savings amount: try range first, then single-number fallbacks.
   let savingsMin = null
   let savingsMax = null
-  const rangeRe = /\$\s*([\d,]+(?:\.\d+)?)\s*[–—-]\s*\$\s*([\d,]+(?:\.\d+)?)/
-  const m = (sections.savings || '').match(rangeRe)
+  const savingsText = sections.savings || ''
+  const rangeRe = /\$\s*([\d,]+(?:\.\d+)?)\s*[–—\-]\s*\$\s*([\d,]+(?:\.\d+)?)/
+  const m = savingsText.match(rangeRe)
   if (m) {
     savingsMin = parseFloat(m[1].replace(/,/g, ''))
     savingsMax = parseFloat(m[2].replace(/,/g, ''))
+  } else {
+    // Try labeled single-number: "disputable: $X" / "savings: $X"
+    const labelRe = /(?:disputable|savings|disputed|recoverable)[^$\n]{0,40}\$\s*([\d,]+(?:\.\d+)?)/i
+    const lm = savingsText.match(labelRe)
+    if (lm) {
+      const val = parseFloat(lm[1].replace(/,/g, ''))
+      savingsMin = val
+      savingsMax = val
+    } else {
+      // 2nd dollar amount in savings section (1st is usually bill total)
+      const allDollars = [...savingsText.matchAll(/\$\s*([\d,]+(?:\.\d+)?)/g)]
+      if (allDollars.length >= 2) {
+        const val = parseFloat(allDollars[1][1].replace(/,/g, ''))
+        savingsMin = val
+        savingsMax = val
+      }
+    }
   }
 
   // Pull bill total from summary if present.
