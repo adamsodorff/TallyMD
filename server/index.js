@@ -25,7 +25,26 @@ console.log('[debug] env check —',
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-app.use(cors({ origin: process.env.APP_URL || 'http://localhost:5173' }));
+// CORS — allow Vercel deployments + localhost dev
+app.use(cors({
+  origin: (origin, cb) => {
+    // Allow no-origin (curl, server-to-server)
+    if (!origin) return cb(null, true);
+    // Allow listed origins
+    const allowed = [
+      'http://localhost:5173',
+      'http://localhost:5174',
+      process.env.APP_URL,
+    ].filter(Boolean);
+    if (allowed.includes(origin)) return cb(null, true);
+    // Allow any *.vercel.app domain (production + preview deployments)
+    try {
+      if (/\.vercel\.app$/.test(new URL(origin).hostname)) return cb(null, true);
+    } catch {}
+    return cb(new Error(`CORS blocked origin: ${origin}`));
+  },
+  credentials: true,
+}));
 
 // CRITICAL: Stripe webhook must use raw body parsing for signature verification.
 // This MUST be mounted BEFORE express.json().
