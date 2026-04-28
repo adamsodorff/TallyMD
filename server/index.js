@@ -9,7 +9,18 @@ import checkoutRouter, { webhookHandler } from './routes/checkout.js';
 import statsRouter from './routes/stats.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-dotenv.config({ path: path.join(__dirname, '.env') });
+// Load .env file if it exists locally; on Railway, env vars come from the platform directly
+import fs from 'node:fs';
+const envPath = path.join(__dirname, '.env');
+if (fs.existsSync(envPath)) {
+  dotenv.config({ path: envPath });
+}
+console.log('[debug] env check —',
+  'ANTHROPIC:', !!process.env.ANTHROPIC_API_KEY,
+  'STRIPE:', !!process.env.STRIPE_SECRET_KEY,
+  'SUPABASE_URL:', !!process.env.SUPABASE_URL,
+  'SUPABASE_SERVICE_KEY:', !!process.env.SUPABASE_SERVICE_KEY,
+);
 
 const app = express();
 const PORT = process.env.PORT || 3001;
