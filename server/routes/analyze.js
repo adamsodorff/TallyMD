@@ -39,7 +39,7 @@ async function streamDemo(res, abortedRef) {
   }
 }
 
-router.post('/analyze', express.json({ limit: '15mb' }), async (req, res) => {
+router.post('/analyze', express.json({ limit: '25mb' }), async (req, res) => {
   const billText = (req.body?.text || '').trim();
   const billImage = req.body?.image; // { mediaType, dataB64 } or undefined
 

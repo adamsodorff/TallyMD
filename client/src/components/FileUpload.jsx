@@ -3,7 +3,7 @@ import './FileUpload.css'
 
 const ACCEPTED_TYPES = ['application/pdf', 'image/png', 'image/jpeg', 'image/jpg', 'image/gif', 'image/webp', 'image/heic', 'image/heif']
 const ACCEPTED_EXT = '.pdf,.png,.jpg,.jpeg,.gif,.webp,.heic,.heif'
-const MAX_SIZE_MB = 10
+const MAX_SIZE_MB = 6
 
 function formatBytes(bytes) {
   if (bytes < 1024) return `${bytes} B`

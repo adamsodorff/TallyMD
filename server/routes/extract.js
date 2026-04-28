@@ -7,7 +7,7 @@ const router = express.Router();
 // In-memory upload, 10 MB limit
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 10 * 1024 * 1024 },
+  limits: { fileSize: 6 * 1024 * 1024 },
 });
 
 const ACCEPTED_PDF = ['application/pdf'];
