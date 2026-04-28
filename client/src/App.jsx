@@ -15,6 +15,8 @@ import { streamSSE } from './lib/sse'
 import './App.css'
 import './components/Landing.css'
 
+const API_BASE = import.meta.env.VITE_API_URL || ''
+
 const STAGES = {
   IDLE: 'idle',
   UPLOADING: 'uploading',
@@ -58,12 +60,12 @@ function App() {
 
   // ---- On mount: handle Stripe redirect return + load stats ----
   useEffect(() => {
-    fetch('/api/health')
+    fetch(API_BASE + '/api/health')
       .then(r => r.json())
       .then(() => setApiOk(true))
       .catch(() => setApiOk(false))
 
-    fetch('/api/stats')
+    fetch(API_BASE + '/api/stats')
       .then(r => r.json())
       .then(setStats)
       .catch(() => {})
@@ -106,7 +108,7 @@ function App() {
 
   const verifyPayment = async (id, sessionId) => {
     try {
-      const res = await fetch('/api/checkout/verify', {
+      const res = await fetch(API_BASE + '/api/checkout/verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ analysisId: id, sessionId }),
@@ -146,7 +148,7 @@ function App() {
     setUnlocking(true)
 
     try {
-      const res = await fetch('/api/checkout', {
+      const res = await fetch(API_BASE + '/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ analysisId }),
@@ -191,7 +193,7 @@ function App() {
         setStage(prev => (prev === STAGES.UPLOADING ? STAGES.EXTRACTING : prev))
       }, 250)
 
-      const res = await fetch('/api/extract', { method: 'POST', body: form })
+      const res = await fetch(API_BASE + '/api/extract', { method: 'POST', body: form })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || `Extraction failed (${res.status})`)
       extractedText = data.text
@@ -206,8 +208,7 @@ function App() {
     abortRef.current = ctrl
 
     try {
-      await streamSSE(
-        '/api/analyze',
+      await streamSSE(API_BASE + '/api/analyze',
         { text: extractedText },
         {
           onAnalysisId: (m) => setAnalysisId(m.analysisId),
