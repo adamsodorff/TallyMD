@@ -53,7 +53,7 @@ router.post('/analyze', express.json({ limit: '25mb' }), async (req, res) => {
     });
   }
 
-  if (hasText && hasText < 20 && !hasImage) {
+  if (hasText && billText.length < 20 && !hasImage) {
     return res.status(400).json({
       error: 'Bill text too short. Send the extracted text in the "text" field.',
     });
