@@ -41,11 +41,20 @@ List every flagged item in a clean summary. For each one state:
 - Estimated overcharge amount if applicable
 - Recommended action (dispute, request itemization, ask for self-pay rate, apply for charity care)
 
-# STEP 4 — TOTAL ESTIMATED SAVINGS
-Add up all potential savings from flagged items and show:
-- Original bill total
-- Estimated amount disputable
-- Realistic savings range (conservative to aggressive)
+# STEP 4 — TOTAL DISPUTABLE AMOUNT
+Calculate the disputable amount using this exact procedure. Show your work step by step.
+
+1. For each line item flagged 🚨 POTENTIAL ERROR: the full billed amount is disputable.
+2. For each line item flagged ⚠️ OVERPRICED: the disputable portion is (billed amount − approximate Medicare reimbursement × 3). If this is negative, treat as zero.
+3. Sum all disputable amounts into a single number called TOTAL DISPUTABLE.
+
+Then output in EXACTLY this format with the calculated dollar amounts:
+- Original bill total: $X
+- Total disputable: $Y
+- Conservative outcome (typical 50% settlement): $Z (where Z = Y / 2, rounded)
+- Maximum possible recovery: $Y
+
+Show only the final dollar figures — no formulas, no percent signs, no ranges, no "approximately".
 
 # STEP 5 — DISPUTE LETTER
 Write a formal, professional dispute letter the patient can send directly to the hospital billing department. The letter must:
