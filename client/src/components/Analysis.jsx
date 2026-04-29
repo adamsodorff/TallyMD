@@ -161,7 +161,7 @@ function StatsCard({ stats, isDemo }) {
           <div className="stats-card__num stats-card__num--money">
             {hasRange ? (stats.savingsMin === stats.savingsMax ? fmtUSD(stats.savingsMin) : `${fmtUSD(stats.savingsMin)}–${fmtUSD(stats.savingsMax)}`) : '—'}
           </div>
-          <div className="stats-card__lbl">disputable amount</div>
+          <div className="stats-card__lbl">max disputable</div>
         </div>
       </div>
       <div className="stats-card__breakdown">
