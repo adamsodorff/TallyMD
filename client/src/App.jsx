@@ -336,7 +336,7 @@ function App() {
                   : '60s'}
               </span>
               <span className="trust-item__label">
-                {stats && stats.totalSavings > 0 ? 'saved across all bills' : 'analysis time'}
+                {stats && stats.totalSavings > 0 ? 'identified for dispute' : 'analysis time'}
               </span>
             </div>
             <div className="trust-item">
@@ -344,8 +344,8 @@ function App() {
               <span className="trust-item__label">flat, no surprises</span>
             </div>
             <div className="trust-item">
-              <span className="trust-item__num">$0</span>
-              <span className="trust-item__label">stored — ever</span>
+              <span className="trust-item__num">0</span>
+              <span className="trust-item__label">files stored — ever</span>
             </div>
           </div>
         )}
