@@ -299,7 +299,7 @@ function App() {
               </div>
             )}
             <h1 className="app__title">
-              The 60-second second opinion <br/>on your medical bill.
+              Fight back against <br/>medical bill overcharges.
             </h1>
             <p className="app__lede">
               Upload a bill. We'll find the errors, flag the overcharges, and draft your dispute letter — ready to send to the hospital. <strong>$39 flat. Refund if savings under $50.</strong>
