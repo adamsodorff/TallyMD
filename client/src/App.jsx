@@ -246,9 +246,12 @@ function App() {
       <header className="app__header">
         <div className="app__brand">
           <div className="app__logo">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-              <polyline points="22 4 12 14.01 9 11.01" />
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" strokeLinecap="round">
+              <line x1="4"  y1="3" x2="4"  y2="23" stroke="#0d1f3c" strokeWidth="2.5"/>
+              <line x1="10" y1="3" x2="10" y2="23" stroke="#0d1f3c" strokeWidth="2.5"/>
+              <line x1="16" y1="3" x2="16" y2="23" stroke="#0d1f3c" strokeWidth="2.5"/>
+              <line x1="22" y1="3" x2="22" y2="23" stroke="#0d1f3c" strokeWidth="2.5"/>
+              <line x1="1.5" y1="25.5" x2="24.5" y2="0.5" stroke="#52C97A" strokeWidth="2.5"/>
             </svg>
           </div>
           <span className="app__brand-name">TallyMD</span>
