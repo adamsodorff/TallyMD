@@ -114,6 +114,7 @@ router.post('/analyze', express.json({ limit: '25mb' }), async (req, res) => {
     const stream = await client.messages.stream({
       model: MODEL,
       max_tokens: MAX_TOKENS,
+      temperature: 0,
       system: SYSTEM_PROMPT,
       messages: [{
         role: 'user',
