@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import FileUpload from './components/FileUpload'
 import AnalysisStatus from './components/AnalysisStatus'
 import Analysis from './components/Analysis'
@@ -366,6 +367,7 @@ function App() {
       </main>
 
       {showHero && <Footer />}
+      <Analytics />
     </div>
   )
 }
