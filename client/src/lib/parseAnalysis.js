@@ -72,19 +72,20 @@ export function extractStats(sections) {
   let savingsMin = null
   let savingsMax = null
   const savingsText = sections.savings || ''
-  const rangeRe = /\$\s*([\d,]+(?:\.\d+)?)\s*[–—\-]\s*\$\s*([\d,]+(?:\.\d+)?)/
-  const m = savingsText.match(rangeRe)
-  if (m) {
-    savingsMin = parseFloat(m[1].replace(/,/g, ''))
-    savingsMax = parseFloat(m[2].replace(/,/g, ''))
+  // HIGHEST PRIORITY: labeled "Maximum disputable: $X". Must run before range
+  // matching because the model may show its work with "$X − $Y" arithmetic.
+  const labelRe = /(?:maximum\s+disputable|total\s+disputable|disputable\s+amount|disputable|recoverable)[\s:*]*\$\s*([\d,]+(?:\.\d+)?)/i
+  const lm = savingsText.match(labelRe)
+  if (lm) {
+    const val = parseFloat(lm[1].replace(/,/g, ''))
+    savingsMin = val
+    savingsMax = val
   } else {
-    // Try labeled single-number: "disputable: $X" / "savings: $X"
-    const labelRe = /(?:disputable|savings|disputed|recoverable)[^$\n]{0,40}\$\s*([\d,]+(?:\.\d+)?)/i
-    const lm = savingsText.match(labelRe)
-    if (lm) {
-      const val = parseFloat(lm[1].replace(/,/g, ''))
-      savingsMin = val
-      savingsMax = val
+    const rangeRe = /\$\s*([\d,]+(?:\.\d+)?)\s*[–—\-]\s*\$\s*([\d,]+(?:\.\d+)?)/
+    const m = savingsText.match(rangeRe)
+    if (m) {
+      savingsMin = parseFloat(m[1].replace(/,/g, ''))
+      savingsMax = parseFloat(m[2].replace(/,/g, ''))
     } else {
       // 2nd dollar amount in savings section (1st is usually bill total)
       const allDollars = [...savingsText.matchAll(/\$\s*([\d,]+(?:\.\d+)?)/g)]

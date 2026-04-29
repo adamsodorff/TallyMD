@@ -14,20 +14,22 @@ export function parseStats(text) {
   let savings_min = null, savings_max = null;
   if (step4Match) {
     const step4 = step4Match[0];
-    // Try 1: explicit range like "$1,200 - $5,700"
-    const rangeRe = /\$\s*([\d,]+(?:\.\d+)?)\s*[–—\-]\s*\$\s*([\d,]+(?:\.\d+)?)/;
-    const m = step4.match(rangeRe);
-    if (m) {
-      savings_min = parseFloat(m[1].replace(/,/g, ''));
-      savings_max = parseFloat(m[2].replace(/,/g, ''));
+    // Try 1 (HIGHEST PRIORITY): labeled "Maximum disputable: $X" or similar
+    // This must come BEFORE range-matching because the model may show its work
+    // with arithmetic like "$2,632 − $1,200" that would falsely match a range.
+    const labelRe = /(?:maximum\s+disputable|total\s+disputable|disputable\s+amount|disputable|recoverable)[\s:*]*\$\s*([\d,]+(?:\.\d+)?)/i;
+    const lm = step4.match(labelRe);
+    if (lm) {
+      const val = parseFloat(lm[1].replace(/,/g, ''));
+      savings_min = val;
+      savings_max = val;
     } else {
-      // Try 2: "disputable" label followed by single dollar amount
-      const labelRe = /(?:disputable|savings|disputed|recoverable)[^$\n]{0,40}\$\s*([\d,]+(?:\.\d+)?)/i;
-      const lm = step4.match(labelRe);
-      if (lm) {
-        const val = parseFloat(lm[1].replace(/,/g, ''));
-        savings_min = val;
-        savings_max = val;
+      // Try 2: explicit range like "$1,200 - $5,700"
+      const rangeRe = /\$\s*([\d,]+(?:\.\d+)?)\s*[–—\-]\s*\$\s*([\d,]+(?:\.\d+)?)/;
+      const m = step4.match(rangeRe);
+      if (m) {
+        savings_min = parseFloat(m[1].replace(/,/g, ''));
+        savings_max = parseFloat(m[2].replace(/,/g, ''));
       } else {
         // Try 3: 2nd dollar amount in STEP 4 (first is usually bill total)
         const allDollars = [...step4.matchAll(/\$\s*([\d,]+(?:\.\d+)?)/g)];
