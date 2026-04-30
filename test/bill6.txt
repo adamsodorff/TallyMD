@@ -1,0 +1,35 @@
+BLUEFIELD IMAGING ASSOCIATES, P.C.
+Outpatient Radiology · 9921 Vista Park Dr · Charlotte NC 28269
+Billing: (704) 555-0144 · bluefieldimaging.com/billing
+
+PATIENT BILLING STATEMENT
+
+Patient: VARGAS-LIN, ELENORA M    Account: BFI-2024-118-9912
+DOB: 09/27/1972                   Statement: 11/18/2024
+Service Dates: 10/22/2024 - 10/22/2024    Due: 12/18/2024
+Insurance: Cigna Open Access Plus    ID: U883441290
+Referring MD: Patel, Sanjay MD (NPI 1772841033)
+
+Date       CPT     Mod   Description                                    Charge
+10/22/24   74181   26    MRI abdomen w/o contrast - prof component      $612.00
+10/22/24   74181   TC    MRI abdomen w/o contrast - tech component      $1,488.00
+10/22/24   76700   26    Ultrasound abdomen complete - prof component   $184.00
+10/22/24   76700   26    Ultrasound abdomen complete - prof component   $184.00
+10/22/24   76700   TC    Ultrasound abdomen complete - tech component   $412.00
+10/22/24   Q9967   --    LOCM 300-399 mg/ml iodine, per ml (50ml)       $148.00
+10/22/24   96374   --    IV push, single drug (contrast)                $98.00
+
+Subtotal $3,078.00
+
+Insurance Adjudication                              Amount
+Total Billed                                        $3,078.00
+Cigna Allowed Amount                                $1,684.42
+Cigna Paid (after deductible)                       $1,231.18
+Contractual Adjustment                              -$1,393.58
+Patient Deductible Applied                          $285.00
+Patient Coinsurance (20%)                           $168.42
+Patient Responsibility - TOTAL                      $453.42
+
+Notice: Statement reflects services rendered and current insurance adjudication. If you believe charges are incorrect, contact billing within 30 days. Prior balance: $0.00. Payments received since last statement: $0.00.
+
+AMOUNT DUE: $453.42 Due by 12/18/2024

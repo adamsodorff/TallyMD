@@ -240,7 +240,11 @@ export function Footer() {
         <p className="landing-footer__legal">
           TallyMD is an educational tool, not legal or medical advice. Medicare reimbursement rates are estimates based on the CMS fee schedule and may vary by year, locality, and modifier. Always review your dispute letter and verify charges against your bill before sending. We are not affiliated with any hospital or insurance provider.
         </p>
-        <p className="landing-footer__copy">© {year} TallyMD</p>
+        <p className="landing-footer__copy">
+          <span>© {year} TallyMD</span>
+          <span style={{margin: '0 10px', opacity: 0.4}}>·</span>
+          <a href="/privacy" style={{color: 'inherit', textDecoration: 'underline'}}>Privacy Policy</a>
+        </p>
       </div>
     </footer>
   )
