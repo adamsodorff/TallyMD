@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Analytics } from '@vercel/analytics/react'
 import FileUpload from './components/FileUpload'
 import Privacy from './pages/Privacy'
+import Terms from './pages/Terms'
 import AnalysisStatus from './components/AnalysisStatus'
 import Analysis from './components/Analysis'
 import {
@@ -46,6 +47,9 @@ function App() {
   // Simple URL routing: render Privacy page when path is /privacy
   if (typeof window !== 'undefined' && window.location.pathname === '/privacy') {
     return <Privacy />;
+  }
+  if (typeof window !== 'undefined' && window.location.pathname === '/terms') {
+    return <Terms />;
   }
 
   const [apiOk, setApiOk] = useState(null)

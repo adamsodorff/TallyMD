@@ -244,6 +244,8 @@ export function Footer() {
           <span>© {year} TallyMD</span>
           <span style={{margin: '0 10px', opacity: 0.4}}>·</span>
           <a href="/privacy" style={{color: 'inherit', textDecoration: 'underline'}}>Privacy Policy</a>
+          <span style={{margin: '0 10px', opacity: 0.4}}>·</span>
+          <a href="/terms" style={{color: 'inherit', textDecoration: 'underline'}}>Terms</a>
         </p>
       </div>
     </footer>
