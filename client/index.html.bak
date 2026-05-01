@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <title>TallyMD — Fight back against medical bill overcharges</title>
+    <meta name="description" content="Upload your medical bill. We'll find the errors, flag the overcharges, and draft your dispute letter — ready to send. $39 flat. Refund if savings under $50." />
+
+    <!-- Open Graph (iMessage, Facebook, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tallymd.com/" />
+    <meta property="og:title" content="TallyMD — The 60-second second opinion on your medical bill" />
+    <meta property="og:description" content="Upload your medical bill. We'll find the errors, flag the overcharges, and draft your dispute letter — ready to send. $39 flat. Refund if savings under $50." />
+    <meta property="og:site_name" content="TallyMD" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="TallyMD — The 60-second second opinion on your medical bill" />
+    <meta name="twitter:description" content="$39 to audit your medical bill. Refund if we find under $50 in errors." />
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://tallymd.com/" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

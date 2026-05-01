@@ -1,22 +1,25 @@
 import { useEffect, useRef, useState } from 'react'
 import { Analytics } from '@vercel/analytics/react'
-import FileUpload from './components/FileUpload'
 import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
 import AnalysisStatus from './components/AnalysisStatus'
 import Analysis from './components/Analysis'
 import {
-  HowItWorks,
-  WhatWeCatch,
-  Comparison,
-  PrivacyGuarantee,
-  FAQ,
-  SecondaryCTA,
-  Footer,
-} from './components/Landing'
+  NavV3,
+  HeroV3,
+  LedgerV3,
+  WhatWeLookForV3,
+  HowItWorksV3,
+  AuditInDetailV3,
+  WhereWeFitV3,
+  WhatWeDontDoV3,
+  FAQV3,
+  PricingV3,
+  FooterV3,
+} from './components/LandingV3'
 import { streamSSE } from './lib/sse'
 import './App.css'
-import './components/Landing.css'
+import './components/LandingV3.css'
 
 const API_BASE = import.meta.env.VITE_API_URL || ''
 
@@ -43,16 +46,24 @@ function clearAnalysis(id) {
   try { sessionStorage.removeItem(`tally:${id}`) } catch {}
 }
 
+// File constraints — must match server/routes/extract.js
+const MAX_FILE_BYTES = 6 * 1024 * 1024
+const ACCEPTED_TYPES = [
+  'application/pdf',
+  'image/png', 'image/jpeg', 'image/gif', 'image/webp',
+  'image/heic', 'image/heif',
+]
+const ACCEPT_ATTR = ACCEPTED_TYPES.join(',')
+
 function App() {
-  // Simple URL routing: render Privacy page when path is /privacy
+  // Simple URL routing: render Privacy/Terms when path matches
   if (typeof window !== 'undefined' && window.location.pathname === '/privacy') {
-    return <Privacy />;
+    return <Privacy />
   }
   if (typeof window !== 'undefined' && window.location.pathname === '/terms') {
-    return <Terms />;
+    return <Terms />
   }
 
-  const [apiOk, setApiOk] = useState(null)
   const [stage, setStage] = useState(STAGES.IDLE)
   const [analysisText, setAnalysisText] = useState('')
   const [analysisId, setAnalysisId] = useState(null)
@@ -61,26 +72,32 @@ function App() {
   const [isPaid, setIsPaid] = useState(false)
   const [unlocking, setUnlocking] = useState(false)
   const [paymentBanner, setPaymentBanner] = useState(null)
-  const [stats, setStats] = useState(null)
   const abortRef = useRef(null)
-  const uploadRef = useRef(null)
+  const fileInputRef = useRef(null)
 
-  const scrollToUpload = () => {
-    uploadRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  // Trigger the hidden file input — wired to every "Upload your bill" CTA on the page.
+  const triggerUpload = () => {
+    if (isBusy) return
+    fileInputRef.current?.click()
   }
 
-  // ---- On mount: handle Stripe redirect return + load stats ----
+  const handleFileSelect = (e) => {
+    const file = e.target.files?.[0]
+    // Reset the input so the user can re-select the same file later
+    e.target.value = ''
+    if (!file) return
+
+    if (file.size > MAX_FILE_BYTES) {
+      setError(`File too large. Maximum size is ${Math.round(MAX_FILE_BYTES / 1024 / 1024)} MB.`)
+      setStage(STAGES.ERROR)
+      return
+    }
+
+    handleAnalyze(file)
+  }
+
+  // ---- On mount: handle Stripe redirect return ----
   useEffect(() => {
-    fetch(API_BASE + '/api/health')
-      .then(r => r.json())
-      .then(() => setApiOk(true))
-      .catch(() => setApiOk(false))
-
-    fetch(API_BASE + '/api/stats')
-      .then(r => r.json())
-      .then(setStats)
-      .catch(() => {})
-
     const params = new URLSearchParams(window.location.search)
     const paid = params.get('paid')
     const canceled = params.get('canceled')
@@ -99,7 +116,6 @@ function App() {
         setAnalysisId(aid)
         setStage(STAGES.DONE)
         setPaymentBanner('success')
-        // Verify with backend so the unlock actually persists
         verifyPayment(aid, sessionId)
       } else {
         setPaymentBanner('success-no-analysis')
@@ -145,16 +161,16 @@ function App() {
     setIsDemo(false)
     setIsPaid(false)
     setPaymentBanner(null)
+    // Scroll to top so user lands back on the marketing hero
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const handleUnlock = async () => {
     if (!analysisId) {
-      // Shouldn't happen — analysisId is set during streaming. Fallback: instant unlock.
       setIsPaid(true)
       return
     }
 
-    // Stash the analysis so we can show it after the Stripe redirect lands back
     saveAnalysis(analysisId, analysisText)
     setUnlocking(true)
 
@@ -167,7 +183,6 @@ function App() {
       const data = await res.json()
 
       if (res.status === 503) {
-        // Stripe not configured. Fall back to instant unlock for dev/testing.
         clearAnalysis(analysisId)
         setUnlocking(false)
         setIsPaid(true)
@@ -178,7 +193,6 @@ function App() {
         throw new Error(data.error || 'Could not start checkout.')
       }
 
-      // Off to Stripe
       window.location.href = data.url
     } catch (err) {
       setUnlocking(false)
@@ -198,7 +212,7 @@ function App() {
     const form = new FormData()
     form.append('file', file)
 
-    let analyzePayload  // { text } for PDFs, { image: { mediaType, dataB64 } } for images
+    let analyzePayload
     try {
       setTimeout(() => {
         setStage(prev => (prev === STAGES.UPLOADING ? STAGES.EXTRACTING : prev))
@@ -246,89 +260,85 @@ function App() {
     }
   }
 
-  const showHero = stage === STAGES.IDLE || stage === STAGES.UPLOADING || stage === STAGES.EXTRACTING
-  const showUpload = showHero
+  // Stage flags
+  const showLanding = stage === STAGES.IDLE
   const showStatus = stage === STAGES.UPLOADING || stage === STAGES.EXTRACTING
   const showAnalysis = stage === STAGES.ANALYZING || stage === STAGES.DONE || stage === STAGES.ERROR
   const isBusy = stage === STAGES.UPLOADING || stage === STAGES.EXTRACTING || stage === STAGES.ANALYZING
 
   return (
     <div className="app">
-      <header className="app__header">
-        <div className="app__brand">
-          <div className="app__logo">
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" strokeLinecap="round">
-              <line x1="4"  y1="3" x2="4"  y2="23" stroke="#0d1f3c" strokeWidth="2.5"/>
-              <line x1="10" y1="3" x2="10" y2="23" stroke="#0d1f3c" strokeWidth="2.5"/>
-              <line x1="16" y1="3" x2="16" y2="23" stroke="#0d1f3c" strokeWidth="2.5"/>
-              <line x1="22" y1="3" x2="22" y2="23" stroke="#0d1f3c" strokeWidth="2.5"/>
-              <line x1="1.5" y1="25.5" x2="24.5" y2="0.5" stroke="#52C97A" strokeWidth="2.5"/>
-            </svg>
+      {/* Hidden file input — every "Upload your bill" CTA triggers this via triggerUpload() */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept={ACCEPT_ATTR}
+        onChange={handleFileSelect}
+        style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
+        aria-hidden="true"
+        tabIndex={-1}
+      />
+
+      {/* Stripe redirect-return banners — these float above whatever's on screen */}
+      {paymentBanner === 'success' && (
+        <div className="payment-banner payment-banner--success">
+          <span className="payment-banner__icon">✓</span>
+          <div>
+            <strong>Payment received.</strong> Your dispute letter is unlocked below.
           </div>
-          <span className="app__brand-name">TallyMD</span>
+          <button onClick={() => setPaymentBanner(null)}>×</button>
         </div>
-        {apiOk !== null && (
-          <span className={`status-pill ${apiOk ? 'status-pill--ok' : 'status-pill--err'}`}>
-            <span className="status-pill__dot" />
-            {apiOk ? 'Connected' : 'Offline'}
-          </span>
-        )}
-      </header>
+      )}
+      {paymentBanner === 'success-no-analysis' && (
+        <div className="payment-banner payment-banner--success">
+          <span className="payment-banner__icon">✓</span>
+          <div>
+            <strong>Payment received.</strong> Looks like your previous session ended — please re-upload your bill and the unlock will apply automatically.
+          </div>
+          <button onClick={() => setPaymentBanner(null)}>×</button>
+        </div>
+      )}
+      {paymentBanner === 'canceled' && (
+        <div className="payment-banner payment-banner--canceled">
+          <span className="payment-banner__icon">⚠</span>
+          <div>
+            <strong>Payment canceled.</strong> Your analysis is still here — unlock when you're ready.
+          </div>
+          <button onClick={() => setPaymentBanner(null)}>×</button>
+        </div>
+      )}
 
-      <main className="app__main">
-        {paymentBanner === 'success' && (
-          <div className="payment-banner payment-banner--success">
-            <span className="payment-banner__icon">✓</span>
-            <div>
-              <strong>Payment received.</strong> Your dispute letter is unlocked below.
-            </div>
-            <button onClick={() => setPaymentBanner(null)}>×</button>
-          </div>
-        )}
-        {paymentBanner === 'success-no-analysis' && (
-          <div className="payment-banner payment-banner--success">
-            <span className="payment-banner__icon">✓</span>
-            <div>
-              <strong>Payment received.</strong> Looks like your previous session ended — please re-upload your bill and the unlock will apply automatically.
-            </div>
-            <button onClick={() => setPaymentBanner(null)}>×</button>
-          </div>
-        )}
-        {paymentBanner === 'canceled' && (
-          <div className="payment-banner payment-banner--canceled">
-            <span className="payment-banner__icon">⚠</span>
-            <div>
-              <strong>Payment canceled.</strong> Your analysis is still here — unlock when you're ready.
-            </div>
-            <button onClick={() => setPaymentBanner(null)}>×</button>
-          </div>
-        )}
+      {/* Nav: always visible, full-width across all stages */}
+      <NavV3 onUploadClick={triggerUpload} />
 
-        {showHero && (
-          <div className="app__hero">
-            {stats && stats.billsPaid > 0 && stats.totalSavings > 0 && (
-              <div className="app__social-proof">
-                <span className="app__social-proof-dot" />
-                Average savings found per bill: <strong>${Math.round(stats.totalSavings / stats.billsPaid).toLocaleString()}</strong>
-              </div>
-            )}
-            <h1 className="app__title">
-              Fight back against <br/>medical bill overcharges.
-            </h1>
-            <p className="app__lede">
-              Upload a bill. We'll find the errors, flag the overcharges, and draft your dispute letter — ready to send to the hospital. <strong>$39 flat. Refund if savings under $50.</strong>
-            </p>
-          </div>
-        )}
+      {/* Marketing landing page (only on IDLE) */}
+      {showLanding && (
+        <>
+          <HeroV3 onUploadClick={triggerUpload} isBusy={isBusy} />
+          <LedgerV3 />
+          <WhatWeLookForV3 />
+          <HowItWorksV3 />
+          <AuditInDetailV3 />
+          <WhereWeFitV3 />
+          <WhatWeDontDoV3 />
+          <FAQV3 />
+          <PricingV3 onUploadClick={triggerUpload} isBusy={isBusy} />
+          <FooterV3 />
+        </>
+      )}
 
-        {showUpload && (
-          <div className="app__upload-wrap" ref={uploadRef}>
-            <FileUpload onAnalyze={handleAnalyze} disabled={isBusy} />
-            {showStatus && <AnalysisStatus stage={stage} error={error} />}
+      {/* Upload progress — shown briefly while the bill is being read */}
+      {showStatus && (
+        <main className="app__main app__main--status">
+          <div className="app__status-wrap">
+            <AnalysisStatus stage={stage} error={error} />
           </div>
-        )}
+        </main>
+      )}
 
-        {showAnalysis && (
+      {/* Audit results / streaming analysis — replaces the marketing layer */}
+      {showAnalysis && (
+        <main className="app__main app__main--analysis">
           <Analysis
             text={analysisText}
             isStreaming={stage === STAGES.ANALYZING}
@@ -339,44 +349,9 @@ function App() {
             onReset={reset}
             onUnlock={handleUnlock}
           />
-        )}
+        </main>
+      )}
 
-        {showHero && (
-          <div className="app__trust">
-            <div className="trust-item">
-              <span className="trust-item__num">
-                {stats && stats.totalSavings > 0
-                  ? `$${Math.round(stats.totalSavings).toLocaleString()}`
-                  : '60s'}
-              </span>
-              <span className="trust-item__label">
-                {stats && stats.totalSavings > 0 ? 'identified for dispute' : 'analysis time'}
-              </span>
-            </div>
-            <div className="trust-item">
-              <span className="trust-item__num">$39</span>
-              <span className="trust-item__label">flat, no surprises</span>
-            </div>
-            <div className="trust-item">
-              <span className="trust-item__num">0</span>
-              <span className="trust-item__label">files stored — ever</span>
-            </div>
-          </div>
-        )}
-
-        {showHero && (
-          <>
-            <HowItWorks />
-            <WhatWeCatch />
-            <Comparison />
-            <PrivacyGuarantee />
-            <FAQ />
-            <SecondaryCTA onScrollToUpload={scrollToUpload} />
-          </>
-        )}
-      </main>
-
-      {showHero && <Footer />}
       <Analytics />
     </div>
   )
