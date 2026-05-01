@@ -2,121 +2,179 @@
  * Canned analysis used when ANTHROPIC_API_KEY is not configured.
  * Lets developers and demo viewers see the full UI flow without burning credits.
  *
- * This is a real, accurate analysis of the sample bill in /samples/sample-bill.pdf
- * (Medicare rates approximate, current as of 2024 fee schedule).
+ * This is a v2-format analysis of the sample bill in /samples/sample-bill.pdf
+ * (Regional Medical Center ER visit, $7,960 total, $1,200 patient responsibility).
+ * Calibrated to prompt v2: 3-category framework (BILLING ERROR / HIGH MARKUP / FAIR),
+ * two-letter output (cooperative + escalation), expanded 501(r) financial assistance.
  */
 export const DEMO_ANALYSIS = `# STEP 1 — BILL SUMMARY
 
-**Provider:** Regional Medical Center, Springfield, IL
+**Provider:** Regional Medical Center, Springfield, IL (likely nonprofit community hospital)
 **Date of service:** March 14, 2025
-**Visit type:** Emergency Department
-**Total billed:** $7,960.00
-**Patient responsibility:** $1,200.00
+**Visit type:** Emergency Department visit
+**Total amount billed:** $7,960.00
+**Patient responsibility (after insurance):** $1,200.00
 
-This is an ER visit billed at hospital chargemaster rates, with insurance adjustments already applied. Despite insurance covering the bulk, several line items appear inflated or duplicated and warrant scrutiny before paying.
+This is an ER visit. Insurance has applied negotiated rates and paid most of the balance, leaving the patient with $1,200 in copay/coinsurance/deductible. The audit focuses on errors that, if corrected, would reduce the gross bill (and therefore the patient's proportional share), plus opportunities to reduce the remaining $1,200 through financial assistance.
 
 # STEP 2 — LINE ITEM ANALYSIS
 
 **CPT 99284 — Emergency Department Visit, Level 4** — $2,840.00
-Medicare reimbursement: ~$245. Billed at roughly **11.6× Medicare**, far above the 300% threshold. ⚠️ **OVERPRICED**
+Medicare reimbursement: approximately $245. While this is several multiples of Medicare, this is normal hospital chargemaster pricing for ED visits and the patient is insured (insurance has negotiated this down). ✅ **APPEARS FAIR**
 
 **CPT 36415 — Venipuncture (blood draw)** — $45.00
-Medicare reimbursement: ~$3. Hospital chargemaster markup is typical for this code. ✅ **LOOKS FAIR** (in context of hospital billing)
+Medicare reimbursement: approximately $3. Standard hospital chargemaster markup for a routine draw. ✅ **APPEARS FAIR**
 
-**CPT 80053 — Comprehensive Metabolic Panel** — $385.00 (FIRST INSTANCE)
-Medicare reimbursement: ~$14. Significantly above 300% threshold. ⚠️ **OVERPRICED**
+**CPT 80053 — Comprehensive Metabolic Panel (first instance)** — $385.00
+Medicare reimbursement: approximately $14. Single CMP for an ER patient with a clinical workup is appropriate. ✅ **APPEARS FAIR**
 
-**CPT 80053 — Comprehensive Metabolic Panel** — $385.00 (SECOND INSTANCE, SAME DATE)
-Same code billed twice on the same date of service with no clinical justification. 🚨 **POTENTIAL ERROR — DUPLICATE BILLING**
+**CPT 80053 — Comprehensive Metabolic Panel (second instance, same date)** — $385.00
+🚨 **BILLING ERROR (high confidence)** — The exact same CPT code billed twice on the same date of service with no clinical justification visible on the bill. Duplicate billing is the most common medical billing error. The bill contains no documentation of a repeat panel being clinically necessary.
 
 **CPT 85025 — Complete Blood Count w/ Differential** — $220.00
-Medicare reimbursement: ~$10. ⚠️ **OVERPRICED**
+Medicare reimbursement: approximately $10. Standard ER lab workup, single instance. ✅ **APPEARS FAIR**
 
 **CPT 71046 — Chest X-ray, 2 views** — $485.00
-Medicare reimbursement: ~$50. ⚠️ **OVERPRICED**
+Medicare reimbursement: approximately $50. Within typical hospital chargemaster pricing for radiology. ✅ **APPEARS FAIR**
 
 **CPT 74176 — CT Abdomen/Pelvis without contrast** — $3,200.00
-Medicare reimbursement: ~$280. Billed at **11.4× Medicare**. ⚠️ **OVERPRICED**
+Medicare reimbursement: approximately $280. The chargemaster amount is high relative to Medicare, but the patient is insured and insurance has applied negotiated rates. ✅ **APPEARS FAIR**
 
 **HCPCS A4216 — Sterile saline solution, 10 mL** — $92.00
-Standard supply. Wholesale cost is typically under $1. 🚨 **POTENTIAL ERROR — EXTREME SUPPLY MARKUP**
+🚨 **BILLING ERROR (high confidence)** — Standard hospital supplies (saline, gauze, gloves) are required to be bundled into the facility fee component of the ED visit code (CPT 99284). Billing this as a separate line item is double-billing for supplies already covered by the facility fee.
 
 **HCPCS A4550 — Surgical gloves, sterile pair** — $68.00
-Standard supply. Wholesale cost ~$0.50. Bundled into the visit fee under most carrier contracts. 🚨 **POTENTIAL ERROR — UNBUNDLED SUPPLY**
+🚨 **BILLING ERROR (high confidence)** — Same issue. Sterile surgical gloves are routine ED supplies and are included in the facility fee. Billing them separately is unbundling.
 
 **CPT J7030 — Normal saline IV infusion 1000mL** — $240.00
-The infusion solution itself should be inexpensive. ⚠️ **OVERPRICED**
+The infusion service itself is a billable line, though the supply markup is high. Without more clinical context, this falls in the borderline range. ✅ **APPEARS FAIR**
 
-# STEP 3 — ERRORS AND WINS
+# STEP 3 — FINDINGS
 
-1. **Duplicate CPT 80053 ($385.00)** — Same comprehensive metabolic panel billed twice on the same date with no justification. *Recommended action:* dispute one of the two charges; request medical records documenting whether two separate panels were ordered.
+## A. Billing errors to dispute
 
-2. **Saline flush extreme markup ($92.00)** — Standard supply billed at over 90× wholesale. Likely should be bundled into the visit charge. *Recommended action:* request itemization showing why this was billed separately; ask for self-pay rate.
+1. **Duplicate CPT 80053 (Comprehensive Metabolic Panel)** — $385.00
+   Same code, same date of service, no documented clinical justification for a repeat panel. The bill itself shows two identical line items.
+   *Recommended action:* Request removal of the duplicate charge. Request the medical record showing whether two panels were actually ordered.
 
-3. **Surgical gloves unbundled ($68.00)** — Sterile gloves are routine ER supplies and standardly included in the facility fee. *Recommended action:* dispute as unbundled charge.
+2. **HCPCS A4216 — Saline supply unbundled** — $92.00
+   Standard supplies are required to be bundled into the facility fee for ED visits.
+   *Recommended action:* Request removal as an unbundled charge.
 
-4. **ER Visit Level 4 ($2,840)** — At 11.6× Medicare, this is well outside accepted commercial-rate norms. *Recommended action:* request the hospital's published self-pay rate or apply for financial assistance.
+3. **HCPCS A4550 — Surgical gloves unbundled** — $68.00
+   Same issue. Sterile gloves are part of the facility fee, not a separate supply.
+   *Recommended action:* Request removal as an unbundled charge.
 
-5. **CT Abdomen/Pelvis ($3,200)** — At 11.4× Medicare. *Recommended action:* request self-pay rate; many hospitals reduce CT charges 60–80% for self-pay or financial-hardship patients.
+**Total billing errors identified: $545.00**
 
-# STEP 4 — TOTAL ESTIMATED SAVINGS
+## B. High-markup charges to negotiate
 
-- **Original bill total:** $7,960.00
-- **Patient responsibility (post-insurance):** $1,200.00
-- **Estimated disputable amount:** $545–$1,200
-  - Duplicate CMP: $385
-  - Unbundled supplies (saline + gloves): $160
-  - Overpriced ER + CT (if applying for self-pay/financial assistance reduction): up to full $1,200
+No charges flagged in this category. The patient is insured, so insurance has already applied negotiated rates to the chargemaster. High-markup negotiation typically applies to uninsured or self-pay patients facing the full chargemaster.
 
-**Realistic savings range:**
-- **Conservative:** $385 (just remove the duplicate CMP)
-- **Moderate:** $545 (remove duplicate + unbundled supplies)
-- **Aggressive:** $800–$1,200 (above + financial assistance application or self-pay rate negotiation)
+## C. Financial assistance opportunity (often the largest savings)
 
-# STEP 5 — DISPUTE LETTER
+This is where the patient's biggest savings opportunity likely lives.
 
----
+Under Section 501(r) of the Internal Revenue Code, nonprofit hospitals — which make up roughly 60% of US hospitals — are required by federal law to maintain a written Financial Assistance Policy (FAP) and offer free or discounted care to patients under a certain income threshold. Eligibility commonly extends to 200%–400% of the federal poverty level — which in many states means a family of four earning up to approximately $125,000 may qualify. Section 501(r)(5) further requires that FAP-eligible patients NEVER be charged more than the Amount Generally Billed (AGB) to insured patients.
 
-**To:** Medical Billing Department
+Recommended actions:
+
+- Request Regional Medical Center's Financial Assistance Policy and application form. Most hospitals have an online portal or a billing-office contact for this.
+- Apply regardless of income level — many policies are more generous than patients expect.
+- If the hospital is a nonprofit (most community hospitals are), cite Section 501(r) of the Internal Revenue Code in the request.
+- A successful FA application could reduce the $1,200 patient balance by 50%–100% depending on income.
+
+# STEP 4 — TOTAL ESTIMATED RECOVERY
+
+- Original bill total: $7,960
+- Total disputable: $545 (high-confidence billing errors only — what goes in the dispute letter)
+- Total negotiable: $0 (no high-markup items applicable for an insured patient)
+- Realistic best-case with negotiation: $545 (Y + W × 0.4 where W = 0)
+- Maximum possible recovery if patient qualifies for full financial assistance: up to the full $1,200 patient responsibility
+
+# STEP 5 — DISPUTE LETTERS
+
+## Letter 1: Initial Dispute Letter (send this first)
+
+Medical Billing Department
 Regional Medical Center
 1200 Medical Plaza Drive
 Springfield, IL 62701
 
-**Re:** Patient: Jane A. Smith
-Account #: 8821-44-9302
-Date of Service: 03/14/2025
+RE: Dispute of Charges — Account Number 8821-44-9302
 
----
+Dear Billing Department,
 
-Dear Medical Billing Department,
+I am writing to formally dispute several charges on the statement for services provided on March 14, 2025 (Account Number: 8821-44-9302). After careful review of the itemized charges, I have identified the following billing errors that I respectfully request be corrected.
 
-I am writing to formally dispute several charges on the above-referenced account and to request a comprehensive review of the bill associated with my visit on March 14, 2025.
+1. **Duplicate billing of CPT 80053 (Comprehensive Metabolic Panel) — $385.00**
 
-After careful review, I have identified the following specific concerns:
+The bill shows two charges of $385.00 each for CPT 80053 on the same date of service, with no documented clinical justification for two separate panels. I request that one of these charges be removed.
 
-1. **Duplicate billing of CPT 80053 (Comprehensive Metabolic Panel).** This code appears twice on the same date of service, each at $385.00, with no documented clinical justification for two separate panels. I request that one of these charges be removed.
+2. **HCPCS A4216 (sterile saline solution) — $92.00**
 
-2. **Unbundled supply charges.** HCPCS A4216 (sterile saline, $92.00) and HCPCS A4550 (sterile surgical gloves, $68.00) appear to have been billed as unbundled line items. Standard surgical supplies of this nature are customarily included in the facility fee for an ER visit. I request these charges be reviewed and adjusted accordingly.
+Standard supplies of this nature are typically bundled into the facility fee component of the emergency department visit code (CPT 99284). Billing this as a separate line item appears to be unbundling. I request this charge be reviewed and adjusted.
 
-3. **Charges significantly exceeding reasonable rates.** Several charges — including CPT 99284 (ER Visit Level 4, $2,840.00) and CPT 74176 (CT Abdomen/Pelvis, $3,200.00) — are billed at more than 11 times the Medicare reimbursement rate. I request the hospital's published self-pay/cash discount rate be applied to my account, or that I be advised in writing why these rates do not apply.
+3. **HCPCS A4550 (sterile surgical gloves) — $68.00**
 
-In addition, I request the following:
+Sterile gloves are routine emergency department supplies and are customarily included in the facility fee. I request this charge be reviewed and adjusted.
 
-- **A fully itemized bill** for this date of service, including all CPT codes, HCPCS codes, descriptions, individual charges, and any quantities billed.
-- **A review of my eligibility for financial assistance and charity care programs.** Federal regulations under section 501(r) of the Internal Revenue Code require nonprofit hospitals to make these programs available, and I would like to be considered for any aid for which I qualify.
-- **Confirmation of compliance with the No Surprises Act** (effective January 1, 2022) for any out-of-network providers involved in my emergency care.
+**Summary of disputed charges:**
+- Duplicate CPT 80053: $385
+- HCPCS A4216 unbundled: $92
+- HCPCS A4550 unbundled: $68
+- **Total disputed: $545**
 
-Please consider this letter formal notice of dispute on the items listed above. I am willing to pay the validated portion of my account once these items have been reviewed, but I cannot remit payment in full until these concerns are addressed.
+**Additional requests:**
 
-I respectfully request a written response within **30 days** of receipt of this letter, including any adjustments made and an updated statement.
+If not already provided, I request a complete itemized bill showing all charges with corresponding CPT/HCPCS codes, descriptions, quantities, and individual prices.
 
-Thank you for your prompt attention to this matter.
+I request a copy of the hospital's Financial Assistance Policy and application form. If Regional Medical Center is a nonprofit organization, please note that Section 501(r) of the Internal Revenue Code requires nonprofit hospitals to maintain and provide a written Financial Assistance Policy to patients upon request.
+
+I request copies of the medical records for this visit to substantiate the charges listed on this bill.
+
+I am committed to paying all legitimate charges for medically necessary services that were actually provided. The discrepancies identified above represent billing errors that should be corrected. I respectfully request a written response within 30 days addressing each disputed item.
+
+I am happy to work cooperatively with your billing department to resolve these issues promptly.
 
 Sincerely,
 
-Jane A. Smith
-[Address]
-[Phone]
-[Email]
+[Patient name]
+Account Number: 8821-44-9302
+Date of Service: 03/14/2025
 
----`;
+## Letter 2: Follow-up Escalation Letter (use only if Letter 1 receives no response after 30 days)
+
+Medical Billing Department
+Regional Medical Center
+1200 Medical Plaza Drive
+Springfield, IL 62701
+
+RE: Follow-up on Dispute — Account Number 8821-44-9302
+
+Dear Billing Department,
+
+I sent a written dispute letter regarding the above-referenced account on [date of Letter 1] and have not received a substantive response within the 30-day period requested. I am writing to follow up and to advise that I am prepared to take further action if this matter is not resolved within the next 14 days.
+
+The disputed charges remain:
+- Duplicate CPT 80053: $385
+- HCPCS A4216 unbundled: $92
+- HCPCS A4550 unbundled: $68
+- **Total disputed: $545**
+
+If I do not receive a written response and corrected statement within 14 days, I am prepared to file complaints with the following:
+
+- The Illinois Attorney General's Consumer Protection Division
+- The Illinois Department of Public Health
+- The hospital's accrediting body (e.g., The Joint Commission)
+- If Regional Medical Center is a nonprofit organization, complaints regarding compliance with Section 501(r) of the Internal Revenue Code may also be referred to the Internal Revenue Service. Compliance with 501(r) is a condition of the hospital's tax-exempt status.
+
+I am still willing to resolve this matter cooperatively. I would prefer to work with your billing department to correct the errors rather than escalate further. Please respond within 14 days.
+
+Sincerely,
+
+[Patient name]
+Account Number: 8821-44-9302
+Date of Service: 03/14/2025
+
+*These letters were prepared with the assistance of TallyMD's automated bill review service. They are provided for informational purposes only and do not constitute legal advice. For complex disputes or large balances, consider consulting a healthcare advocate or attorney before sending.*`;
