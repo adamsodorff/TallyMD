@@ -165,13 +165,13 @@ function StatsCard({ stats, isDemo }) {
         </div>
       </div>
       <div className="stats-card__breakdown">
-        {stats.errorCount > 0 && <span className="flag-pill flag-pill--error">🚨 {stats.errorCount} potential {stats.errorCount === 1 ? 'error' : 'errors'}</span>}
-        {stats.warningCount > 0 && <span className="flag-pill flag-pill--warn">⚠️ {stats.warningCount} overpriced</span>}
+        {stats.errorCount > 0 && <span className="flag-pill flag-pill--error">🚨 {stats.errorCount} {stats.errorCount === 1 ? 'error' : 'errors'} found</span>}
+        {stats.warningCount > 0 && <span className="flag-pill flag-pill--warn">⚠️ {stats.warningCount} negotiable</span>}
         {stats.fairCount > 0 && <span className="flag-pill flag-pill--ok">✅ {stats.fairCount} fair</span>}
       </div>
       <div className="stats-card__guarantee">
         <span className="stats-card__guarantee-icon"><Icon d={ICONS.shield} size={14} /></span>
-        Money-back guarantee if we find under $50 in disputable charges
+        14-day refund window · no questions asked
         {isDemo && <span className="demo-pill">DEMO</span>}
       </div>
     </div>
@@ -216,7 +216,7 @@ function LockedLetterCard({ disputeLetter, onUnlock, unlocking }) {
         )}
       </button>
       <p className="unlock-note">
-        One-time payment · Secured by Stripe · Money-back guarantee if savings under $50
+        One-time payment · Secured by Stripe · 14-day refund window
       </p>
     </div>
   )
@@ -231,7 +231,7 @@ function LockedBreakdown({ stats }) {
         Full line-item breakdown
       </div>
       <p className="locked-breakdown__sub">
-        See exactly which charges are flagged, why, and how much each is overpriced.
+        See exactly which charges are flagged, why, and how much each is negotiable.
       </p>
       <div className="locked-breakdown__rows">
         {Array.from({ length: 4 }).map((_, i) => (
