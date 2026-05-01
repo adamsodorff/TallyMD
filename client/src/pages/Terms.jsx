@@ -10,7 +10,7 @@ const TERMS_HTML = `<div class="terms-doc">
 
 <h2>1. The Service</h2>
 
-<p>TallyMD is an AI-powered tool that analyzes uploaded medical bills to identify potential billing errors, including duplicate line items, math discrepancies, suspected unbundling violations, and possible balance billing. The Service generates a written audit and a draft dispute letter based on the analysis.</p>
+<p>TallyMD is an AI-powered tool that analyzes uploaded medical bills to identify potential billing errors. The Service evaluates each line item against four categories: duplicate charges, arithmetic discrepancies between line items and totals, supplies or labs that appear to have been unbundled when they should be grouped under the facility fee, and charges that appear to contradict the medical record. The Service generates a written audit and a draft dispute letter based on the analysis.</p>
 
 <p>The Service is operated by an individual based in the State of Mississippi, United States.</p>
 
@@ -37,7 +37,7 @@ const TERMS_HTML = `<div class="terms-doc">
 
 <p>You upload a medical bill (PDF, image, or text). The Service extracts the bill content and submits it to a third-party large language model provider (Anthropic) for analysis. The Service returns a written audit and a draft dispute letter.</p>
 
-<p>Uploaded files are processed and deleted after analysis. We retain analysis results, anonymized statistics, and customer transaction records for up to one year for legal, tax, and service-improvement purposes. See our <a href="/privacy">Privacy Policy</a> for details.</p>
+<p>Uploaded files are processed in memory and are not written to persistent storage on our servers. The bill content itself is not retained after the audit completes. We do retain a short anonymous identifier for the audit, the resulting savings figures, your payment status, and your customer transaction records for up to one year for legal, tax, and service-improvement purposes. We do not retain the bill text, bill images, or any clinical content. See our <a href="/privacy">Privacy Policy</a> for details.</p>
 
 <h2>5. Pricing and Payment</h2>
 
@@ -47,21 +47,20 @@ const TERMS_HTML = `<div class="terms-doc">
 
 <h2>6. Refund Policy</h2>
 
-<p>We offer a refund under the following condition:</p>
+<p><strong>Full refund within fourteen (14) days of purchase, no questions asked.</strong></p>
 
-<ul>
-<li>If the Service identifies less than $50 in total disputable charges on your bill, you are entitled to a full refund of the $39 audit fee.</li>
-</ul>
+<p>If for any reason you are not satisfied with your audit — the findings were not useful, you changed your mind, the report did not meet your expectations, or any other reason — you may request a full refund of the $39 audit fee within fourteen (14) calendar days of your purchase.</p>
 
 <p>To request a refund:</p>
 
 <ul>
-<li>Email us at the contact address listed below within fourteen (14) days of the audit.</li>
+<li>Email us at the contact address listed in Section 18 within fourteen (14) days of your purchase.</li>
 <li>Include the email address used at purchase and the approximate date of the audit.</li>
-<li>Refunds are processed within 5-10 business days to the original payment method.</li>
+<li>No explanation is required. We will not ask why you are requesting the refund.</li>
+<li>Refunds are processed within 5–10 business days to the original payment method.</li>
 </ul>
 
-<p>Refunds outside this condition are at our discretion. Chargebacks issued without first contacting us may delay refund processing.</p>
+<p>After the fourteen-day window, refunds are at our discretion. Chargebacks issued without first contacting us may delay refund processing.</p>
 
 <h2>7. User Content</h2>
 
