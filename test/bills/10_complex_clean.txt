@@ -1,0 +1,32 @@
+MERIDIAN INTEGRATED MEDICAL CENTER
+4700 Meridian Way · Denver CO 80238
+Billing: (303) 555-0244
+
+OUTPATIENT BILLING STATEMENT
+
+Patient: HARGRAVES-OWUSU, FOLADELE   Account: MIM-2024-OP-77231
+DOB: 01/19/1962                      Statement: 11/07/2024
+Service Date: 10/24/2024 (Outpatient screening colonoscopy with anesthesia and pathology)
+Insurance: Kaiser Permanente HMO     ID: KP7782199
+Referring MD: Lin, Wenjun MD (NPI 1442987661)
+
+Date       CPT     Mod   Description                                    Charge
+10/24/24   45380   --    Colonoscopy with biopsy                        $1,485.00
+10/24/24   00810   --    Anesthesia, lower GI endoscopy                 $612.00
+10/24/24   88305   26    Path exam, gross & micro - prof component      $98.00
+10/24/24   88305   TC    Path exam, gross & micro - tech component      $182.00
+10/24/24   J2250   --    Midazolam HCl, per 1 mg                        $24.00
+10/24/24   J2704   --    Propofol injection, 10 mg                      $42.00
+10/24/24   96374   --    IV push, single drug                           $98.00
+
+Subtotal $2,541.00
+
+Insurance Adjudication                              Amount
+Total Billed                                        $2,541.00
+Kaiser Allowed Amount                               $1,488.00
+Kaiser Paid                                         $1,190.40
+Contractual Adjustment                              -$1,053.00
+Patient Coinsurance (20%)                           $297.60
+Patient Responsibility - TOTAL                      $297.60
+
+AMOUNT DUE: $297.60

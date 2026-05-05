@@ -1,0 +1,26 @@
+LAKESIDE IMAGING PARTNERS
+3315 Lakeside Blvd · Madison WI 53711
+Billing: (608) 555-0193
+
+PATIENT BILLING STATEMENT
+
+Patient: DELACROIX, MARCEL P      Account: LIP-2024-118-6677
+DOB: 02/19/1972                   Statement: 12/03/2024
+Service Date: 11/19/2024
+Insurance: Anthem BCBS WI         ID: ANT4419772
+
+Date       CPT     Mod   Description                                    Charge
+11/19/24   71250   26    CT chest w/o contrast - prof component         $128.00
+11/19/24   71250   TC    CT chest w/o contrast - tech component         $612.00
+
+Subtotal $740.00
+
+Insurance Adjudication                              Amount
+Total Billed                                        $740.00
+Anthem Allowed Amount                               $498.00
+Anthem Paid                                         $398.40
+Contractual Adjustment                              -$242.00
+Patient Coinsurance (20%)                           $99.60
+Patient Responsibility - TOTAL                      $99.60
+
+AMOUNT DUE: $99.60

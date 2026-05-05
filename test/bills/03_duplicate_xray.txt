@@ -1,0 +1,27 @@
+RIVERPOINT URGENT CARE, LLC
+4477 Kessler Pkwy · Cleveland OH 44128
+Billing: (216) 555-0144
+
+PATIENT BILLING STATEMENT
+
+Patient: KOWALCZYK, BRENDA M      Account: RP-2024-310-2208
+DOB: 06/14/1959                   Statement: 11/12/2024
+Service Date: 11/04/2024
+Insurance: UnitedHealthcare PPO   ID: UHC557182003
+
+Date       CPT     Mod   Description                                    Charge
+11/04/24   99284   --    ER visit, moderate complexity                  $612.00
+11/04/24   73610   --    X-ray ankle, 3+ views, right                   $148.00
+11/04/24   73610   --    X-ray ankle, 3+ views, right                   $148.00
+
+Subtotal $908.00
+
+Insurance Adjudication                              Amount
+Total Billed                                        $908.00
+UHC Allowed Amount                                  $612.00
+UHC Paid                                            $362.00
+Contractual Adjustment                              -$296.00
+Patient Deductible Applied                          $250.00
+Patient Responsibility - TOTAL                      $250.00
+
+AMOUNT DUE: $250.00

@@ -1,0 +1,34 @@
+GLENWOOD REGIONAL MEDICAL CENTER
+920 Hospital Dr · Asheville NC 28805
+Billing: (828) 555-0177
+
+INPATIENT BILLING STATEMENT
+
+Patient: SAMUELS-OYAGBOLA, KEMI O    Account: GRMC-2024-IP-44129
+DOB: 12/03/1947                      Statement: 09/30/2024
+Admission: 09/16/2024 - 09/19/2024 (Inpatient, 3 nights)
+Insurance: Medicare Part B + AARP Supplement F   ID: MED-9912445A
+
+Date       CPT     Mod   Description                                    Charge
+09/16/24   99223   --    Initial inpatient care, high complexity        $445.00
+09/16/24   J1815   --    Insulin regular, 5 units (07:00 dose)          $18.00
+09/16/24   J1815   --    Insulin regular, 5 units (19:00 dose)          $18.00
+09/17/24   99232   --    Subsequent inpatient care                      $185.00
+09/17/24   J1815   --    Insulin regular, 5 units (07:00 dose)          $18.00
+09/17/24   J1815   --    Insulin regular, 5 units (19:00 dose)          $18.00
+09/18/24   99232   --    Subsequent inpatient care                      $185.00
+09/18/24   J1815   --    Insulin regular, 5 units (07:00 dose)          $18.00
+09/18/24   J1815   --    Insulin regular, 5 units (19:00 dose)          $18.00
+09/19/24   99238   --    Hospital discharge, 30 min                     $215.00
+
+Subtotal $1,138.00
+
+Insurance Adjudication                              Amount
+Total Billed                                        $1,138.00
+Medicare Allowed                                    $792.00
+Medicare Paid                                       $633.60
+AARP Supplement Paid                                $158.40
+Contractual Adjustment                              -$346.00
+Patient Responsibility - TOTAL                      $0.00
+
+AMOUNT DUE: $0.00

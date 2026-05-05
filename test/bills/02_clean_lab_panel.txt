@@ -1,0 +1,30 @@
+NORTHSIDE CLINICAL LABORATORIES
+1188 Medical Center Dr · Tampa FL 33617
+Billing: (813) 555-0182
+
+PATIENT BILLING STATEMENT
+
+Patient: OYELARAN, MARGRET A     Account: NCL-2025-022-7710
+DOB: 11/02/1965                  Statement: 02/19/2025
+Service Date: 02/12/2025         Due: 03/21/2025
+Insurance: Aetna Choice POS II   ID: W774120988
+Referring MD: Brennan, Aoife MD (NPI 1882941022)
+
+Date       CPT     Mod   Description                                    Charge
+02/12/25   80053   --    Comprehensive metabolic panel                  $58.00
+02/12/25   85025   --    CBC with differential                          $42.00
+02/12/25   80061   --    Lipid panel                                    $76.00
+02/12/25   83036   --    Hemoglobin A1c                                 $54.00
+02/12/25   84443   --    TSH                                            $89.00
+
+Subtotal $319.00
+
+Insurance Adjudication                              Amount
+Total Billed                                        $319.00
+Aetna Allowed Amount                                $186.00
+Aetna Paid                                          $148.80
+Contractual Adjustment                              -$133.00
+Patient Coinsurance (20%)                           $37.20
+Patient Responsibility - TOTAL                      $37.20
+
+AMOUNT DUE: $37.20

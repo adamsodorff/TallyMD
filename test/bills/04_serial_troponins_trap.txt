@@ -1,0 +1,29 @@
+ST. CYRIL HEART HOSPITAL
+8800 Cardiac Way · Phoenix AZ 85044
+Billing: (602) 555-0291
+
+PATIENT BILLING STATEMENT
+
+Patient: HAVERFORD, JONAS C      Account: SCH-2025-045-9912
+DOB: 03/22/1968                  Statement: 03/01/2025
+Service Date: 02/18/2025         Encounter: ER chest pain workup
+Insurance: Cigna PPO             ID: CIG443210977
+
+Date       CPT     Mod   Description                                    Charge
+02/18/25   99284   --    ER visit, moderate complexity                  $740.00
+02/18/25   84484   --    Troponin (drawn 14:22, baseline)               $84.00
+02/18/25   84484   --    Troponin (drawn 17:25, 3-hour serial)          $84.00
+02/18/25   84484   --    Troponin (drawn 20:30, 6-hour serial)          $84.00
+02/18/25   93010   --    EKG interpretation, 12-lead                    $62.00
+
+Subtotal $1,054.00
+
+Insurance Adjudication                              Amount
+Total Billed                                        $1,054.00
+Cigna Allowed Amount                                $688.00
+Cigna Paid                                          $550.40
+Contractual Adjustment                              -$366.00
+Patient Coinsurance (20%)                           $137.60
+Patient Responsibility - TOTAL                      $137.60
+
+AMOUNT DUE: $137.60

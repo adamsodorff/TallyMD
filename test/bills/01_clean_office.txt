@@ -1,0 +1,25 @@
+WESTGATE FAMILY MEDICINE, PLLC
+2401 Brookhaven Blvd · Austin TX 78745
+Billing: (512) 555-0119
+
+PATIENT BILLING STATEMENT
+
+Patient: NORTHCUTT, JAMES R       Account: WGFM-2024-08-3341
+DOB: 04/15/1981                   Statement: 09/06/2024
+Service Date: 08/28/2024          Due: 10/06/2024
+Insurance: BCBS Texas PPO         ID: BCBS887261
+
+Date       CPT     Mod   Description                                    Charge
+08/28/24   99213   --    Office visit, established pt, 20-29 min        $185.00
+
+Subtotal $185.00
+
+Insurance Adjudication                              Amount
+Total Billed                                        $185.00
+BCBS Allowed Amount                                 $112.00
+BCBS Paid                                           $89.60
+Contractual Adjustment                              -$73.00
+Patient Copay                                       $22.40
+Patient Responsibility - TOTAL                      $22.40
+
+AMOUNT DUE: $22.40 Due by 10/06/2024

@@ -1,0 +1,27 @@
+COASTAL ANESTHESIOLOGY GROUP, P.C.
+2200 Beachview Dr · Wilmington NC 28403
+Billing: (910) 555-0107
+
+PATIENT BILLING STATEMENT
+
+Patient: PFEIFFER, NIKOLAUS J     Account: CAG-2024-411-8845
+DOB: 11/27/1980                   Statement: 12/22/2024
+Service Date: 12/03/2024 (Anesthesia for outpatient colonoscopy at Cape Fear Surgery Center)
+Insurance: BCBS NC PPO            ID: BCBS9988772
+Notice: Provider is OUT-OF-NETWORK with patient's plan.
+
+Date       CPT     Mod   Description                                    Charge
+12/03/24   00810   --    Anesthesia, lower GI endoscopy, 75 min         $880.00
+
+Subtotal $880.00
+
+Insurance Adjudication                              Amount
+Total Billed                                        $880.00
+BCBS Allowed Amount                                 $440.00
+BCBS Paid (after deductible)                        $352.00
+Contractual Adjustment                              -$220.00
+Patient Deductible Applied                          $88.00
+Balance Billed (out-of-network excess)              $220.00
+Patient Responsibility - TOTAL                      $308.00
+
+AMOUNT DUE: $308.00 Due by 01/22/2025

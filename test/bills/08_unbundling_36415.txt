@@ -1,0 +1,29 @@
+PINEHURST FAMILY PRACTICE
+1812 Walnut Hill Ln · Greensboro NC 27408
+Billing: (336) 555-0218
+
+PATIENT BILLING STATEMENT
+
+Patient: ABERNETHY, CAROL ANNE    Account: PFP-2024-209-5523
+DOB: 07/30/1955                   Statement: 10/15/2024
+Service Date: 10/01/2024
+Insurance: Humana PPO             ID: HUM7782134
+
+Date       CPT     Mod   Description                                    Charge
+10/01/24   99214   --    Office visit, established pt, 30-39 min        $232.00
+10/01/24   80053   --    Comprehensive metabolic panel                  $58.00
+10/01/24   85025   --    CBC with differential                          $42.00
+10/01/24   80061   --    Lipid panel                                    $76.00
+10/01/24   36415   --    Routine venipuncture                           $18.00
+
+Subtotal $426.00
+
+Insurance Adjudication                              Amount
+Total Billed                                        $426.00
+Humana Allowed Amount                               $268.00
+Humana Paid                                         $214.40
+Contractual Adjustment                              -$158.00
+Patient Coinsurance (20%)                           $53.60
+Patient Responsibility - TOTAL                      $53.60
+
+AMOUNT DUE: $53.60

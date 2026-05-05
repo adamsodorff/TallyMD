@@ -1,0 +1,27 @@
+SUNSHINE PEDIATRICS, P.A.
+705 Bayshore Dr · Sarasota FL 34236
+Billing: (941) 555-0166
+
+PATIENT BILLING STATEMENT
+
+Patient: WHITAKER, ETHAN J        Account: SP-2025-077-3401
+DOB: 08/11/2017                   Statement: 03/12/2025
+Service Date: 03/04/2025
+Insurance: Florida Blue HMO       ID: FB332910871
+Guarantor: Whitaker, Sarah J
+
+Date       CPT     Mod   Description                                    Charge
+03/04/25   99213   --    Office visit, established pt                   $165.00
+03/04/25   90686   --    Influenza vaccine, quadrivalent, IM            $42.00
+03/04/25   90460   --    Vaccine admin, with counseling, first dose     $35.00
+
+Subtotal $260.00
+
+Insurance Adjudication                              Amount
+Total Billed                                        $260.00
+Florida Blue Allowed Amount                         $148.00
+Florida Blue Paid                                   $148.00
+Contractual Adjustment                              -$112.00
+Patient Responsibility - TOTAL                      $0.00
+
+AMOUNT DUE: $0.00
