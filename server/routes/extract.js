@@ -4,10 +4,11 @@ import { extractPdfText } from '../lib/extract.js';
 
 const router = express.Router();
 
-// In-memory upload, 10 MB limit
+// In-memory upload, 10 MB limit (modern phone photos of multi-page bills
+// regularly exceed 6 MB).
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 6 * 1024 * 1024 },
+  limits: { fileSize: 10 * 1024 * 1024 },
 });
 
 const ACCEPTED_PDF = ['application/pdf'];

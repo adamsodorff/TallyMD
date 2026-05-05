@@ -8,7 +8,12 @@ import { parseStats } from '../lib/parseStats.js';
 const router = express.Router();
 
 const MODEL = 'claude-sonnet-4-5';
-const MAX_TOKENS = 8192;
+// Output budget: the v3 system prompt is ~5K tokens; a long itemized hospital
+// bill needs Step 2 line-by-line analysis + Section 3A/3B/3C + Step 4 +
+// Letter 1 + Letter 2 + footer. 8192 truncated Letter 2 on long bills.
+// 16384 leaves comfortable headroom; Anthropic only bills for tokens
+// actually generated, so a higher cap costs nothing on short bills.
+const MAX_TOKENS = 16384;
 const MAX_BILL_CHARS = 60_000; // hard cap on input so a malicious upload can't cost us $$$
 
 // Demo-mode tuning: chunk the canned response so it streams realistically
@@ -98,7 +103,10 @@ router.post('/analyze', express.json({ limit: '25mb' }), async (req, res) => {
         console.error('[analyze:demo] setSavings failed:', e.message);
       }
     } catch (err) {
-      console.error('[analyze:demo] error:', err);
+      // Log only message + status — the full error object can echo back the
+      // request body, which includes bill text. We promise in store.js that
+      // we don't store bill content; logs need to honor that too.
+      console.error('[analyze:demo] error:', err?.message || err);
       if (!res.writableEnded) sse(res, 'error', { error: err.message });
     } finally {
       if (!res.writableEnded) res.end();
@@ -154,7 +162,10 @@ router.post('/analyze', express.json({ limit: '25mb' }), async (req, res) => {
       });
     }
   } catch (err) {
-    console.error('[analyze] error:', err);
+    // Log only message + status — the full Anthropic SDK error object can
+    // echo back the request body, which includes bill text. We promise in
+    // store.js that we don't store bill content; logs need to honor that too.
+    console.error('[analyze] error:', err?.status || '', err?.message || err);
     if (!res.writableEnded) {
       sse(res, 'error', { error: err?.message || 'Analysis failed. Please try again.' });
     }
