@@ -84,9 +84,9 @@ export function HeroV3({ onUploadClick, isBusy }) {
               <span className="divider"></span>
               <span>$39 · One-Time</span>
             </div>
-            <h1>Your hospital made <em>a mistake</em>.</h1>
+            <h1>Find hospital bill errors <em>before you pay</em>.</h1>
             <p className="hero-lede">
-              Eight in ten itemized hospital bills contain billing errors. We find them in <strong>sixty seconds</strong>, draft the dispute letter, and charge <strong>$39 flat</strong>. Full refund within 14 days, no questions asked.
+              Eight in ten itemized hospital bills contain billing errors. We audit yours in <strong>sixty seconds</strong>, draft the dispute letter, and charge <strong>$39 flat</strong>. Full refund within 14 days, no questions asked.
             </p>
             <div className="hero-cta-row">
               <button

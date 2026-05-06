@@ -22,10 +22,11 @@ export default function Blog() {
       <main className="blog-shell">
         <div className="container blog-hero">
           <p className="blog-eyebrow">TallyMD Journal</p>
-          <h1 className="blog-title">Notes on hospital bills</h1>
+          <h1 className="blog-title">Hospital bill dispute guides</h1>
           <p className="blog-lede">
-            Plain-language writing on what to look for, what to ignore,
-            and how to push back when something is wrong.
+            Plain-language guides on auditing your hospital bill, spotting
+            real billing errors, and writing dispute letters that hospitals
+            actually take seriously.
           </p>
         </div>
 

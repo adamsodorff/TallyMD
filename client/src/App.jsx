@@ -4,6 +4,10 @@ import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
 import Blog from './pages/Blog'
 import BlogPost from './pages/BlogPost'
+import SeoLanding from './pages/SeoLanding'
+import NotFound from './pages/NotFound'
+import { SEO_SLUGS } from './lib/seoPages'
+import { allPosts } from './lib/blog'
 import AnalysisStatus from './components/AnalysisStatus'
 import Analysis from './components/Analysis'
 import {
@@ -58,18 +62,33 @@ const ACCEPTED_TYPES = [
 const ACCEPT_ATTR = ACCEPTED_TYPES.join(',')
 
 function App() {
-  // Simple URL routing: render Privacy/Terms/Blog when path matches.
+  // Simple URL routing: render Privacy/Terms/Blog/SEO when path matches.
   // Same hand-rolled pattern as the existing Privacy/Terms pages —
-  // no react-router dependency.
+  // no react-router dependency. Anything that doesn't match a known
+  // route renders <NotFound /> so unknown URLs don't soft-200 to the
+  // marketing homepage. Unknown URLs are also served with HTTP 404 by
+  // Vercel via dist/404.html (see vercel.json + prerender-blog.mjs).
   if (typeof window !== 'undefined') {
     const path = window.location.pathname
-    if (path === '/privacy') return <Privacy />
-    if (path === '/terms') return <Terms />
-    if (path === '/blog' || path === '/blog/') return <Blog />
-    if (path.startsWith('/blog/')) {
-      // Strip leading "/blog/" and any trailing slash
+    const normalized = path.replace(/\/$/, '') || '/'
+    if (path === '/' || path === '') {
+      // fall through to homepage render
+    } else if (path === '/privacy' || path === '/privacy/') {
+      return <Privacy />
+    } else if (path === '/terms' || path === '/terms/') {
+      return <Terms />
+    } else if (path === '/blog' || path === '/blog/') {
+      return <Blog />
+    } else if (path.startsWith('/blog/')) {
       const slug = path.slice('/blog/'.length).replace(/\/$/, '')
-      if (slug) return <BlogPost slug={slug} />
+      if (slug && allPosts.some((p) => p.slug === slug)) {
+        return <BlogPost slug={slug} />
+      }
+      return <NotFound />
+    } else if (SEO_SLUGS.includes(normalized.replace(/^\//, ''))) {
+      return <SeoLanding slug={normalized.replace(/^\//, '')} />
+    } else {
+      return <NotFound />
     }
   }
 

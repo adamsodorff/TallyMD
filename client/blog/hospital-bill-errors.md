@@ -85,6 +85,28 @@ These come up constantly and they're not disputable on the merits:
 
 Mixing these into a dispute letter as if they're errors is the fastest way to get your dispute dismissed. Hospital billing departments have seen every "this is unfair" letter in the book. They take the documented-error letters seriously. They round-file the rest.
 
+## Quick reference: what's an error vs. what's just expensive
+
+| Bill issue | Disputable error? | Why |
+| --- | --- | --- |
+| Same CPT code billed twice on the same date with the same modifier | Yes | Duplicate line item |
+| Line items don't sum to the stated subtotal | Yes | Math discrepancy |
+| Surgical tray, gauze, or routine supplies billed separately from the parent procedure | Often | Unbundled charge (NCCI rules) |
+| In-network patient responsibility on bill is higher than EOB says | Yes | Balance billing (illegal under No Surprises Act for in-network and most ER care) |
+| Medication or procedure billed but chart says it wasn't given/done | Yes | Charge contradicts clinical record |
+| $50 for a saline bag, $20 Tylenol, "10x what Medicare pays" | No | High prices, not errors — negotiate via financial assistance instead |
+| Insurance contractual adjustment shown as a negative line | No | That's the discount your insurer already negotiated |
+
+## A simple checklist before you write your dispute letter
+
+1. Get the **fully itemized bill** (not the summary statement). Hospitals must provide it for free under HIPAA.
+2. Pull the matching **Explanation of Benefits (EOB)** from your insurer.
+3. For each CPT/HCPCS code: check for duplicates with the same modifier on the same date.
+4. Add up every line item with a calculator. Confirm it matches the printed subtotal.
+5. Look for routine supplies, trays, or labs billed separately from a parent procedure code.
+6. Compare patient responsibility on the bill against the EOB for every in-network service.
+7. Cross-check at least the major medications and procedures against your discharge summary or chart.
+
 ## How to actually dispute
 
 Once you've identified specific errors in the four categories above:
@@ -97,12 +119,41 @@ Once you've identified specific errors in the four categories above:
 
 Most disputes don't get fixed on the first letter. The hospitals that fight back are betting that you'll give up. Patients who follow up with two or three escalation letters tend to win.
 
+## Official resources worth bookmarking
+
+If you want to read primary sources rather than take a stranger's word for it, two government-run pages are the most useful starting points:
+
+- **CMS — Dispute a medical bill.** [CMS's medical bill rights site](https://www.cms.gov/medical-bill-rights/help/dispute-a-bill) walks through your federal protections, the No Surprises Act, the Patient-Provider Dispute Resolution process, and the timelines hospitals are required to follow.
+- **CFPB — Medical debt and credit reporting.** The [CFPB's medical debt guidance](https://www.consumerfinance.gov/ask-cfpb/what-should-i-know-about-debt-collection-and-credit-reporting-if-my-medical-bill-was-sent-to-collections-en-2122/) covers what collectors are and aren't allowed to do, what protections exist while a bill is in dispute, and how to file a complaint if those rules are broken.
+
+You don't need to memorize either of those. Just knowing they exist — and citing them in a dispute letter when relevant — changes the tone of the conversation with billing.
+
+## Frequently asked questions
+
+**Do I have to pay a hospital bill while I'm disputing it?**
+While a bill is in good-faith dispute, the hospital generally cannot send it to collections or report it to credit bureaus, and federal rules limit what collectors can do with disputed medical debt. See the CFPB guidance linked above for specifics.
+
+**Is the itemized bill really free?**
+Yes. Under HIPAA, you have a right to an itemized statement of the services you were billed for. Hospitals are not allowed to charge you to produce it.
+
+**What's the difference between an itemized bill and a summary statement?**
+A summary statement just shows a balance and maybe a few category totals. An itemized bill lists every CPT or HCPCS code, units, and individual charges. You can only audit an itemized bill — there's nothing to check on a summary.
+
+**How long do I have to dispute a hospital bill?**
+There's no single nationwide deadline. Statute of limitations on billing errors varies by state and is often 1–3 years from the date of payment, sometimes longer. The federal No Surprises Act has its own timelines for the Patient-Provider Dispute Resolution process. The sooner you raise a dispute, the easier it is.
+
+**Will disputing my bill hurt my credit?**
+Federal rules give you significant protection while a medical bill is in active dispute. The CFPB and credit bureaus have also adopted new policies on how medical debt under certain thresholds can be reported. The CFPB page above has the current details.
+
+**Should I dispute the bill myself or hire a service?**
+If your bill is in the $500–$15K range and you can spend an evening with a calculator and the framework above, you can almost certainly do it yourself. For bills above ~$25K, complex denial-of-claim cases, or anything already in litigation, it's worth talking to a licensed patient advocate or attorney.
+
 ## What this looks like in practice
 
 If all of this sounds like a lot, that's because it is. You're learning the technical language of an industry that's specifically designed to be hard to navigate.
 
 I built TallyMD because my family kept getting bills that didn't make sense, and the existing options were either expensive medical bill advocates who take 25-35% of your savings, or free AI tools that flag everything as an error and inflate the numbers.
 
-TallyMD reads your bill against the four categories above, identifies actual documented errors with specific evidence, and generates a dispute letter ready to send. $39 flat. Refund if we don't find at least $50 in real errors.
+TallyMD reads your bill against the four categories above, identifies actual documented errors with specific evidence, and generates a dispute letter ready to send. $39 flat, with a no-questions-asked refund within 14 days of purchase.
 
 But honestly, even if you do this audit yourself with a calculator and the framework above, you're already ahead of 95% of patients. Hospitals depend on the fact that most people just pay. Don't be most people.
