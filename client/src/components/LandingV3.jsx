@@ -347,7 +347,7 @@ export function AuditInDetailV3() {
             <div className="flow-tech">
               <strong>Accepted</strong>
               PDF · JPG · PNG · HEIC<br />
-              Up to 6 MB
+              Up to 10 MB
             </div>
           </div>
 

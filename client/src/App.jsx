@@ -49,7 +49,7 @@ function clearAnalysis(id) {
 }
 
 // File constraints — must match server/routes/extract.js
-const MAX_FILE_BYTES = 6 * 1024 * 1024
+const MAX_FILE_BYTES = 10 * 1024 * 1024
 const ACCEPTED_TYPES = [
   'application/pdf',
   'image/png', 'image/jpeg', 'image/gif', 'image/webp',
