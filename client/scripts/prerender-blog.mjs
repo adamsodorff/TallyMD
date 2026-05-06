@@ -8,8 +8,11 @@
  *   dist/blog/{slug}/index.html       ← per-post page
  *   dist/sitemap.xml
  *
- * Vercel serves the static files directly. The vercel.json rewrite is
- * scoped so /blog and /blog/* paths are NOT rewritten to /index.html.
+ * Vercel serves the static files directly. Static files are matched
+ * BEFORE rewrites in Vercel's request pipeline, so the catchall
+ * /(.*) → /index.html rewrite in vercel.json never fires for /blog
+ * or /blog/{slug} as long as dist/blog/index.html and
+ * dist/blog/{slug}/index.html exist on disk after the build.
  *
  * The body of each output HTML still bootstraps the React SPA (the
  * <script type="module"> tag from the dist/index.html shell is left in
