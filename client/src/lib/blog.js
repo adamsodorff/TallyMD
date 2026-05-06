@@ -1,57 +1,19 @@
 /**
- * Loads all blog posts at build time via Vite's import.meta.glob.
+ * Browser-side blog module — reads the build-time-generated manifest.
  *
- * Markdown files live in client/blog/*.md. Each must include a YAML
- * frontmatter block with at minimum: title, description, slug, date.
- * Optional: readTime, author, ogImage, canonical.
+ * This module does NOT import gray-matter, fs, Buffer, or any other
+ * Node-only API. The manifest is produced by
+ * client/scripts/build-blog-index.mjs (Node, runs before vite build)
+ * and lives at client/src/generated/blog-posts.json.
  *
- * The Node-side prerender script (client/scripts/prerender-blog.mjs)
- * reads the same files but uses gray-matter directly. This module is
- * the runtime/browser path; the SEO/<head> path is handled by the
- * prerender output.
+ * Production incident note (commit bb82b39): the previous version of
+ * this module imported gray-matter directly. gray-matter pulls in
+ * js-yaml, which references Node's Buffer global. Vite externalized
+ * "buffer" but still bundled the reference, throwing
+ * "ReferenceError: Buffer is not defined" on module load and
+ * blanking the entire site. Fixed in commit blog-buffer-fix.
  */
-import matter from 'gray-matter';
-
-const SITE_URL = 'https://tallymd.com';
-const DEFAULT_AUTHOR = 'Adam Sodorff';
-
-// Vite glob: pull every .md in client/blog as raw text at build time.
-// `?raw` tells Vite to give us the unprocessed file contents.
-// `eager: true` means all files are bundled — fine for a small blog.
-const modules = import.meta.glob('/blog/*.md', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-});
-
-function parseOne(filepath, raw) {
-  const filename = filepath.split('/').pop();
-  const fallbackSlug = filename.replace(/\.md$/, '');
-  const { data, content } = matter(raw);
-
-  const slug = data.slug || fallbackSlug;
-  const canonical = data.canonical || `${SITE_URL}/blog/${slug}`;
-
-  return {
-    slug,
-    title: data.title || '(untitled)',
-    description: data.description || '',
-    date: data.date ? new Date(data.date).toISOString() : null,
-    readTime: data.readTime || '',
-    author: data.author || DEFAULT_AUTHOR,
-    ogImage: data.ogImage || null,
-    canonical,
-    body: content,
-  };
-}
-
-const posts = Object.entries(modules)
-  .map(([filepath, raw]) => parseOne(filepath, raw))
-  .sort((a, b) => {
-    if (!a.date) return 1;
-    if (!b.date) return -1;
-    return new Date(b.date) - new Date(a.date);
-  });
+import posts from '../generated/blog-posts.json';
 
 export const allPosts = posts;
 
@@ -59,7 +21,7 @@ export function getPost(slug) {
   return posts.find((p) => p.slug === slug) || null;
 }
 
-/** Returns "May 6, 2026" from an ISO date string. */
+/** Returns "May 4, 2026" from an ISO date string. */
 export function formatDate(iso) {
   if (!iso) return '';
   const d = new Date(iso);

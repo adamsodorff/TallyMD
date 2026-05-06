@@ -3,7 +3,13 @@
  * meta tags + Article JSON-LD baked into <head>. Also writes a
  * sitemap.xml.
  *
- * Runs as a postbuild step after `vite build`. The output goes into:
+ * Runs as the LAST step of the build, after:
+ *   1. node scripts/build-blog-index.mjs   ← reads .md, writes JSON
+ *   2. vite build                          ← bundles client + JSON
+ * THIS script reads the generated JSON manifest (not the .md files
+ * directly) so post metadata is parsed exactly once per build.
+ *
+ * Output:
  *   dist/blog/index.html              ← blog index
  *   dist/blog/{slug}/index.html       ← per-post page
  *   dist/sitemap.xml
@@ -19,24 +25,20 @@
  * place), so once JS loads, App.jsx routes to the same Blog/BlogPost
  * component. Crawlers and link-preview bots see the head tags; users
  * see the React page.
- *
- * No new runtime deps — only gray-matter (already added to package.json).
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import matter from 'gray-matter';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const BLOG_DIR = path.join(ROOT, 'blog');
+const POSTS_JSON = path.join(ROOT, 'src', 'generated', 'blog-posts.json');
 const DIST = path.join(ROOT, 'dist');
 const INDEX_SHELL = path.join(DIST, 'index.html');
 
 const SITE_URL = 'https://tallymd.com';
 const SITE_NAME = 'TallyMD';
-const DEFAULT_AUTHOR = 'Adam Sodorff';
 const FALLBACK_OG_IMAGE = `${SITE_URL}/favicon.svg`;
 
 // ---------------- helpers ----------------
@@ -50,14 +52,7 @@ function escapeHtml(s) {
     .replace(/'/g, '&#39;');
 }
 
-function isoDate(input) {
-  if (!input) return null;
-  const d = new Date(input);
-  if (Number.isNaN(d.getTime())) return null;
-  return d.toISOString();
-}
-
-// ---------------- read + sort posts ----------------
+// ---------------- read posts from generated manifest ----------------
 
 if (!fs.existsSync(INDEX_SHELL)) {
   console.error(
@@ -66,44 +61,34 @@ if (!fs.existsSync(INDEX_SHELL)) {
   process.exit(1);
 }
 
-if (!fs.existsSync(BLOG_DIR)) {
-  console.warn(
-    `[prerender-blog] ${BLOG_DIR} does not exist — no posts to render.`
+if (!fs.existsSync(POSTS_JSON)) {
+  console.error(
+    `[prerender-blog] ${POSTS_JSON} not found. Did build-blog-index.mjs run first?`
   );
+  process.exit(1);
 }
 
 const shell = fs.readFileSync(INDEX_SHELL, 'utf-8');
 
-const postFiles = fs.existsSync(BLOG_DIR)
-  ? fs.readdirSync(BLOG_DIR).filter((f) => f.endsWith('.md'))
-  : [];
+const manifest = JSON.parse(fs.readFileSync(POSTS_JSON, 'utf-8'));
 
-const posts = postFiles
-  .map((filename) => {
-    const raw = fs.readFileSync(path.join(BLOG_DIR, filename), 'utf-8');
-    const { data, content } = matter(raw);
-    const fallbackSlug = filename.replace(/\.md$/, '');
-    const slug = data.slug || fallbackSlug;
-    const datePublished = isoDate(data.date);
-    const dateModified = isoDate(data.dateModified) || datePublished;
-    const canonical = data.canonical || `${SITE_URL}/blog/${slug}`;
-    const ogImage = data.ogImage || FALLBACK_OG_IMAGE;
-
-    if (!data.title) console.warn(`[prerender-blog] ${filename}: missing title`);
-    if (!data.description) console.warn(`[prerender-blog] ${filename}: missing description`);
-    if (!datePublished) console.warn(`[prerender-blog] ${filename}: missing/invalid date`);
-
+// build-blog-index.mjs already sorts by date desc, but re-sorting here
+// keeps this script self-consistent if someone hand-edits the JSON.
+const posts = manifest
+  .map((p) => {
+    const datePublished = p.date || null;
+    const dateModified = datePublished;
+    const ogImageRaw = p.ogImage || FALLBACK_OG_IMAGE;
     return {
-      slug,
-      title: data.title || '(untitled)',
-      description: data.description || '',
+      slug: p.slug,
+      title: p.title,
+      description: p.description,
       datePublished,
       dateModified,
-      readTime: data.readTime || '',
-      author: data.author || DEFAULT_AUTHOR,
-      ogImage: ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage}`,
-      canonical,
-      body: content,
+      readTime: p.readTime || '',
+      author: p.author,
+      ogImage: ogImageRaw.startsWith('http') ? ogImageRaw : `${SITE_URL}${ogImageRaw}`,
+      canonical: p.canonical,
     };
   })
   .sort((a, b) => {

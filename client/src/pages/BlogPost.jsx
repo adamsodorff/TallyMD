@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import ReactMarkdown from 'react-markdown';
 import { getPost, formatDate } from '../lib/blog';
 import { BlogNav, BlogFooter } from './Blog';
 import '../components/LandingV3.css';
@@ -68,26 +67,20 @@ export default function BlogPost({ slug }) {
             </div>
           </header>
 
-          <div className="post-body container">
-            <ReactMarkdown
-              components={{
-                a: ({ href, children, ...props }) => {
-                  const isExternal = href && /^https?:\/\//.test(href);
-                  return (
-                    <a
-                      href={href}
-                      {...(isExternal ? { rel: 'noopener noreferrer', target: '_blank' } : {})}
-                      {...props}
-                    >
-                      {children}
-                    </a>
-                  );
-                },
-              }}
-            >
-              {post.body}
-            </ReactMarkdown>
-          </div>
+          {/*
+            Pre-rendered HTML from client/scripts/build-blog-index.mjs.
+            See note in lib/blog.js — runtime markdown parsing is
+            deliberately NOT done in the browser bundle. The HTML is
+            already sanitized at build time by react-markdown's static
+            renderer (same component used previously at runtime, so
+            output is structurally identical), and the markdown source
+            is author-controlled, so dangerouslySetInnerHTML is safe
+            here.
+          */}
+          <div
+            className="post-body container"
+            dangerouslySetInnerHTML={{ __html: post.html }}
+          />
 
           <div className="post-cta container">
             <div className="post-cta__inner">
