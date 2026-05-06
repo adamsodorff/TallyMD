@@ -35,6 +35,7 @@ export function NavV3({ onUploadClick }) {
           <a href="#how-detailed" className="nav-link">How it works</a>
           <a href="#errors" className="nav-link">What we find</a>
           <a href="#faq" className="nav-link">FAQ</a>
+          <a href="/blog" className="nav-link">Blog</a>
           <button
             type="button"
             onClick={onUploadClick}

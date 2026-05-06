@@ -1,0 +1,250 @@
+/* ============================================================
+   Single post layout. Uses the same paper/ink/rust tokens as the
+   blog index and homepage — no new design tokens.
+   ============================================================ */
+
+.post {
+  padding: 48px 0 16px;
+}
+
+.post-head {
+  max-width: 720px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 36px;
+}
+
+.post-back {
+  color: var(--margin);
+  text-decoration: none;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.post-back:hover { color: var(--audit-red); }
+
+.post-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 18px 0 16px;
+}
+
+.post-lede {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin: 0 0 22px;
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  color: var(--margin);
+}
+
+.post-meta span:nth-child(even) { color: var(--margin-faint); }
+
+@media (max-width: 720px) {
+  .post { padding: 28px 0 12px; }
+  .post-head { padding-bottom: 28px; margin-bottom: 28px; }
+  .post-title { font-size: 34px; }
+  .post-lede { font-size: 18px; }
+}
+
+/* ---------------- Body typography ---------------- */
+
+.post-body {
+  max-width: 680px;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.post-body p {
+  margin: 0 0 1.2em;
+}
+
+.post-body h2 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  margin: 2em 0 0.6em;
+}
+
+.post-body h3 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 1.6em 0 0.4em;
+}
+
+.post-body h4 {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--margin);
+  margin: 1.6em 0 0.4em;
+}
+
+.post-body ul, .post-body ol {
+  margin: 0 0 1.2em;
+  padding-left: 1.4em;
+}
+
+.post-body li {
+  margin: 0 0 0.5em;
+}
+
+.post-body a {
+  color: var(--audit-red-deep);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.post-body a:hover { color: var(--audit-red); }
+
+.post-body strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.post-body em {
+  font-style: italic;
+}
+
+.post-body code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.88em;
+  background: var(--paper-deep);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.post-body pre {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 14px;
+  line-height: 1.55;
+  background: var(--paper-deep);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  margin: 0 0 1.4em;
+}
+
+.post-body pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.post-body blockquote {
+  border-left: 3px solid var(--audit-red);
+  margin: 0 0 1.4em;
+  padding: 4px 0 4px 22px;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.post-body hr {
+  border: none;
+  border-top: 1px solid var(--hairline);
+  margin: 2.2em 0;
+}
+
+.post-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin: 1.4em 0;
+}
+
+@media (max-width: 720px) {
+  .post-body { font-size: 17px; }
+  .post-body h2 { font-size: 24px; }
+  .post-body h3 { font-size: 19px; }
+}
+
+/* ---------------- Bottom CTA ---------------- */
+
+.post-cta {
+  max-width: 720px;
+  margin-top: 64px;
+}
+
+.post-cta__inner {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 40px 44px;
+  border-radius: 6px;
+}
+
+.post-cta__head {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1.25;
+  margin: 0 0 14px;
+  color: var(--paper);
+}
+
+.post-cta__sub {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 22px;
+  color: rgba(244, 239, 227, 0.85);
+}
+
+.post-cta__btn {
+  display: inline-block;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.005em;
+  background: var(--audit-red);
+  color: var(--paper);
+  padding: 12px 22px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 140ms ease;
+}
+
+.post-cta__btn:hover { background: var(--audit-red-deep); }
+
+@media (max-width: 720px) {
+  .post-cta__inner { padding: 28px 24px; }
+  .post-cta__head { font-size: 22px; }
+}
+
+/* ---------------- 404 ---------------- */
+
+.post-missing {
+  padding: 80px 40px;
+  text-align: center;
+}
+.post-missing a {
+  color: var(--audit-red-deep);
+  text-decoration: underline;
+}

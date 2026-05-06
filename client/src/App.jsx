@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Analytics } from '@vercel/analytics/react'
 import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
+import Blog from './pages/Blog'
+import BlogPost from './pages/BlogPost'
 import AnalysisStatus from './components/AnalysisStatus'
 import Analysis from './components/Analysis'
 import {
@@ -56,12 +58,19 @@ const ACCEPTED_TYPES = [
 const ACCEPT_ATTR = ACCEPTED_TYPES.join(',')
 
 function App() {
-  // Simple URL routing: render Privacy/Terms when path matches
-  if (typeof window !== 'undefined' && window.location.pathname === '/privacy') {
-    return <Privacy />
-  }
-  if (typeof window !== 'undefined' && window.location.pathname === '/terms') {
-    return <Terms />
+  // Simple URL routing: render Privacy/Terms/Blog when path matches.
+  // Same hand-rolled pattern as the existing Privacy/Terms pages —
+  // no react-router dependency.
+  if (typeof window !== 'undefined') {
+    const path = window.location.pathname
+    if (path === '/privacy') return <Privacy />
+    if (path === '/terms') return <Terms />
+    if (path === '/blog' || path === '/blog/') return <Blog />
+    if (path.startsWith('/blog/')) {
+      // Strip leading "/blog/" and any trailing slash
+      const slug = path.slice('/blog/'.length).replace(/\/$/, '')
+      if (slug) return <BlogPost slug={slug} />
+    }
   }
 
   const [stage, setStage] = useState(STAGES.IDLE)
