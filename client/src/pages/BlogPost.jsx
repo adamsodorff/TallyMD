@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { getPost, formatDate } from '../lib/blog';
 import { BlogNav, BlogFooter } from './Blog';
+import { trackViewContent } from '../lib/fbq';
 import '../components/LandingV3.css';
 import './Blog.css';
 import './BlogPost.css';
@@ -20,6 +21,12 @@ export default function BlogPost({ slug }) {
   useEffect(() => {
     if (post) {
       document.title = `${post.title} | TallyMD`;
+      trackViewContent({
+        name: post.title,
+        category: 'blog',
+        id: post.slug,
+        type: 'article',
+      });
     } else {
       document.title = 'Post not found | TallyMD';
     }

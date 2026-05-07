@@ -76,3 +76,28 @@ export function trackPurchase(analysisId) {
     )
   );
 }
+
+/**
+ * ViewContent — top-of-funnel signal for content engagement.
+ * Fired once per page load on blog posts, the blog index, and SEO
+ * landing pages. NOT deduped (each fresh page view is a real
+ * engagement signal Meta wants to see). NOT mirrored to server CAPI
+ * — ViewContent is non-conversion and the browser pixel is enough.
+ *
+ * Used by Meta to build retargeting audiences and to optimize ads
+ * for users likely to engage with this content.
+ *
+ * @param {object} opts
+ * @param {string} opts.name      Human-readable title (e.g. post title)
+ * @param {string} opts.category  Bucket: 'blog' | 'blog-index' | 'seo-landing'
+ * @param {string} [opts.id]      Slug — passed as content_ids array
+ * @param {string} [opts.type]    e.g. 'article' for blog posts
+ */
+export function trackViewContent({ name, category, id, type }) {
+  if (!name && !id) return;
+  const data = { content_category: category };
+  if (name) data.content_name = name;
+  if (id) data.content_ids = [id];
+  if (type) data.content_type = type;
+  fbqSafe('track', 'ViewContent', data);
+}

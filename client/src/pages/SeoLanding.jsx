@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { BlogNav, BlogFooter } from './Blog';
+import { trackViewContent } from '../lib/fbq';
 import '../components/LandingV3.css';
 import './Blog.css';
 import './BlogPost.css';
@@ -20,8 +21,15 @@ export default function SeoLanding({ slug }) {
   const page = SEO_PAGES[slug];
 
   useEffect(() => {
-    if (page) document.title = `${page.title} | TallyMD`;
-  }, [page]);
+    if (page) {
+      document.title = `${page.title} | TallyMD`;
+      trackViewContent({
+        name: page.title,
+        category: 'seo-landing',
+        id: slug,
+      });
+    }
+  }, [page, slug]);
 
   if (!page) return null;
 

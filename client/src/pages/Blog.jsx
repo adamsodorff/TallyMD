@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { allPosts, formatDate } from '../lib/blog';
+import { trackViewContent } from '../lib/fbq';
 import '../components/LandingV3.css';
 import './Blog.css';
 
@@ -13,6 +14,10 @@ import './Blog.css';
 export default function Blog() {
   useEffect(() => {
     document.title = 'Blog | TallyMD';
+    trackViewContent({
+      name: 'Blog index',
+      category: 'blog-index',
+    });
   }, []);
 
   return (
