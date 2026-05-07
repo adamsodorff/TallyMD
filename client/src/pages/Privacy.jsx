@@ -4,7 +4,7 @@ const PRIVACY_HTML = `<div class="privacy-doc">
 
 <h1>Privacy Policy</h1>
 
-<p><strong>Last updated: May 1, 2026</strong></p>
+<p><strong>Last updated: May 7, 2026</strong></p>
 
 <p>TallyMD takes your privacy seriously. This Privacy Policy explains what data we collect, what we do not, and what we do with it.</p>
 
@@ -33,7 +33,6 @@ const PRIVACY_HTML = `<div class="privacy-doc">
 <li><strong>We do not collect your insurance information</strong> beyond what is visible on the bill you upload. We have no relationship with any insurer.</li>
 <li><strong>We do not collect Social Security Numbers, dates of birth, or other government identifiers.</strong></li>
 <li><strong>We do not collect or store your full payment card details.</strong> All payment data is handled and stored by Stripe.</li>
-<li><strong>We do not use third-party advertising trackers.</strong> No Facebook Pixel, no Google Ads, no remarketing cookies.</li>
 <li><strong>We do not collect data from anyone under the age of 18.</strong> The Service is for adults handling their own (or their dependent's) bills.</li>
 </ul>
 
@@ -62,9 +61,17 @@ const PRIVACY_HTML = `<div class="privacy-doc">
 
 <p>For Stripe's privacy policy, see <a href="https://stripe.com/privacy" target="_blank">https://stripe.com/privacy</a>.</p>
 
-<h2>7. Analytics</h2>
+<h2>7. Analytics and Marketing Measurement</h2>
 
-<p>We use Vercel Web Analytics for basic, privacy-respecting site analytics — number of visits, which pages are viewed, and page load times. This system does not use cookies and does not collect personally identifiable information. We do not use Google Analytics, Facebook Pixel, or any tracking system that builds a profile of you across sites.</p>
+<p>We use three browser-side measurement tools to understand site usage and the effectiveness of our advertising. None of these tools sees your medical bill content — they run only on the marketing pages and on the audit interface, and they receive only standard browser data (the URL of the page you're on, the URL you came from, browser/device type, and a generated cookie or pseudonymous ID). The bill upload and audit flow itself does not transmit any clinical information, audit results, or PHI to these tools.</p>
+
+<ul>
+<li><strong>Vercel Web Analytics.</strong> Cookieless, privacy-respecting site analytics — page views, page load times, and basic traffic patterns. No personally identifiable information is collected. (See <a href="https://vercel.com/legal/privacy-policy" target="_blank">Vercel's privacy policy</a>.)</li>
+<li><strong>Google Analytics 4 (measurement ID G-939QME079P).</strong> Measures site visits, traffic sources, and which pages convert to a paid audit. Sets first-party cookies. We do not enable Google Signals or share GA data with Google for cross-site advertising audiences. (See <a href="https://policies.google.com/privacy" target="_blank">Google's privacy policy</a>; <a href="https://tools.google.com/dlpage/gaoptout" target="_blank">opt out via Google's browser add-on</a>.)</li>
+<li><strong>Meta Pixel (Pixel ID 1806753470134813).</strong> Measures whether ads we run on Facebook or Instagram lead to a completed audit. Sends standard events (page view, purchase) along with browser identifiers to Meta. Meta uses this data per their own privacy policy and may match it against your Facebook or Instagram account. We do NOT upload bill content, customer email, or audit findings to Meta. (See <a href="https://www.facebook.com/privacy/policy" target="_blank">Meta's privacy policy</a>; you can manage off-Facebook activity in your <a href="https://www.facebook.com/off_facebook_activity/" target="_blank">Facebook account settings</a>.)</li>
+</ul>
+
+<p>If you prefer to use the Service without these tools, browse with tracker blocking enabled — Brave, Firefox in strict mode, Safari with Cross-Site Tracking Prevention, or any browser running uBlock Origin or a similar ad blocker will block GA and Meta Pixel automatically. The audit itself works identically with or without these tools active.</p>
 
 <h2>8. What We Do NOT Do With Your Data</h2>
 
@@ -93,7 +100,14 @@ const PRIVACY_HTML = `<div class="privacy-doc">
 
 <h2>11. Cookies</h2>
 
-<p>The Service uses only essential cookies necessary for the site to function (for example, a session identifier so we can preserve your audit between page loads through the Stripe checkout flow). We do not set advertising cookies, social media tracking cookies, or any third-party tracking cookies.</p>
+<p>The Service uses two categories of cookies:</p>
+
+<ul>
+<li><strong>Essential cookies.</strong> A session identifier so we can preserve your audit between page loads through the Stripe checkout flow. These are required for the Service to function.</li>
+<li><strong>Analytics and measurement cookies.</strong> Set by Google Analytics and the Meta Pixel (see Section 7). These cookies allow Google and Meta to associate your visit with profiles maintained on their platforms, which can affect what ads you see on Google search, YouTube, Facebook, or Instagram. They are not strictly necessary; you can block them with browser tracker blocking or an ad blocker without affecting the audit itself.</li>
+</ul>
+
+<p>We do not place any first-party advertising cookies of our own and do not run remarketing campaigns through any other vendor.</p>
 
 <h2>12. Your Rights</h2>
 
