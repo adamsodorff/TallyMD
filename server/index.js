@@ -20,6 +20,7 @@ console.log('[debug] env check —',
   'STRIPE:', !!process.env.STRIPE_SECRET_KEY,
   'SUPABASE_URL:', !!process.env.SUPABASE_URL,
   'SUPABASE_SERVICE_KEY:', !!process.env.SUPABASE_SERVICE_KEY,
+  'META_CAPI:', !!(process.env.FB_PIXEL_ID && process.env.FB_CAPI_ACCESS_TOKEN),
 );
 
 const app = express();
@@ -89,5 +90,8 @@ app.listen(PORT, '0.0.0.0', () => {
   }
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_KEY) {
     console.warn('⚠️  SUPABASE_URL / SUPABASE_SERVICE_KEY not set — paid state and savings counter will not persist.');
+  }
+  if (!process.env.FB_PIXEL_ID || !process.env.FB_CAPI_ACCESS_TOKEN) {
+    console.warn('⚠️  FB_PIXEL_ID / FB_CAPI_ACCESS_TOKEN not set — server-side Meta CAPI events will be no-ops; browser pixel still fires.');
   }
 });

@@ -24,6 +24,7 @@ import {
   FooterV3,
 } from './components/LandingV3'
 import { streamSSE } from './lib/sse'
+import { trackLead, trackInitiateCheckout, trackPurchase } from './lib/fbq'
 import './App.css'
 import './components/LandingV3.css'
 
@@ -124,6 +125,15 @@ function App() {
     handleAnalyze(file)
   }
 
+  // ---- Fire Meta Pixel `Lead` once when the analysis completes ----
+  // Server-side CAPI also fires `Lead` from /api/analyze with a
+  // matching eventID (lead-${analysisId}); Meta dedupes the pair.
+  useEffect(() => {
+    if (stage === STAGES.DONE && analysisId) {
+      trackLead(analysisId)
+    }
+  }, [stage, analysisId])
+
   // ---- On mount: handle Stripe redirect return ----
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -170,6 +180,11 @@ function App() {
       })
       const data = await res.json()
       if (data.paid) {
+        // Browser Purchase. Server CAPI fires its own from the Stripe
+        // webhook with eventID purchase-${analysisId}; Meta dedupes
+        // the pair. trackPurchase() is sessionStorage-deduped so a
+        // page refresh after the redirect doesn't double-fire.
+        trackPurchase(id)
         setIsPaid(true)
         clearAnalysis(id)
       }
@@ -220,6 +235,10 @@ function App() {
       if (!res.ok || !data.url) {
         throw new Error(data.error || 'Could not start checkout.')
       }
+
+      // Browser InitiateCheckout. Server CAPI fires its own with the
+      // same eventID (ic-${analysisId}); Meta dedupes the pair.
+      trackInitiateCheckout(analysisId)
 
       window.location.href = data.url
     } catch (err) {

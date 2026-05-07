@@ -1,6 +1,7 @@
 import express from 'express';
 import Stripe from 'stripe';
 import * as store from '../lib/store.js';
+import * as meta from '../lib/meta.js';
 
 const router = express.Router();
 
@@ -47,6 +48,12 @@ router.post('/checkout', express.json(), async (req, res) => {
   const existing = await store.get(analysisId);
   if (!existing) await store.create(analysisId);
 
+  // Capture Meta signals (IP / UA / fbp / fbc cookies) at the moment
+  // the user clicks Unlock. The webhook (Stripe → us, server-to-server)
+  // doesn't have access to the user's browser, so we stash these in
+  // Stripe metadata and replay them when firing CAPI Purchase.
+  const fbSignals = meta.captureSignals(req);
+
   try {
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
@@ -61,12 +68,23 @@ router.post('/checkout', express.json(), async (req, res) => {
       }],
       // Carry the analysis ID through Stripe so the webhook can map back.
       client_reference_id: analysisId,
-      metadata: { analysisId },
+      metadata: { analysisId, ...fbSignals },
       success_url: `${APP_URL}/?paid=1&analysis_id=${encodeURIComponent(analysisId)}&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${APP_URL}/?canceled=1&analysis_id=${encodeURIComponent(analysisId)}`,
       // Optional: collect email so we can send the receipt + dispute letter later
       customer_creation: 'if_required',
     });
+
+    // Fire server-side InitiateCheckout. Browser fires the matching
+    // event with the same eventID (ic-${analysisId}); Meta dedupes.
+    // Fire-and-forget — never block the redirect on CAPI.
+    meta.sendEvent({
+      name: 'InitiateCheckout',
+      eventID: meta.eventID('ic', analysisId),
+      eventSourceUrl: APP_URL + '/',
+      req,
+      customData: { value: PRICE_USD_CENTS / 100, currency: 'USD' },
+    }).catch(() => {});
 
     res.json({ url: session.url, sessionId: session.id });
   } catch (err) {
@@ -154,6 +172,28 @@ export function webhookHandler(req, res) {
         console.error('[webhook] markPaid failed:', err)
       );
       console.log(`[webhook] ✅ analysis ${analysisId} marked paid`);
+
+      // Fire server-side Purchase via CAPI. Browser fires its own
+      // Purchase from the success page with the same eventID
+      // (purchase-${analysisId}); Meta dedupes the pair.
+      // Replay the IP/UA/fbp/fbc snapshot we stashed in checkout
+      // metadata when the user kicked off the session — the webhook
+      // request itself is server-to-server from Stripe and has none
+      // of the user's signals. Fire-and-forget.
+      const replayed = meta.replaySignals(session.metadata);
+      const valueUsd = (session.amount_total || PRICE_USD_CENTS) / 100;
+      meta.sendEvent({
+        name: 'Purchase',
+        eventID: meta.eventID('purchase', analysisId),
+        eventSourceUrl: `${APP_URL}/?paid=1&analysis_id=${encodeURIComponent(analysisId)}`,
+        userData: replayed,
+        customData: {
+          value: valueUsd,
+          currency: (session.currency || 'usd').toUpperCase(),
+        },
+      }).catch((err) =>
+        console.warn('[webhook] CAPI Purchase failed:', err?.message || err)
+      );
     }
   }
 

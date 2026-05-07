@@ -4,6 +4,7 @@ import { getClient } from '../lib/claude.js';
 import { DEMO_ANALYSIS } from '../lib/demoFixture.js';
 import * as store from '../lib/store.js';
 import { parseStats } from '../lib/parseStats.js';
+import * as meta from '../lib/meta.js';
 
 const router = express.Router();
 
@@ -90,6 +91,20 @@ router.post('/analyze', express.json({ limit: '25mb' }), async (req, res) => {
 
   const client = getClient();
 
+  // Server-side Meta CAPI Lead — fired once on a successful analysis
+  // completion. Browser fires its own `Lead` with the same eventID
+  // (lead-${analysisId}); Meta dedupes the pair. Fire-and-forget.
+  const fireCapiLead = () => {
+    meta.sendEvent({
+      name: 'Lead',
+      eventID: meta.eventID('lead', analysisId),
+      eventSourceUrl: (req.headers.origin || '') + '/',
+      req,
+    }).catch((err) =>
+      console.warn('[analyze] CAPI Lead failed:', err?.message || err)
+    );
+  };
+
   // ---- Demo mode (no key configured) ----
   if (!client) {
     sse(res, 'mode', { demo: true });
@@ -102,6 +117,7 @@ router.post('/analyze', express.json({ limit: '25mb' }), async (req, res) => {
       } catch (e) {
         console.error('[analyze:demo] setSavings failed:', e.message);
       }
+      if (!abortedRef.aborted) fireCapiLead();
     } catch (err) {
       // Log only message + status — the full error object can echo back the
       // request body, which includes bill text. We promise in store.js that
@@ -160,6 +176,8 @@ router.post('/analyze', express.json({ limit: '25mb' }), async (req, res) => {
         stopReason: final.stop_reason,
         usage: final.usage,
       });
+
+      fireCapiLead();
     }
   } catch (err) {
     // Log only message + status — the full Anthropic SDK error object can
