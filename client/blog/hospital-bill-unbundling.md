@@ -125,9 +125,11 @@ Upload your itemized bill. Our system scans it for the four most common error ca
 
 ### Related reading
 
-- [The 4 real errors on a hospital bill](https://tallymd.com/blog/hospital-bill-errors)
-- [Hospital bill dispute letter template](https://tallymd.com/blog/hospital-bill-dispute-letter-template)
-- [How to negotiate a hospital bill you can't afford](https://tallymd.com/blog/how-to-negotiate-a-hospital-bill)
+- [The 4 real errors on a hospital bill](/blog/hospital-bill-errors) — the framework that includes unbundling as one of four
+- [Hospital bill dispute letter template](/blog/hospital-bill-dispute-letter-template) — exact wording for an unbundling dispute
+- [Trauma activation fee: how to dispute a massive ER charge](/blog/trauma-activation-fee-dispute) — the single highest-dollar line item to audit
+- [The No Surprises Act explained](/blog/no-surprises-act-explained) — what your insurance and the hospital legally can't bill you for
+- [How to negotiate a hospital bill you can't afford](/blog/how-to-negotiate-a-hospital-bill) — the full audit-to-charity-care sequence
 
 ---
 

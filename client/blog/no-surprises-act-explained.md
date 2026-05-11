@@ -108,6 +108,14 @@ A [TallyMD audit](/hospital-bill-audit) checks every line item on your hospital 
 
 Upload your bill at [tallymd.com](/). We'll tell you exactly what's wrong with it and exactly what to say to the billing department.
 
+## Related reading
+
+- [The 4 real errors on your hospital bill](/blog/hospital-bill-errors) — the broader framework that includes balance-billing
+- [Hospital bill dispute letter template](/blog/hospital-bill-dispute-letter-template) — exact wording for an NSA-violation dispute
+- [Trauma activation fee: how to dispute a massive ER charge](/blog/trauma-activation-fee-dispute) — the most-disputable single ER line item
+- [What is unbundling on a hospital bill](/blog/hospital-bill-unbundling) — paired with NSA violations on most ER bills
+- [How to negotiate a hospital bill you can't afford](/blog/how-to-negotiate-a-hospital-bill) — the full audit-to-charity-care sequence
+
 ---
 
 *This post is general information, not legal advice. If your situation is complex — particularly involving large balances, collections, or credit reporting — talk to a patient advocate or healthcare attorney in your state.*

@@ -11,7 +11,7 @@ A hospital bill can feel final, but it usually is not the last word. Before you 
 
 The goal is not to sound angry. The goal is to create a clear paper trail that says: "I am reviewing this bill, I need more information, and I do not agree that the balance is final yet."
 
-Below is a copy-and-paste hospital bill dispute letter template you can use, plus a checklist of what to ask for before you pay.
+Below is a copy-and-paste hospital bill dispute letter template you can use, plus a checklist of what to ask for before you pay. For the broader, step-by-step process around the letter — itemized bill, EOB comparison, escalation paths — see our guide on [how to dispute a hospital bill](/dispute-hospital-bill).
 
 ## Before You Send the Letter
 
@@ -118,6 +118,14 @@ Your letter should ask the hospital to:
 ## Need Help Turning Your Bill Into a Dispute Letter?
 
 TallyMD reviews your itemized hospital bill, finds the documented errors worth disputing, and drafts a personalized dispute letter you can send to the billing department — for $39, with a 14-day refund window if it didn't help.
+
+## Related reading
+
+- [The 4 real errors on your hospital bill](/blog/hospital-bill-errors) — what to actually look for before you write the letter
+- [Trauma activation fee: how to dispute a massive ER charge](/blog/trauma-activation-fee-dispute) — paragraph-by-paragraph dispute language for one of the largest single line items
+- [The No Surprises Act explained](/blog/no-surprises-act-explained) — when balance-billing is illegal under federal law
+- [What is unbundling on a hospital bill](/blog/hospital-bill-unbundling) — how to spot bundled supplies billed twice
+- [How to negotiate a hospital bill you can't afford](/blog/how-to-negotiate-a-hospital-bill) — what to do after the dispute
 
 ## Disclaimer
 

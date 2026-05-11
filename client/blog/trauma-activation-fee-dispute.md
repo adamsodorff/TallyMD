@@ -143,6 +143,14 @@ Flat $39. Sixty seconds. If we don't find anything worth disputing in the first 
 
 Upload at [tallymd.com](/).
 
+## Related reading
+
+- [The 4 real errors on your hospital bill](/blog/hospital-bill-errors) — the broader framework that catches everything besides trauma activation
+- [Hospital bill dispute letter template](/blog/hospital-bill-dispute-letter-template) — full dispute letter template you can adapt
+- [The No Surprises Act explained](/blog/no-surprises-act-explained) — what hospitals legally can't bill you for ER care
+- [What is unbundling on a hospital bill](/blog/hospital-bill-unbundling) — paired error pattern on most ER bills
+- [How to negotiate a hospital bill you can't afford](/blog/how-to-negotiate-a-hospital-bill) — the full audit-to-charity-care sequence
+
 ---
 
 *This post is general information, not legal advice. State trauma billing rules and dispute timelines vary. For complex cases involving large balances, collections, or active litigation, consult a healthcare attorney or licensed patient advocate in your state.*
