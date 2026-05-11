@@ -323,7 +323,7 @@ const homepageHtml = patchHead(shell, {
   twitterTitle: 'TallyMD — Find hospital bill errors before you pay.',
   twitterDescription:
     '$39 audit. AI finds errors on your hospital bill, drafts your dispute letter, 14-day refund window.',
-  twitterCard: 'summary',
+  twitterCard: 'summary_large_image',
   jsonLd: homepageJsonLd,
 });
 fs.writeFileSync(INDEX_SHELL, homepageHtml);
@@ -405,7 +405,7 @@ const blogIndexHtml = patchHead(shell, {
     'Plain-language guides on auditing your hospital bill, spotting real billing errors, and writing dispute letters that hospitals actually take seriously.',
   ogType: 'website',
   ogImage: FALLBACK_OG_IMAGE,
-  twitterCard: 'summary',
+  twitterCard: 'summary_large_image',
   jsonLd: blogIndexLd,
 });
 
@@ -439,7 +439,7 @@ for (const page of legalPages) {
     ogDescription: page.description,
     ogType: 'website',
     ogImage: FALLBACK_OG_IMAGE,
-    twitterCard: 'summary',
+    twitterCard: 'summary_large_image',
   });
   const dir = path.join(DIST, page.slug);
   fs.mkdirSync(dir, { recursive: true });
@@ -485,7 +485,7 @@ for (const seo of SEO_PAGES_LIST) {
     ogImage: FALLBACK_OG_IMAGE,
     twitterTitle: seo.h1,
     twitterDescription: seo.metaDescription || seo.description,
-    twitterCard: 'summary',
+    twitterCard: 'summary_large_image',
     jsonLd,
   });
 
@@ -505,7 +505,7 @@ const notFoundHtml = patchHead(shell, {
   ogDescription: 'The page you were looking for could not be found on TallyMD.',
   ogType: 'website',
   ogImage: FALLBACK_OG_IMAGE,
-  twitterCard: 'summary',
+  twitterCard: 'summary_large_image',
   robots: 'noindex, nofollow',
 });
 fs.writeFileSync(path.join(DIST, '404.html'), notFoundHtml);
