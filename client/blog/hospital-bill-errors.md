@@ -109,6 +109,8 @@ Mixing these into a dispute letter as if they're errors is the fastest way to ge
 
 ## How to actually dispute
 
+For the full process end-to-end, see our [step-by-step guide to disputing a hospital bill](/dispute-hospital-bill). The short version:
+
 Once you've identified specific errors in the four categories above:
 
 1. Call billing and ask for a fully itemized bill if you don't have one.
@@ -157,3 +159,11 @@ I built TallyMD because my family kept getting bills that didn't make sense, and
 TallyMD reads your bill against the four categories above, identifies actual documented errors with specific evidence, and generates a dispute letter ready to send. $39 flat, with a no-questions-asked refund within 14 days of purchase.
 
 But honestly, even if you do this audit yourself with a calculator and the framework above, you're already ahead of 95% of patients. Hospitals depend on the fact that most people just pay. Don't be most people.
+
+## Related reading
+
+- [Hospital bill dispute letter template](/blog/hospital-bill-dispute-letter-template) — the exact wording to use when you find an error
+- [Trauma activation fee: how to dispute a massive ER charge](/blog/trauma-activation-fee-dispute) — a single line item that's often $15K–$50K and frequently wrong
+- [The No Surprises Act explained](/blog/no-surprises-act-explained) — what hospitals legally can't bill you for
+- [What is unbundling on a hospital bill](/blog/hospital-bill-unbundling) — deep dive on error category #3
+- [How to negotiate a hospital bill you can't afford](/blog/how-to-negotiate-a-hospital-bill) — the full audit-to-charity-care sequence

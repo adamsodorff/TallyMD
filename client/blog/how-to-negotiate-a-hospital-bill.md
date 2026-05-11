@@ -354,7 +354,15 @@ I built **TallyMD** because my family kept getting bills that didn't make sense,
 
 But honestly, even if you do this whole sequence yourself with a calculator and the framework above, you're already ahead of 95% of patients. Hospitals depend on the fact that most people just pay. Don't be most people.
 
-[**Audit your hospital bill →**](https://tallymd.com)
+[**Audit your hospital bill →**](/)
+
+## Related reading
+
+- [The 4 real errors on your hospital bill](/blog/hospital-bill-errors) — start here before you negotiate; you may not owe what you think
+- [Hospital bill dispute letter template](/blog/hospital-bill-dispute-letter-template) — the exact wording to use in step one of the sequence above
+- [Trauma activation fee: how to dispute a massive ER charge](/blog/trauma-activation-fee-dispute) — single-line-item dispute that often dwarfs everything else
+- [The No Surprises Act explained](/blog/no-surprises-act-explained) — what your insurance and the hospital legally can't bill you for
+- [What is unbundling on a hospital bill](/blog/hospital-bill-unbundling) — the most underused line-item dispute
 
 ---
 

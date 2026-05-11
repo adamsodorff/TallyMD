@@ -58,6 +58,16 @@ export const SEO_PAGES_LIST = [
 <h2>Before you start an audit</h2>
 <p>You need the <a href="/itemized-hospital-bill">fully itemized hospital bill</a>, not the summary statement. Hospitals are required to provide the itemized version for free under HIPAA. Once you have it, an audit only takes a minute. <a href="/blog/hospital-bill-errors">See the longer guide</a> on how to read the four error patterns yourself.</p>
 
+<h2>Related guides</h2>
+<ul>
+  <li><a href="/blog/hospital-bill-errors">The 4 real errors on your hospital bill</a> — the framework behind every audit</li>
+  <li><a href="/blog/trauma-activation-fee-dispute">Trauma activation fee: how to dispute a massive ER charge</a> — the single highest-dollar line item to audit</li>
+  <li><a href="/blog/no-surprises-act-explained">The No Surprises Act explained</a> — when the hospital legally can&rsquo;t bill you</li>
+  <li><a href="/blog/hospital-bill-unbundling">What is unbundling on a hospital bill</a> — error category #3 in depth</li>
+  <li><a href="/blog/hospital-bill-dispute-letter-template">Hospital bill dispute letter template</a> — exact wording to send</li>
+  <li><a href="/blog/how-to-negotiate-a-hospital-bill">How to negotiate a hospital bill you can&rsquo;t afford</a> — the full audit-to-charity-care sequence</li>
+</ul>
+
 <h2>Frequently asked questions</h2>
 
 <h3>How much does a hospital bill audit cost?</h3>
@@ -150,6 +160,16 @@ export const SEO_PAGES_LIST = [
   <li>Confusion about insurance contractual adjustments showing as negative line items — those are the discount your insurer already negotiated.</li>
 </ul>
 
+<h2>Related guides</h2>
+<ul>
+  <li><a href="/blog/hospital-bill-errors">The 4 real errors on your hospital bill</a> — what to look for before you draft the letter</li>
+  <li><a href="/blog/trauma-activation-fee-dispute">Trauma activation fee: how to dispute a massive ER charge</a> — paragraph-by-paragraph dispute language for the largest single ER line item</li>
+  <li><a href="/blog/no-surprises-act-explained">The No Surprises Act explained</a> — when balance billing is illegal and how to flag it in your letter</li>
+  <li><a href="/blog/hospital-bill-unbundling">What is unbundling on a hospital bill</a> — how to spot bundled charges billed twice</li>
+  <li><a href="/blog/hospital-bill-dispute-letter-template">Hospital bill dispute letter template</a> — copy-paste template for the most common scenarios</li>
+  <li><a href="/blog/how-to-negotiate-a-hospital-bill">How to negotiate a hospital bill you can&rsquo;t afford</a> — what to do after the dispute</li>
+</ul>
+
 <h2>Frequently asked questions</h2>
 
 <h3>Do I have to pay a hospital bill while I&rsquo;m disputing it?</h3>
@@ -233,6 +253,16 @@ export const SEO_PAGES_LIST = [
 
 <h2>If you don&rsquo;t want to do it yourself</h2>
 <p>TallyMD audits an itemized bill in about 60 seconds for $39 flat. We check the four error patterns, return a plain-English findings report, and draft a <a href="/medical-bill-dispute-letter-template">dispute letter</a> referencing your specific account number, dates, and line items. Refund within 14 days, no questions asked.</p>
+
+<h2>Related guides</h2>
+<ul>
+  <li><a href="/blog/hospital-bill-errors">The 4 real errors on your hospital bill</a> — what to look for once you have the itemized version</li>
+  <li><a href="/blog/trauma-activation-fee-dispute">Trauma activation fee: how to dispute a massive ER charge</a> — single line item, often $15K+</li>
+  <li><a href="/blog/no-surprises-act-explained">The No Surprises Act explained</a> — what your insurance and the hospital legally can&rsquo;t bill you</li>
+  <li><a href="/blog/hospital-bill-unbundling">What is unbundling on a hospital bill</a> — the most underused dispute</li>
+  <li><a href="/blog/hospital-bill-dispute-letter-template">Hospital bill dispute letter template</a> — exact wording to send</li>
+  <li><a href="/blog/how-to-negotiate-a-hospital-bill">How to negotiate a hospital bill you can&rsquo;t afford</a> — full audit-to-charity-care sequence</li>
+</ul>
 
 <h2>Frequently asked questions</h2>
 
@@ -373,6 +403,16 @@ Enclosures: Itemized statement; Explanation of Benefits
 
 <h2>If you&rsquo;d rather not write the letter yourself</h2>
 <p>TallyMD generates a dispute letter exactly like this one — populated with your account number, dates of service, and the specific CPT codes flagged in your bill — for $39 flat. <a href="/hospital-bill-audit">See how the audit works</a> or <a href="/#upload">upload your bill</a> to start.</p>
+
+<h2>Related guides</h2>
+<ul>
+  <li><a href="/blog/hospital-bill-errors">The 4 real errors on your hospital bill</a> — what your letter should focus on</li>
+  <li><a href="/blog/trauma-activation-fee-dispute">Trauma activation fee: how to dispute a massive ER charge</a> — paragraph-by-paragraph dispute language</li>
+  <li><a href="/blog/no-surprises-act-explained">The No Surprises Act explained</a> — when balance billing is illegal</li>
+  <li><a href="/blog/hospital-bill-unbundling">What is unbundling on a hospital bill</a> — the most underused dispute</li>
+  <li><a href="/blog/hospital-bill-dispute-letter-template">Hospital bill dispute letter template (blog version)</a> — alternate longer-form template</li>
+  <li><a href="/blog/how-to-negotiate-a-hospital-bill">How to negotiate a hospital bill you can&rsquo;t afford</a> — what to do after the dispute</li>
+</ul>
 
 <h2>Frequently asked questions</h2>
 
