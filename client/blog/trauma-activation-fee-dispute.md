@@ -7,6 +7,8 @@ readTime: "8 min read"
 author: "Adam Sodorff"
 ---
 
+**Last reviewed:** May 11, 2026 · **Reviewed against:** HHS-OIG Report A-01-23-00500 (Sept 23, 2025), CMS billing requirements for trauma team activations, the No Surprises Act, and the American College of Surgeons verified trauma center registry.
+
 You went to the ER. You walked in on your own. They cleaned a wound, ran a CT, sent you home with ibuprofen. A week later, the itemized bill shows a single line — **"trauma activation," $32,800** — and it accounts for most of what you owe.
 
 You're not alone, and the bill is often wrong. In September 2025, the HHS Office of Inspector General published a federal audit finding that **77% of Medicare trauma team activation claims did not comply with federal billing requirements** — an estimated $2.4 billion in unallowable charges over a 30-month window. ([OIG report A-01-23-00500](https://oig.hhs.gov/reports/all/2025/hospitals-charged-cms-for-trauma-team-activations-that-did-not-comply-with-federal-requirements/))
