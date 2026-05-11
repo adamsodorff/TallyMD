@@ -44,7 +44,8 @@ const INDEX_SHELL = path.join(DIST, 'index.html');
 
 const SITE_URL = 'https://tallymd.com';
 const SITE_NAME = 'TallyMD';
-const FALLBACK_OG_IMAGE = `${SITE_URL}/favicon.svg`;
+const FALLBACK_OG_IMAGE = `${SITE_URL}/og-image.png`;
+const PUBLISHER_LOGO = `${SITE_URL}/favicon.svg`;
 const TODAY_ISO = new Date().toISOString().slice(0, 10);
 
 // ---------------- helpers ----------------
@@ -258,7 +259,7 @@ const homepageJsonLd = [
     '@type': 'Organization',
     name: 'TallyMD',
     url: SITE_URL,
-    logo: FALLBACK_OG_IMAGE,
+    logo: PUBLISHER_LOGO,
     sameAs: [],
     contactPoint: [
       {
@@ -345,7 +346,7 @@ for (const post of posts) {
       url: SITE_URL,
       logo: {
         '@type': 'ImageObject',
-        url: FALLBACK_OG_IMAGE,
+        url: PUBLISHER_LOGO,
       },
     },
     mainEntityOfPage: { '@id': post.canonical },
