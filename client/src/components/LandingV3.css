@@ -1219,18 +1219,19 @@
 
   .invoice-paid {
     position: absolute;
-    top: 130px;
-    right: -30px;
-    transform: rotate(14deg);
+    top: -22px;
+    right: 28px;
+    transform: rotate(-7deg);
     border: 2.5px solid var(--stamp-green);
     color: var(--stamp-green);
     font-family: 'JetBrains Mono', monospace;
     font-weight: 700;
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 0.2em;
-    padding: 8px 16px;
+    padding: 6px 12px;
     z-index: 4;
     opacity: 0.85;
+    background: var(--paper);
   }
   .invoice-paid::after {
     content: '';
@@ -1405,7 +1406,7 @@
     .footer-cols { grid-template-columns: 1fr 1fr; gap: 24px; }
     section { padding: 72px 0; }
     .section-title { font-size: 32px; }
-    .invoice-paid { right: 12px; top: 110px; font-size: 10px; padding: 6px 12px; }
+    .invoice-paid { right: 14px; top: -18px; font-size: 10px; padding: 5px 10px; }
     .hero-cta-row { flex-direction: column; align-items: flex-start; gap: 14px; }
     .secondary-link { padding: 0; }
     .bill-row {

@@ -162,7 +162,7 @@ const TERMS_HTML = `<div class="terms-doc">
 
 <p>
 TallyMD<br/>
-Email: adamsodorff@icloud.com<br/>
+Email: hello@tallymd.com<br/>
 Website: <a href="https://tallymd.com">https://tallymd.com</a>
 </p>
 
