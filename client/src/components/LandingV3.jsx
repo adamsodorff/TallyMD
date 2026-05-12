@@ -126,7 +126,7 @@ export function HeroV3({ onUploadClick, isBusy }) {
               <div className="bill-row">
                 <span className="code">99284</span>
                 <span className="desc">ED VISIT, LEVEL 4</span>
-                <span className="amt">$1,892.00</span>
+                <span className="amt">$1,844.00</span>
               </div>
               <div className="bill-row flagged">
                 <span className="code">76700</span>
@@ -457,7 +457,7 @@ export function WhereWeFitV3() {
 
           <div className="compare-row">
             <div className="compare-cell label-cell">Best for</div>
-            <div className="compare-cell us-cell" data-label="TallyMD"><strong>Bills $500 – $15K</strong><span className="small">Where the obvious errors live</span></div>
+            <div className="compare-cell us-cell" data-label="TallyMD"><strong>Bills $2K – $15K</strong><span className="small">Where the obvious errors live</span></div>
             <div className="compare-cell" data-label="Negotiation services"><strong>Bills above $15K</strong><span className="small">Where their cut justifies the cost</span></div>
             <div className="compare-cell" data-label="DIY"><strong>Anyone with time</strong><span className="small">And patience for billing language</span></div>
           </div>

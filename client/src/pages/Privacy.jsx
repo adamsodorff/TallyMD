@@ -12,7 +12,7 @@ const PRIVACY_HTML = `<div class="privacy-doc">
 
 <h2>1. Who We Are</h2>
 
-<p>TallyMD is operated by Adam Sodorff, an individual based in the State of Mississippi, USA. TallyMD is independent and is not affiliated with any hospital, healthcare network, insurance carrier, employer benefits program, debt collector, or law firm. We can be reached at <a href="mailto:adamsodorff@icloud.com">adamsodorff@icloud.com</a>.</p>
+<p>TallyMD is operated by Adam Sodorff, an individual based in the State of Mississippi, USA. TallyMD is independent and is not affiliated with any hospital, healthcare network, insurance carrier, employer benefits program, debt collector, or law firm. We can be reached at <a href="mailto:hello@tallymd.com">hello@tallymd.com</a>.</p>
 
 <h2>2. What We Collect</h2>
 
@@ -121,7 +121,7 @@ const PRIVACY_HTML = `<div class="privacy-doc">
 <li>Object to processing (for example, opt out of any future product update emails).</li>
 </ul>
 
-<p>To exercise any of these rights, email <a href="mailto:adamsodorff@icloud.com">adamsodorff@icloud.com</a> from the address you used at purchase. We will respond within 30 days.</p>
+<p>To exercise any of these rights, email <a href="mailto:hello@tallymd.com">hello@tallymd.com</a> from the address you used at purchase. We will respond within 30 days.</p>
 
 <p>Residents of California, Colorado, Connecticut, Virginia, and other states with comprehensive privacy laws may have additional rights under their state laws, including the right to non-discrimination for exercising those rights and the right to appeal denied requests. We honor all such requests in line with the applicable state law.</p>
 
@@ -139,7 +139,7 @@ const PRIVACY_HTML = `<div class="privacy-doc">
 
 <p>
 TallyMD<br/>
-Email: <a href="mailto:adamsodorff@icloud.com">adamsodorff@icloud.com</a><br/>
+Email: <a href="mailto:hello@tallymd.com">hello@tallymd.com</a><br/>
 Website: <a href="https://tallymd.com">https://tallymd.com</a>
 </p>
 
