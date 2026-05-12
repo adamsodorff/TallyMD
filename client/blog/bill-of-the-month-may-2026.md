@@ -2,7 +2,7 @@
 title: "Bill of the Month: A $21,485 ER Bill, Audited Line by Line"
 description: "A bike accident, a CT, a forearm cast, and a bill that didn't make sense. After a full audit, $9,440 came off — here's the line-by-line walkthrough."
 slug: bill-of-the-month-may-2026
-date: 2026-05-25
+date: 2026-05-11
 readTime: "10 min read"
 author: "Adam Sodorff"
 ---
