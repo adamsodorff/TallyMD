@@ -121,6 +121,7 @@ TallyMD reviews your itemized hospital bill, finds the documented errors worth d
 
 ## Related reading
 
+- [How to read an itemized hospital bill](/blog/how-to-read-an-itemized-hospital-bill) — decode the 9 columns on the bill before you start drafting the letter
 - [The 4 real errors on your hospital bill](/blog/hospital-bill-errors) — what to actually look for before you write the letter
 - [Trauma activation fee: how to dispute a massive ER charge](/blog/trauma-activation-fee-dispute) — paragraph-by-paragraph dispute language for one of the largest single line items
 - [The No Surprises Act explained](/blog/no-surprises-act-explained) — when balance-billing is illegal under federal law

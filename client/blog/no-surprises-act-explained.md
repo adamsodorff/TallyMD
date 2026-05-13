@@ -110,6 +110,7 @@ Upload your bill at [tallymd.com](/). We'll tell you exactly what's wrong with i
 
 ## Related reading
 
+- [How to read an itemized hospital bill](/blog/how-to-read-an-itemized-hospital-bill) — the EOB-vs-bill reconciliation that catches most NSA balance-billing violations
 - [The 4 real errors on your hospital bill](/blog/hospital-bill-errors) — the broader framework that includes balance-billing
 - [Hospital bill dispute letter template](/blog/hospital-bill-dispute-letter-template) — exact wording for an NSA-violation dispute
 - [Trauma activation fee: how to dispute a massive ER charge](/blog/trauma-activation-fee-dispute) — the most-disputable single ER line item
