@@ -75,7 +75,7 @@ The OIG audit and patient-side dispute experience point to the same red flags. I
 
 Not the summary statement. The itemized bill should show the trauma activation as a separate line with a revenue code (681, 682, 683, or 684) and a CPT code (typically G0390 for Medicare, or facility-coded equivalents). Hospitals must provide the itemized bill for free under HIPAA.
 
-If you don't have one yet, see our guide on [how to read your itemized hospital bill](/itemized-hospital-bill).
+If you don't have one yet, see our guide on [how to read an itemized hospital bill](/blog/how-to-read-an-itemized-hospital-bill).
 
 ### 2. Request the trauma activation log and chart
 
@@ -147,6 +147,7 @@ Upload at [tallymd.com](/).
 
 ## Related reading
 
+- [How to read an itemized hospital bill](/blog/how-to-read-an-itemized-hospital-bill) — what revenue codes 0681–0684 actually mean and how to spot them on the bill
 - [The 4 real errors on your hospital bill](/blog/hospital-bill-errors) — the broader framework that catches everything besides trauma activation
 - [Hospital bill dispute letter template](/blog/hospital-bill-dispute-letter-template) — full dispute letter template you can adapt
 - [The No Surprises Act explained](/blog/no-surprises-act-explained) — what hospitals legally can't bill you for ER care

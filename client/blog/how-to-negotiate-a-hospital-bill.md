@@ -358,6 +358,7 @@ But honestly, even if you do this whole sequence yourself with a calculator and 
 
 ## Related reading
 
+- [How to read an itemized hospital bill](/blog/how-to-read-an-itemized-hospital-bill) — the column-by-column decoder for step 1 of the audit
 - [The 4 real errors on your hospital bill](/blog/hospital-bill-errors) — start here before you negotiate; you may not owe what you think
 - [Hospital bill dispute letter template](/blog/hospital-bill-dispute-letter-template) — the exact wording to use in step one of the sequence above
 - [Trauma activation fee: how to dispute a massive ER charge](/blog/trauma-activation-fee-dispute) — single-line-item dispute that often dwarfs everything else
