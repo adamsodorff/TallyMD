@@ -417,16 +417,16 @@
   }
 
   .note-1 {
-    top: 17%;
-    right: -104px;
-    width: 128px;
+    top: 33%;
+    right: -100px;
+    width: 118px;
     transform: rotate(-2deg);
   }
 
   .note-2 {
-    top: 31%;
-    left: -94px;
-    width: 108px;
+    top: 50%;
+    left: -98px;
+    width: 116px;
     text-align: right;
     transform: rotate(3deg);
   }
@@ -437,6 +437,23 @@
     width: 100px;
     transform: rotate(-2deg);
     font-size: 21px;
+  }
+
+  .bill-column {
+    position: relative;
+  }
+
+  .bill-caveat {
+    margin: 12px auto 0;
+    max-width: 380px;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-style: italic;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--margin);
+    text-align: center;
+    letter-spacing: 0.01em;
+    padding: 0 20px;
   }
 
   .stamp {
