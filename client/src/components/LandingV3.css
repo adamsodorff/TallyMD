@@ -417,18 +417,26 @@
   }
 
   .note-1 {
-    top: 30%;
-    right: -86px;
-    width: 110px;
+    top: 17%;
+    right: -104px;
+    width: 128px;
     transform: rotate(-2deg);
   }
 
   .note-2 {
-    bottom: 23%;
-    left: -88px;
-    width: 100px;
+    top: 31%;
+    left: -94px;
+    width: 108px;
     text-align: right;
     transform: rotate(3deg);
+  }
+
+  .note-3 {
+    bottom: 6%;
+    right: -86px;
+    width: 100px;
+    transform: rotate(-2deg);
+    font-size: 21px;
   }
 
   .stamp {
@@ -771,10 +779,14 @@
     opacity: 1;
     transition-delay: 1s;
   }
+  .audit-running .margin-note.note-3 {
+    opacity: 1;
+    transition-delay: 1.3s;
+  }
   .audit-running .stamp {
     opacity: 0.85;
     transform: rotate(8deg) scale(1);
-    transition-delay: 1.3s;
+    transition-delay: 1.6s;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -790,6 +802,7 @@
     }
     .margin-note.note-1 { transform: rotate(-2deg) !important; }
     .margin-note.note-2 { transform: rotate(3deg) !important; }
+    .margin-note.note-3 { transform: rotate(-2deg) !important; }
   }
 
   /* ============ SECTION HEADER ============ */
