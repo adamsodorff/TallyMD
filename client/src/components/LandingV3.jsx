@@ -126,50 +126,46 @@ export function HeroV3({ onUploadClick, isBusy }) {
               <div className="bill-row">
                 <span className="code">99284</span>
                 <span className="desc">ED VISIT, LEVEL 4</span>
-                <span className="amt">$1,844.00</span>
+                <span className="amt">$4,180.00</span>
               </div>
               <div className="bill-row flagged">
-                <span className="code">76700</span>
-                <span className="desc">US ABDOMEN, COMPLETE</span>
-                <span className="amt">$184.00</span>
+                <span className="code">G0390</span>
+                <span className="desc">TRAUMA ACTIVATION III</span>
+                <span className="amt">$8,345.00</span>
+              </div>
+              <div className="bill-row flagged">
+                <span className="code">70450</span>
+                <span className="desc">CT HEAD, PRO READ</span>
+                <span className="amt">$195.00</span>
               </div>
               <div className="bill-row flagged strike">
-                <span className="code">76700</span>
-                <span className="desc">US ABDOMEN, COMPLETE</span>
-                <span className="amt">$184.00</span>
+                <span className="code">70450</span>
+                <span className="desc">CT HEAD, PRO READ</span>
+                <span className="amt">$195.00</span>
+              </div>
+              <div className="bill-row">
+                <span className="code">29075</span>
+                <span className="desc">CAST APPLICATION</span>
+                <span className="amt">$620.00</span>
+              </div>
+              <div className="bill-row">
+                <span className="code">A4570</span>
+                <span className="desc">CAST TRAY</span>
+                <span className="amt">$215.00</span>
               </div>
               <div className="bill-row">
                 <span className="code">J3010</span>
                 <span className="desc">FENTANYL CITRATE 0.1MG</span>
                 <span className="amt">$48.00</span>
               </div>
-              <div className="bill-row">
-                <span className="code">A4550</span>
-                <span className="desc">SURGICAL TRAY</span>
-                <span className="amt">$112.00</span>
-              </div>
-              <div className="bill-row">
-                <span className="code">36415</span>
-                <span className="desc">VENIPUNCTURE COLLECTION</span>
-                <span className="amt">$36.00</span>
-              </div>
-              <div className="bill-row">
-                <span className="code">85025</span>
-                <span className="desc">CBC W/ AUTO DIFF</span>
-                <span className="amt">$60.00</span>
-              </div>
 
               <div className="bill-totals">
-                <span className="label">SUBTOTAL (LISTED)</span>
-                <span className="val">$2,516.00</span>
-                <span className="label">SUBTOTAL (CALCULATED)</span>
-                <span className="val" style={{ color: 'var(--audit-red)', textDecoration: 'underline', textDecorationColor: 'var(--audit-red)' }}>
-                  $2,468.00
-                </span>
+                <span className="label">SUBTOTAL</span>
+                <span className="val">$13,798.00</span>
                 <span className="label grand">AMOUNT DUE</span>
                 <span className="val grand">
-                  <span style={{ textDecoration: 'line-through', opacity: 0.45, marginRight: '0.4em', fontWeight: 'normal' }}>$2,468.00</span>
-                  <span style={{ color: 'var(--audit-red)' }}>$2,284.00</span>
+                  <span style={{ textDecoration: 'line-through', opacity: 0.4, marginRight: '0.45em', fontWeight: 'normal' }}>$13,798.00</span>
+                  <span style={{ color: 'var(--audit-red)' }}>$5,258.00</span>
                 </span>
               </div>
             </div>
@@ -177,11 +173,17 @@ export function HeroV3({ onUploadClick, isBusy }) {
             {/* Hand-written margin notes */}
             <div className="margin-notes-wrap">
               <div className="margin-note note-1">
-                duplicate!<br />
-                <span className="arrow">↙ −$184</span>
+                walk-in patient.<br />
+                no trauma team.<br />
+                <span className="arrow">↙ −$8,345</span>
               </div>
               <div className="margin-note note-2">
-                math off by $48 →
+                duplicate read!<br />
+                <span className="arrow">−$195 →</span>
+              </div>
+              <div className="margin-note note-3">
+                saved $8,540<br />
+                <span className="arrow">↗</span>
               </div>
             </div>
           </div>
