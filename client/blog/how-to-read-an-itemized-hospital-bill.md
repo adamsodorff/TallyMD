@@ -268,6 +268,7 @@ I built **TallyMD** to do that in 60 seconds. Upload the itemized bill — UB-04
 ## Related reading
 
 - [The 4 real errors on your hospital bill](/blog/hospital-bill-errors) — the framework the columns above are auditing against
+- [How to find duplicate charges on your hospital bill](/blog/how-to-find-duplicate-charges-on-hospital-bill) — the five-condition duplicate test applied to the modifier column above
 - [Hospital bill dispute letter template](/blog/hospital-bill-dispute-letter-template) — what to write once you've flagged a line
 - [What is unbundling on a hospital bill](/blog/hospital-bill-unbundling) — the column-3 modifier and column-1 revenue code pattern, deep-dived
 - [Trauma activation fee: how to dispute a massive ER charge](/blog/trauma-activation-fee-dispute) — what to do when you see revenue code 0681–0684

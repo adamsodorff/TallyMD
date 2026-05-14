@@ -126,6 +126,7 @@ Upload your itemized bill. Our system scans it for the four most common error ca
 ### Related reading
 
 - [How to read an itemized hospital bill](/blog/how-to-read-an-itemized-hospital-bill) — the column-by-column anatomy of the bill you're auditing for unbundling
+- [How to find duplicate charges on your hospital bill](/blog/how-to-find-duplicate-charges-on-hospital-bill) — the closely paired error pattern; unbundled lab components often look like duplicates
 - [The 4 real errors on a hospital bill](/blog/hospital-bill-errors) — the framework that includes unbundling as one of four
 - [Hospital bill dispute letter template](/blog/hospital-bill-dispute-letter-template) — exact wording for an unbundling dispute
 - [Trauma activation fee: how to dispute a massive ER charge](/blog/trauma-activation-fee-dispute) — the single highest-dollar line item to audit
