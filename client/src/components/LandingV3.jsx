@@ -106,6 +106,7 @@ export function HeroV3({ onUploadClick, isBusy }) {
           </div>
 
           {/* Bill artifact */}
+          <div className="bill-column">
           <div className="bill-stage">
             <div className="bill">
               <div className="stamp">FLAGGED</div>
@@ -124,48 +125,53 @@ export function HeroV3({ onUploadClick, isBusy }) {
               </div>
 
               <div className="bill-row">
-                <span className="code">99284</span>
-                <span className="desc">ED VISIT, LEVEL 4</span>
-                <span className="amt">$4,180.00</span>
+                <span className="code">99283</span>
+                <span className="desc">ED VISIT, LEVEL 3</span>
+                <span className="amt">$896.00</span>
               </div>
-              <div className="bill-row flagged">
-                <span className="code">G0390</span>
-                <span className="desc">TRAUMA ACTIVATION III</span>
-                <span className="amt">$8,345.00</span>
+              <div className="bill-row">
+                <span className="code">99283</span>
+                <span className="desc">ED PHYSICIAN PRO FEE</span>
+                <span className="amt">$425.00</span>
               </div>
-              <div className="bill-row flagged">
-                <span className="code">70450</span>
-                <span className="desc">CT HEAD, PRO READ</span>
-                <span className="amt">$195.00</span>
+              <div className="bill-row">
+                <span className="code">73090</span>
+                <span className="desc">X-RAY, FOREARM 2 VIEWS</span>
+                <span className="amt">$285.00</span>
+              </div>
+              <div className="bill-row">
+                <span className="code">73090</span>
+                <span className="desc">RADIOLOGY READ</span>
+                <span className="amt">$145.00</span>
               </div>
               <div className="bill-row flagged strike">
-                <span className="code">70450</span>
-                <span className="desc">CT HEAD, PRO READ</span>
-                <span className="amt">$195.00</span>
+                <span className="code">73090</span>
+                <span className="desc">RADIOLOGY READ</span>
+                <span className="amt">$145.00</span>
               </div>
               <div className="bill-row">
                 <span className="code">29075</span>
                 <span className="desc">CAST APPLICATION</span>
-                <span className="amt">$620.00</span>
+                <span className="amt">$385.00</span>
               </div>
-              <div className="bill-row">
+              <div className="bill-row flagged">
                 <span className="code">A4570</span>
                 <span className="desc">CAST TRAY</span>
                 <span className="amt">$215.00</span>
               </div>
-              <div className="bill-row">
-                <span className="code">J3010</span>
-                <span className="desc">FENTANYL CITRATE 0.1MG</span>
-                <span className="amt">$48.00</span>
+              <div className="bill-row flagged">
+                <span className="code">A4590</span>
+                <span className="desc">CAST MATERIAL</span>
+                <span className="amt">$95.00</span>
               </div>
 
               <div className="bill-totals">
                 <span className="label">SUBTOTAL</span>
-                <span className="val">$13,798.00</span>
+                <span className="val">$2,591.00</span>
                 <span className="label grand">AMOUNT DUE</span>
                 <span className="val grand">
-                  <span style={{ textDecoration: 'line-through', opacity: 0.4, marginRight: '0.45em', fontWeight: 'normal' }}>$13,798.00</span>
-                  <span style={{ color: 'var(--audit-red)' }}>$5,258.00</span>
+                  <span style={{ textDecoration: 'line-through', opacity: 0.4, marginRight: '0.45em', fontWeight: 'normal' }}>$2,591.00</span>
+                  <span style={{ color: 'var(--audit-red)' }}>$2,136.00</span>
                 </span>
               </div>
             </div>
@@ -173,19 +179,25 @@ export function HeroV3({ onUploadClick, isBusy }) {
             {/* Hand-written margin notes */}
             <div className="margin-notes-wrap">
               <div className="margin-note note-1">
-                walk-in patient.<br />
-                no trauma team.<br />
-                <span className="arrow">↙ −$8,345</span>
+                duplicate read!<br />
+                <span className="arrow">↙ −$145</span>
               </div>
               <div className="margin-note note-2">
-                duplicate read!<br />
-                <span className="arrow">−$195 →</span>
+                supplies bundled<br />
+                in 29075<br />
+                <span className="arrow">−$310 →</span>
               </div>
               <div className="margin-note note-3">
-                saved $8,540<br />
+                saved $455<br />
                 <span className="arrow">↗</span>
               </div>
             </div>
+          </div>
+
+          {/* Honesty caveat — composite, not a guarantee */}
+          <p className="bill-caveat">
+            Composite based on real audits. Findings vary by bill — many audits find $200–$1,500 in disputable errors; some find none.
+          </p>
           </div>
         </div>
       </div>
