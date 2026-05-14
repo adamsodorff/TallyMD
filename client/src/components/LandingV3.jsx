@@ -167,7 +167,10 @@ export function HeroV3({ onUploadClick, isBusy }) {
                   $2,468.00
                 </span>
                 <span className="label grand">AMOUNT DUE</span>
-                <span className="val grand">$2,516.00</span>
+                <span className="val grand">
+                  <span style={{ textDecoration: 'line-through', opacity: 0.45, marginRight: '0.4em', fontWeight: 'normal' }}>$2,516.00</span>
+                  <span style={{ color: 'var(--audit-red)' }}>$2,284.00</span>
+                </span>
               </div>
             </div>
 
