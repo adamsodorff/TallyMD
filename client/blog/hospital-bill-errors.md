@@ -163,6 +163,7 @@ But honestly, even if you do this audit yourself with a calculator and the frame
 ## Related reading
 
 - [How to read an itemized hospital bill](/blog/how-to-read-an-itemized-hospital-bill) — the 5 columns that catch overcharges, the 4 that don't, before you apply the framework above
+- [How to find duplicate charges on your hospital bill](/blog/how-to-find-duplicate-charges-on-hospital-bill) — deep dive on error category #1, the same-code-same-modifier-same-date test
 - [Hospital bill dispute letter template](/blog/hospital-bill-dispute-letter-template) — the exact wording to use when you find an error
 - [Trauma activation fee: how to dispute a massive ER charge](/blog/trauma-activation-fee-dispute) — a single line item that's often $15K–$50K and frequently wrong
 - [The No Surprises Act explained](/blog/no-surprises-act-explained) — what hospitals legally can't bill you for

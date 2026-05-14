@@ -148,6 +148,7 @@ Upload at [tallymd.com](/).
 ## Related reading
 
 - [How to read an itemized hospital bill](/blog/how-to-read-an-itemized-hospital-bill) — what revenue codes 0681–0684 actually mean and how to spot them on the bill
+- [How to find duplicate charges on your hospital bill](/blog/how-to-find-duplicate-charges-on-hospital-bill) — the smaller-dollar errors that frequently pair with a disputed trauma activation
 - [The 4 real errors on your hospital bill](/blog/hospital-bill-errors) — the broader framework that catches everything besides trauma activation
 - [Hospital bill dispute letter template](/blog/hospital-bill-dispute-letter-template) — full dispute letter template you can adapt
 - [The No Surprises Act explained](/blog/no-surprises-act-explained) — what hospitals legally can't bill you for ER care

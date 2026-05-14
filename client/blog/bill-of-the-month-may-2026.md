@@ -180,6 +180,7 @@ If you have a hospital bill you'd be willing to share for a future post, email a
 ## Related reading
 
 - [How to read an itemized hospital bill](/blog/how-to-read-an-itemized-hospital-bill) — the column-by-column decoder used to find every finding above
+- [How to find duplicate charges on your hospital bill](/blog/how-to-find-duplicate-charges-on-hospital-bill) — the $195 duplicate radiology read in this audit, deep-dived with more examples
 - [The 4 real errors on your hospital bill](/blog/hospital-bill-errors) — the framework this audit was built around
 - [Trauma activation fee: how to dispute a massive ER charge](/blog/trauma-activation-fee-dispute) — the $8,345 finding in this audit, deep-dived
 - [What is unbundling on a hospital bill](/blog/hospital-bill-unbundling) — the $435 finding, with more examples
