@@ -37,7 +37,7 @@ export default function SeoLanding({ slug }) {
     <>
       <BlogNav />
 
-      <main className="blog-shell">
+      <main id="main-content" className="blog-shell">
         <article className="post">
           <header className="post-head container">
             <p className="blog-eyebrow">Guide</p>

@@ -176,23 +176,26 @@ export default function Terms() {
   }, []);
 
   return (
-    <div style={{
-      maxWidth: '760px',
-      margin: '0 auto',
-      padding: '48px 24px 96px',
-      fontFamily: '-apple-system, BlinkMacSystemFont, Inter, sans-serif',
-      color: '#1a1a1a',
-      lineHeight: '1.6',
-    }}>
-      <a href="/" style={{
-        color: '#52C97A',
-        textDecoration: 'none',
-        fontSize: '14px',
-        fontWeight: '500',
-        marginBottom: '24px',
-        display: 'inline-block',
-      }}>Back to TallyMD</a>
-      <div dangerouslySetInnerHTML={{ __html: TERMS_HTML }} />
-    </div>
+    <>
+      <a href="#main-content" className="skip-link">Skip to main content</a>
+      <main id="main-content" style={{
+        maxWidth: '760px',
+        margin: '0 auto',
+        padding: '48px 24px 96px',
+        fontFamily: '-apple-system, BlinkMacSystemFont, Inter, sans-serif',
+        color: '#1a1a1a',
+        lineHeight: '1.6',
+      }}>
+        <a href="/" style={{
+          color: '#52C97A',
+          textDecoration: 'none',
+          fontSize: '14px',
+          fontWeight: '500',
+          marginBottom: '24px',
+          display: 'inline-block',
+        }}>Back to TallyMD</a>
+        <div dangerouslySetInnerHTML={{ __html: TERMS_HTML }} />
+      </main>
+    </>
   );
 }

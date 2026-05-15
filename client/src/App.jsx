@@ -336,6 +336,9 @@ function App() {
 
   return (
     <div className="app">
+      {/* Accessibility: skip-to-main link surfaces on keyboard focus */}
+      <a href="#main-content" className="skip-link">Skip to main content</a>
+
       {/* Hidden file input — every "Upload your bill" CTA triggers this via triggerUpload() */}
       <input
         ref={fileInputRef}
@@ -382,7 +385,7 @@ function App() {
 
       {/* Marketing landing page (only on IDLE) */}
       {showLanding && (
-        <>
+        <main id="main-content">
           <HeroV3 onUploadClick={triggerUpload} isBusy={isBusy} />
           <LedgerV3 />
           <WhatWeLookForV3 />
@@ -394,12 +397,12 @@ function App() {
           <FAQV3 />
           <PricingV3 onUploadClick={triggerUpload} isBusy={isBusy} />
           <FooterV3 />
-        </>
+        </main>
       )}
 
       {/* Upload progress — shown briefly while the bill is being read */}
       {showStatus && (
-        <main className="app__main app__main--status">
+        <main id="main-content" className="app__main app__main--status">
           <div className="app__status-wrap">
             <AnalysisStatus stage={stage} error={error} />
           </div>
@@ -408,7 +411,7 @@ function App() {
 
       {/* Audit results / streaming analysis — replaces the marketing layer */}
       {showAnalysis && (
-        <main className="app__main app__main--analysis">
+        <main id="main-content" className="app__main app__main--analysis">
           <Analysis
             text={analysisText}
             isStreaming={stage === STAGES.ANALYZING}
