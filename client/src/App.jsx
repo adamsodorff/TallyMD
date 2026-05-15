@@ -106,6 +106,15 @@ function App() {
   const [isPaid, setIsPaid] = useState(false)
   const [unlocking, setUnlocking] = useState(false)
   const [paymentBanner, setPaymentBanner] = useState(null)
+  // D1 — explicit "validating" loading state between last LLM chunk and
+  // `done` event. Set true on SSE `validating` event, false on `done` or
+  // `error`. Letter unlock + the rest of the DONE UI are gated on stage
+  // flipping to DONE, which only happens after server-side validation
+  // completes — so unlock is naturally blocked. This flag just gives the
+  // user a clear "we're finishing a check" indicator instead of a silent
+  // pause between the last streamed line and the reveal.
+  const [isValidating, setIsValidating] = useState(false)
+  const [validationDrops, setValidationDrops] = useState(null)
   const abortRef = useRef(null)
   const fileInputRef = useRef(null)
 
@@ -261,6 +270,8 @@ function App() {
     setError('')
     setIsDemo(false)
     setIsPaid(false)
+    setIsValidating(false)
+    setValidationDrops(null)
     setPaymentBanner(null)
     // Scroll to top so user lands back on the marketing hero
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -357,10 +368,14 @@ function App() {
           onAnalysisId: (m) => setAnalysisId(m.analysisId),
           onMode: (m) => setIsDemo(Boolean(m.demo)),
           onDelta: (chunk) => setAnalysisText(prev => prev + chunk),
+          onValidating: () => setIsValidating(true),
+          onValidation: (m) => setValidationDrops(m),
           onDone: () => {
+            setIsValidating(false)
             setStage(STAGES.DONE)
           },
           onError: (msg) => {
+            setIsValidating(false)
             trackEvent('error_encountered', { error_type: 'audit_stream_failed', path: window.location.pathname })
             setError(msg)
             setStage(STAGES.ERROR)
@@ -473,6 +488,8 @@ function App() {
           <Analysis
             text={analysisText}
             isStreaming={stage === STAGES.ANALYZING}
+            isValidating={isValidating}
+            validationDrops={validationDrops}
             isPaid={isPaid}
             isDemo={isDemo}
             unlocking={unlocking}

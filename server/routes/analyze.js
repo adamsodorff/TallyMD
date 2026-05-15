@@ -168,6 +168,15 @@ router.post('/analyze', express.json({ limit: '25mb' }), async (req, res) => {
     if (!abortedRef.aborted) {
       const final = await stream.finalMessage();
 
+      // D1=A — explicit "validating" handshake before validateFindings runs.
+      // The customer sees the audit findings stream in live; before we emit
+      // `done` and allow the dispute letter to unlock, we run deterministic
+      // validation. This event tells the client to show a brief loading
+      // state and to KEEP the unlock button gated until `done` arrives.
+      // Without it, the gap between last-delta and `done` looks like a
+      // pause; with it, the user knows we're finishing a final check.
+      sse(res, 'validating', {});
+
       // Persist savings stats so the eventual paid-row update has them.
       // Errors here are non-fatal — the stream succeeds either way.
       //

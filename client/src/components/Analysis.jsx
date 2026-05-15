@@ -51,7 +51,7 @@ const flagAwareComponents = {
 }
 
 // ====== Streaming view (in-flight) ======
-function StreamingView({ text }) {
+function StreamingView({ text, validatingBanner }) {
   const ref = useRef(null)
   const followingRef = useRef(true)        // are we sticking to the bottom?
   const rafRef = useRef(null)               // requestAnimationFrame handle for smooth scroll
@@ -120,15 +120,18 @@ function StreamingView({ text }) {
         <div>
           <h2 className="analysis__title">
             <span className="analysis__pulse" />
-            Reviewing your bill
+            {validatingBanner ? 'Finalizing audit' : 'Reviewing your bill'}
           </h2>
           <p className="analysis__sub">
-            {completedSteps.length === 0
-              ? 'Reading the charges…'
-              : `Done with: ${completedSteps.join(' · ')}`}
+            {validatingBanner
+              ? 'Running a deterministic check on each finding before unlocking the dispute letter…'
+              : completedSteps.length === 0
+                ? 'Reading the charges…'
+                : `Done with: ${completedSteps.join(' · ')}`}
           </p>
         </div>
       </div>
+      {validatingBanner && <ValidatingBanner />}
       <div className="analysis__stream" ref={ref}>
         {text ? (
           <ReactMarkdown>{text}</ReactMarkdown>
@@ -140,7 +143,7 @@ function StreamingView({ text }) {
             <div className="skel-line" style={{ width: '70%' }} />
           </div>
         )}
-        {text && <span className="analysis__caret" />}
+        {text && !validatingBanner && <span className="analysis__caret" />}
       </div>
     </div>
   )
@@ -398,6 +401,36 @@ function ErrorState({ error, onReset }) {
   )
 }
 
+// ====== Validating banner — fills the gap between last LLM chunk and `done` ======
+function ValidatingBanner() {
+  return (
+    <div className="validating-banner" role="status" aria-live="polite">
+      <span className="validating-banner__spinner" aria-hidden="true" />
+      <div className="validating-banner__body">
+        <strong className="validating-banner__title">Finalizing audit…</strong>
+        <span className="validating-banner__sub">
+          Running a deterministic check on each finding before unlocking the dispute letter.
+        </span>
+      </div>
+    </div>
+  )
+}
+
+// ====== Validation drops banner — server dropped one or more hallucinated findings ======
+function ValidationDropsBanner({ drops }) {
+  if (!drops || !drops.droppedCount) return null
+  return (
+    <div className="validation-drops" role="status">
+      <strong className="validation-drops__title">
+        {drops.droppedCount === 1 ? '1 finding' : `${drops.droppedCount} findings`} removed by post-audit validation.
+      </strong>
+      <p className="validation-drops__sub">
+        Our validator couldn't confirm {drops.droppedCount === 1 ? 'it' : 'them'} against your bill text, so {drops.droppedCount === 1 ? "it isn't" : "they aren't"} part of the disputable total below. Better to drop a real finding than to ship a wrong one.
+      </p>
+    </div>
+  )
+}
+
 // ====== Clean audit empty-state — 0 errors, frame as a good outcome ======
 function CleanAuditBanner() {
   return (
@@ -424,9 +457,17 @@ function CleanAuditBanner() {
 }
 
 // ====== Main component ======
-export default function Analysis({ text, isStreaming, isPaid, isDemo, unlocking, onReset, onUnlock, error }) {
+export default function Analysis({ text, isStreaming, isValidating, validationDrops, isPaid, isDemo, unlocking, onReset, onUnlock, error }) {
   if (error) return <ErrorState error={error} onReset={onReset} />
-  if (isStreaming) return <StreamingView text={text} />
+  // While the LLM stream is mid-flight, render the streaming view. After
+  // the last chunk arrives the server runs validateFindings (1-2s); during
+  // that window `isValidating` is true and `isStreaming` is false. We
+  // keep the streaming view active during validation so the user doesn't
+  // see a half-rendered "done" state, with a small "Finalizing audit…"
+  // banner overlayed at the top.
+  if (isStreaming || isValidating) {
+    return <StreamingView text={text} validatingBanner={isValidating} />
+  }
 
   // Done streaming → parse and decide locked vs unlocked
   const sections = useMemo(() => parseAnalysis(text), [text])
@@ -452,6 +493,9 @@ export default function Analysis({ text, isStreaming, isPaid, isDemo, unlocking,
         <button className="results__reset" onClick={onReset}>New bill</button>
       </div>
 
+      {validationDrops && validationDrops.droppedCount > 0 && (
+        <ValidationDropsBanner drops={validationDrops} />
+      )}
       {isCleanAudit && <CleanAuditBanner />}
 
       <StatsCard stats={stats} isDemo={isDemo} />
