@@ -44,7 +44,7 @@ const INDEX_SHELL = path.join(DIST, 'index.html');
 
 const SITE_URL = 'https://tallymd.com';
 const SITE_NAME = 'TallyMD';
-const FALLBACK_OG_IMAGE = `${SITE_URL}/og-image.png`;
+const FALLBACK_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 const PUBLISHER_LOGO = `${SITE_URL}/favicon.svg`;
 const TODAY_ISO = new Date().toISOString().slice(0, 10);
 
