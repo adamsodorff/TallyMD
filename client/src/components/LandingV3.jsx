@@ -86,7 +86,7 @@ export function HeroV3({ onUploadClick, isBusy }) {
             </div>
             <h1>Find hospital bill errors <em>before you pay</em>.</h1>
             <p className="hero-lede">
-              Eight in ten itemized hospital bills contain billing errors. We audit yours in <strong>sixty seconds</strong>, draft the dispute letter, and charge <strong>$39 flat</strong>. Full refund within 14 days, no questions asked.
+              Eight in ten itemized hospital bills contain billing errors. We audit yours in <strong>sixty seconds</strong>, draft the dispute letter, and charge <strong>$39 flat</strong>. Full refund within 14 days — <strong>including if we find nothing worth disputing</strong>.
             </p>
             <div className="hero-cta-row">
               <button
@@ -98,7 +98,7 @@ export function HeroV3({ onUploadClick, isBusy }) {
               >
                 {isBusy ? 'Working…' : 'Upload your bill →'}
               </button>
-              <a href="#how" className="secondary-link">See how an audit works</a>
+              <a href="/sample-report.pdf" className="secondary-link" target="_blank" rel="noopener">See a real audit report (PDF) →</a>
             </div>
             <p className="hero-footnote">
               No account. No upsell. Files are deleted after the audit completes. Full refund available within 14 days of purchase, no questions asked.
@@ -196,7 +196,7 @@ export function HeroV3({ onUploadClick, isBusy }) {
 
           {/* Honesty caveat — composite, not a guarantee */}
           <p className="bill-caveat">
-            Composite based on real audits. Findings vary by bill — many audits find $200–$1,500 in disputable errors; some find none.
+            Sample shown. For a real audit walked through line by line, see <a href="/blog/bill-of-the-month-may-2026" style={{ color: 'inherit', textDecoration: 'underline' }}>May's Bill of the Month — $9,440 off a $21,485 ER bill →</a>
           </p>
           </div>
         </div>
@@ -528,6 +528,61 @@ export function WhatWeDontDoV3() {
   );
 }
 
+/* ============ TRUST BADGES (encryption / deletion / payments) ============ */
+export function TrustBadgesV3() {
+  const items = [
+    { label: 'Encrypted in transit', sub: 'TLS 1.3 end-to-end' },
+    { label: 'Files deleted after audit', sub: 'No archive, no training data' },
+    { label: 'No data sold', sub: 'Not to brokers, insurers, advertisers' },
+    { label: 'Stripe-secured payments', sub: 'PCI-compliant, never touches our servers' },
+  ];
+  return (
+    <section className="trust-badges-section" aria-label="Security and privacy">
+      <div className="container">
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gap: 24,
+            padding: '28px 0',
+            borderTop: '1px solid var(--rule)',
+            borderBottom: '1px solid var(--rule)',
+          }}
+        >
+          {items.map((it) => (
+            <div
+              key={it.label}
+              style={{ display: 'flex', flexDirection: 'column', gap: 4, textAlign: 'center' }}
+            >
+              <div
+                style={{
+                  fontFamily: '"JetBrains Mono", monospace',
+                  fontSize: 11,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  color: 'var(--ink)',
+                  fontWeight: 600,
+                }}
+              >
+                {it.label}
+              </div>
+              <div
+                style={{
+                  fontSize: 12,
+                  color: 'var(--margin)',
+                  fontFamily: '"IBM Plex Sans", sans-serif',
+                }}
+              >
+                {it.sub}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ============ FAQ ============ */
 export function FAQV3() {
   return (
@@ -562,9 +617,9 @@ export function FAQV3() {
               <span className="faq-toggle"></span>
             </summary>
             <div className="faq-body">
-              <p><strong>Full refund within 14 days of purchase. No questions asked.</strong></p>
-              <p>If the audit didn't find what you were hoping for, if you changed your mind, if the report wasn't useful — email us at <a href="mailto:hello@tallymd.com">hello@tallymd.com</a> within 14 days and we'll process the refund. No survey, no retention attempt, no fine print.</p>
-              <p>This is intentional. We want the price to be a no-brainer. If the audit isn't worth $39 to you, it shouldn't have cost you $39.</p>
+              <p><strong>Full refund within 14 days — including if we find nothing worth disputing.</strong></p>
+              <p>If the audit didn't flag anything material on your bill, or the report wasn't useful, or you changed your mind — email <a href="mailto:hello@tallymd.com">hello@tallymd.com</a> within 14 days and we refund every cent. Same day, no survey, no retention pitch, no fine print.</p>
+              <p>We do not count insurance adjustments as savings the way some bill-audit services do — those are write-offs your insurer already negotiated, not money in your pocket. If the report doesn't give you something real to dispute, you didn't get value, and you shouldn't have paid.</p>
             </div>
           </details>
 
