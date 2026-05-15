@@ -135,13 +135,13 @@ Federal rules give you significant protection while a medical bill is in active 
 For most trauma activation disputes — no. The framework above plus a written dispute letter handles the majority of cases. For bills above $25,000, anything already in collections, or class-action–type situations involving a single hospital system, talk to a healthcare attorney or licensed patient advocate.
 
 **What other errors should I check while I'm at it?**
-Trauma activation isn't the only thing wrong on most ER bills. See [the four real errors on your hospital bill](/blog/hospital-bill-errors) — duplicate line items, math discrepancies, [unbundling](/blog/hospital-bill-unbundling), and balance-billing violations under the [No Surprises Act](/blog/no-surprises-act-explained). Auditing all four at once gives you the strongest dispute letter.
+Trauma activation isn't the only thing wrong on most ER bills. See [the four real errors on your hospital bill](/blog/hospital-bill-errors) — duplicate line items, math discrepancies, [suspected unbundling](/blog/hospital-bill-unbundling), and charges contradicted by the bill itself. Balance billing under the [No Surprises Act](/blog/no-surprises-act-explained) is an adjacent issue worth checking against your EOB. Auditing the four categories at once gives you the strongest dispute letter.
 
 ## Where TallyMD fits in
 
 A trauma activation fee is exactly the kind of charge a [TallyMD audit](/hospital-bill-audit) is built for: a single high-dollar line item with specific federal billing rules that are routinely violated. Upload your itemized bill, our auditor checks the activation against the federal requirements, and you get a dispute letter that cites the OIG audit and the specific deficiencies on your chart.
 
-Flat $39. Sixty seconds. If we don't find anything worth disputing in the first 14 days, refund — no questions asked.
+Flat $39. Sixty seconds. Full refund within 14 days — including if we find nothing worth disputing.
 
 Upload at [tallymd.com](/).
 

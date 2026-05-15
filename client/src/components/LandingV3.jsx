@@ -86,7 +86,7 @@ export function HeroV3({ onUploadClick, isBusy }) {
             </div>
             <h1>Find hospital bill errors <em>before you pay</em>.</h1>
             <p className="hero-lede">
-              Eight in ten itemized hospital bills contain billing errors. We audit yours in <strong>sixty seconds</strong>, draft the dispute letter, and charge <strong>$39 flat</strong>. Full refund within 14 days — <strong>including if we find nothing worth disputing</strong>.
+              Upload your bill. Get a real audit and a dispute letter in <strong>sixty seconds</strong>. <strong>$39 flat</strong> — including a <strong>full refund within 14 days if we find nothing worth disputing</strong>.
             </p>
             <div className="hero-cta-row">
               <button
@@ -101,7 +101,7 @@ export function HeroV3({ onUploadClick, isBusy }) {
               <a href="/sample-report.pdf" className="secondary-link" target="_blank" rel="noopener">See a real audit report (PDF) →</a>
             </div>
             <p className="hero-footnote">
-              No account. No upsell. Files are deleted after the audit completes. Full refund available within 14 days of purchase, no questions asked.
+              No account required · Files deleted after audit · Stripe-secured payment
             </p>
           </div>
 
@@ -212,8 +212,8 @@ export function LedgerV3() {
       <div className="container">
         <div className="ledger-grid">
           <div className="ledger-cell">
-            <div className="num">80%</div>
-            <div className="label">Of medical bills contain errors</div>
+            <div className="num">$200+</div>
+            <div className="label">Typical disputable when we find anything</div>
           </div>
           <div className="ledger-cell">
             <div className="num">4</div>
@@ -229,7 +229,7 @@ export function LedgerV3() {
           </div>
         </div>
         <div className="ledger-source">
-          Patient billing advocate estimates &amp; published industry reports
+          $200+ reflects what TallyMD typically flags on bills with findings · 4 = the engine's flag categories · 60s is median audit runtime · $39 is the one-time price
         </div>
       </div>
     </div>
@@ -276,24 +276,24 @@ export function WhatWeLookForV3() {
 
           <div className="error-row">
             <div className="error-num">iii.</div>
-            <div className="error-name">Unbundled charges</div>
+            <div className="error-name">Suspected unbundling</div>
             <div className="error-desc">
-              Routine supplies billed à la carte when they should be wrapped into the room rate. Lab components billed separately when they should be grouped under a single panel code. The classic "$48 box of gauze" trick — and the same trick repeated on bloodwork.
+              Component charges billed à la carte when an NCCI Column 1 / Column 2 edit says they belong inside a parent procedure. Lab panel components billed individually instead of grouped under one panel code. We only flag when both the bundled and parent codes appear on the bill — no speculation.
               <br /><br />
               <em style={{ color: 'var(--margin)', fontFamily: '"Newsreader", serif' }}>
-                "Seven metabolic tests billed individually instead of CPT 80053."
+                "CPT 36415 venipuncture billed alongside CPT 80053 — bundled by NCCI."
               </em>
             </div>
           </div>
 
           <div className="error-row">
             <div className="error-num">iv.</div>
-            <div className="error-name">Charges that contradict the medical record</div>
+            <div className="error-name">Contradictory evidence on the bill</div>
             <div className="error-desc">
-              A medication billed when the chart says nothing was administered. An IV insertion charged when the nursing notes show no IV access established. The most damning kind of error — the hospital's own documentation contradicts the bill.
+              A line item the bill's own documentation contradicts. A medication charged when the discharge notes printed on the bill say nothing was administered. An IV procedure charged when the bill's notes say no IV access was established. We only flag when the contradiction is quotable from the bill itself — never from outside records.
               <br /><br />
               <em style={{ color: 'var(--margin)', fontFamily: '"Newsreader", serif' }}>
-                "Zofran 4mg billed. Discharge summary: 'no medications administered.'"
+                "Zofran 4mg charged. Bill's discharge note: 'no medications administered.'"
               </em>
             </div>
           </div>
@@ -401,7 +401,7 @@ export function AuditInDetailV3() {
             <div className="flow-step-num">iv</div>
             <div className="flow-content">
               <h3>You get the findings report</h3>
-              <p>Every flagged charge with the dollar impact, the reason, and the citation (CPT code, billing rule, statute). Plain English. No jargon-walls, no vague language. If the audit isn't useful to you, request a refund within 14 days — no questions asked.</p>
+              <p>Every flagged charge with the dollar impact, the reason, and the citation (CPT code, billing rule, statute). Plain English. No jargon-walls, no vague language. If the audit doesn't flag anything material on your bill — or just isn't useful to you — request a refund within 14 days, including if we find nothing worth disputing.</p>
             </div>
             <div className="flow-tech">
               <strong>Report</strong>
@@ -613,13 +613,13 @@ export function FAQV3() {
           <details className="faq-item">
             <summary>
               <span className="faq-num">02</span>
-              <span>What's your refund policy?</span>
+              <span>What if you don't find anything worth disputing?</span>
               <span className="faq-toggle"></span>
             </summary>
             <div className="faq-body">
-              <p><strong>Full refund within 14 days — including if we find nothing worth disputing.</strong></p>
-              <p>If the audit didn't flag anything material on your bill, or the report wasn't useful, or you changed your mind — email <a href="mailto:hello@tallymd.com">hello@tallymd.com</a> within 14 days and we refund every cent. Same day, no survey, no retention pitch, no fine print.</p>
-              <p>We do not count insurance adjustments as savings the way some bill-audit services do — those are write-offs your insurer already negotiated, not money in your pocket. If the report doesn't give you something real to dispute, you didn't get value, and you shouldn't have paid.</p>
+              <p><strong>Full refund within 14 days — including if we find nothing worth disputing.</strong> Email <a href="mailto:hello@tallymd.com">hello@tallymd.com</a> with your order number. Same-day refund, no forms, no friction.</p>
+              <p>We'd rather refund a few bills than make $39 from a customer we couldn't actually help. The point of the audit is to find disputable charges. If yours doesn't have any, we want you to walk away whole.</p>
+              <p>One thing worth knowing: we don't count insurance contractual adjustments as "savings" the way some competitors do. Those adjustments are automatic and not disputable. We only flag real, contestable errors. That means our finding totals are smaller — and real.</p>
             </div>
           </details>
 
@@ -735,7 +735,7 @@ export function PricingV3({ onUploadClick, isBusy }) {
           className="section-deck"
           style={{ textAlign: 'center', marginLeft: 'auto', marginRight: 'auto' }}
         >
-          Full refund available within 14 days of purchase. No questions asked.
+          $39 per audit · one-time · full refund within 14 days if we find nothing worth disputing.
         </p>
 
         <div className="invoice-wrap">
@@ -778,7 +778,7 @@ export function PricingV3({ onUploadClick, isBusy }) {
             <div className="invoice-line">
               <div className="desc">
                 14-day refund window
-                <small>Full refund, no questions asked</small>
+                <small>Full refund if we find nothing worth disputing</small>
               </div>
               <div className="price">included</div>
             </div>

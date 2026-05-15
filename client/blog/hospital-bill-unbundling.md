@@ -115,7 +115,7 @@ Doing this yourself takes 2–4 hours per bill if you've never done it before. Y
 
 I built **TallyMD** to do that in 60 seconds.
 
-Upload your itemized bill. Our system scans it for the four most common error categories — unbundling, duplicate line items, math discrepancies, and balance billing under the No Surprises Act. You get a flagged report and a dispute letter you can send the same day.
+Upload your itemized bill. Our system scans it for the four error categories TallyMD's engine detects — suspected unbundling, duplicate line items, math discrepancies, and charges contradicted by the bill itself. You get a flagged report and a dispute letter you can send the same day.
 
 **$39, flat. No upsells. Files deleted after the audit.**
 

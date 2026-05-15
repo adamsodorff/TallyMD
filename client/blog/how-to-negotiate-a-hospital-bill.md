@@ -211,7 +211,7 @@ Translation: the credit damage from medical debt is much less severe in 2026 tha
 
 Skip this step and you're negotiating against an inflated balance.
 
-The 4 things actually worth disputing on a hospital bill — duplicate line items, math errors, unbundled supplies, and balance billing — come off the top before any negotiation begins. They're not "negotiated reductions"; they're corrections the hospital is legally required to make. Every dollar you remove via audit is a dollar that doesn't need to be negotiated, charity-cared, or payment-planned.
+The 4 things actually worth disputing on a hospital bill — duplicate line items, math errors, suspected unbundling, and charges contradicted by the bill itself — come off the top before any negotiation begins. They're not "negotiated reductions"; they're corrections the hospital is legally required to make. Balance billing under the No Surprises Act is a related issue caught by comparing the bill against your EOB. Every dollar you remove via audit is a dollar that doesn't need to be negotiated, charity-cared, or payment-planned.
 
 I covered the full framework in my last post on [the 4 real errors on a hospital bill](https://tallymd.com/blog/hospital-bill-errors). The short version: somewhere between 20% and 50% of hospital bills have at least one of those four documented errors on them, and the average error is in the $200–$1,500 range.
 
@@ -350,7 +350,7 @@ If all of this sounds like a lot, that's because it is. You're learning the term
 
 The order of operations is the thing. Audit first, charity care second, AGB third, prompt-pay discount fourth, payment plan fifth, settle for less if it's already in collections. Most patients skip to step five and end up paying $200/month on a balance that should have been zeroed out at step two.
 
-I built **TallyMD** because my family kept getting bills that didn't make sense, and the existing options were either expensive medical bill advocates who take 25–35% of your savings, or free AI tools that flag everything as an error and inflate the numbers. TallyMD reads your bill against a documented error framework, identifies actual errors with specific evidence, and generates a dispute letter ready to send. **$39 flat, with a no-questions-asked refund within 14 days of purchase.**
+I built **TallyMD** because my family kept getting bills that didn't make sense, and the existing options were either expensive medical bill advocates who take 25–35% of your savings, or free AI tools that flag everything as an error and inflate the numbers. TallyMD reads your bill against a documented error framework, identifies actual errors with specific evidence, and generates a dispute letter ready to send. **$39 flat, with a full refund within 14 days — including if we find nothing worth disputing.**
 
 But honestly, even if you do this whole sequence yourself with a calculator and the framework above, you're already ahead of 95% of patients. Hospitals depend on the fact that most people just pay. Don't be most people.
 

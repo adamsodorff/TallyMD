@@ -171,7 +171,7 @@ function StatsCard({ stats, isDemo }) {
       </div>
       <div className="stats-card__guarantee">
         <span className="stats-card__guarantee-icon"><Icon d={ICONS.shield} size={14} /></span>
-        14-day refund window · no questions asked
+        14-day refund · including if we find nothing worth disputing
         {isDemo && <span className="demo-pill">DEMO</span>}
       </div>
     </div>

@@ -33,10 +33,7 @@
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  .doc {
-    background: var(--paper);
-    padding: 0;
-  }
+  .doc { background: var(--paper); padding: 0; }
   header.report-head {
     border-bottom: 2px solid var(--ink);
     padding-bottom: 14px;
@@ -45,11 +42,7 @@
     justify-content: space-between;
     align-items: flex-end;
   }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
+  .brand { display: flex; align-items: center; gap: 12px; }
   .logo-tally {
     font-family: "JetBrains Mono", monospace;
     font-weight: 700;
@@ -73,7 +66,7 @@
   }
   h1.title {
     font-family: "Newsreader", serif;
-    font-size: 28pt;
+    font-size: 26pt;
     font-weight: 600;
     line-height: 1.15;
     margin: 0 0 6px;
@@ -126,6 +119,17 @@
     color: var(--margin);
     margin-top: 4px;
   }
+
+  .scope-note {
+    border: 1px solid var(--rule);
+    background: rgba(184, 65, 42, 0.05);
+    border-left: 3px solid var(--audit-red);
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+  .scope-note strong { color: var(--ink); }
 
   table.bill {
     width: 100%;
@@ -215,6 +219,28 @@
     color: var(--margin);
     margin-bottom: 6px;
   }
+  .not-flagged {
+    margin-bottom: 22px;
+    background: rgba(61, 122, 78, 0.04);
+    border-left: 3px solid var(--stamp-green);
+    padding: 14px 18px;
+    page-break-inside: avoid;
+  }
+  .not-flagged .lbl {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--stamp-green);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .not-flagged .headline {
+    font-family: "Newsreader", serif;
+    font-size: 14pt;
+    font-weight: 600;
+    margin: 0 0 6px;
+  }
 
   table.totals {
     width: 100%;
@@ -250,9 +276,7 @@
     line-height: 1.6;
   }
   .letter p { margin: 0 0 12px; }
-  .letter .from {
-    margin-bottom: 22px;
-  }
+  .letter .from { margin-bottom: 22px; }
   .letter .to { margin-bottom: 22px; }
   .letter ol { padding-left: 22px; }
   .letter li { margin-bottom: 10px; }
@@ -287,8 +311,8 @@
 </header>
 
 <div class="label">Findings report · for review</div>
-<h1 class="title">$9,440 in disputable charges <em>on a $21,485 ER bill</em>.</h1>
-<p class="deck">A bike accident, a CT, a forearm cast, and a bill that didn't make sense. Five findings, one dispute letter, 44% reduction.</p>
+<h1 class="title">$775 in disputable charges <em>on a $21,485 ER bill</em>.</h1>
+<p class="deck">Three flags from TallyMD's automated audit: one duplicate radiology read, three unbundled cast supplies, one math error. Each cited from the bill itself.</p>
 
 <div class="summary-box">
   <div class="summary-grid">
@@ -297,14 +321,18 @@
       <div class="lbl">Original patient responsibility</div>
     </div>
     <div class="summary-cell">
-      <div class="num red">−$9,440</div>
-      <div class="lbl">Disputable charges flagged</div>
+      <div class="num red">−$775</div>
+      <div class="lbl">Disputable per automated audit</div>
     </div>
     <div class="summary-cell">
-      <div class="num green">$12,045</div>
-      <div class="lbl">After dispute (44% reduction)</div>
+      <div class="num green">$20,710</div>
+      <div class="lbl">After dispute (3.6% reduction)</div>
     </div>
   </div>
+</div>
+
+<div class="scope-note">
+  <strong>Scope note.</strong> TallyMD's $39 audit detects four categories: <strong>duplicate line items</strong>, <strong>math discrepancies</strong>, <strong>suspected unbundling</strong>, and <strong>contradictory evidence on the bill</strong>. This case has findings in three of those four categories — no contradictory-evidence findings on this bill. A deeper human-assisted review of this same case identified two additional categories (a trauma activation fee and a No Surprises Act balance-billing violation) that the automated audit does not cover; together those add roughly $8,665 in further savings. Read the <a href="https://tallymd.com/blog/bill-of-the-month-may-2026">full Bill of the Month walkthrough</a> for the broader audit.
 </div>
 
 <div class="label">The bill, itemized</div>
@@ -319,24 +347,24 @@
   </thead>
   <tbody>
     <tr><td class="first">0450</td><td>99284</td><td>ED visit, high complexity</td><td class="amt">$4,180.00</td></tr>
-    <tr class="flagged"><td class="first">0683</td><td>G0390</td><td>Trauma activation, Level III</td><td class="amt">$8,345.00</td></tr>
+    <tr><td class="first">0683</td><td>G0390</td><td>Trauma activation, Level III</td><td class="amt">$8,345.00</td></tr>
     <tr><td class="first">0960</td><td>—</td><td>ED physician professional fee</td><td class="amt">$1,420.00</td></tr>
     <tr><td class="first">0510</td><td>—</td><td>Orthopedic consult, ED</td><td class="amt">$865.00</td></tr>
     <tr><td class="first">0351</td><td>70450</td><td>CT head w/o contrast</td><td class="amt">$1,820.00</td></tr>
     <tr><td class="first">0352</td><td>72125</td><td>CT cervical spine w/o contrast</td><td class="amt">$2,140.00</td></tr>
     <tr><td class="first">0320</td><td>73090</td><td>X-ray forearm, 2 views</td><td class="amt">$340.00</td></tr>
     <tr><td class="first">0351</td><td>70450-26</td><td>Radiology professional read, CT head</td><td class="amt">$195.00</td></tr>
-    <tr class="flagged"><td class="first">0351</td><td>70450-26</td><td>Radiology professional read, CT head <em>(duplicate)</em></td><td class="amt">$195.00</td></tr>
+    <tr class="flagged"><td class="first">0351</td><td>70450-26</td><td>Radiology professional read, CT head <em>(duplicate — Finding 1)</em></td><td class="amt">$195.00</td></tr>
     <tr><td class="first">0710</td><td>25605</td><td>Closed Tx, distal radius fracture w/ manipulation</td><td class="amt">$1,650.00</td></tr>
     <tr><td class="first">0710</td><td>29075</td><td>Application, short arm cast</td><td class="amt">$620.00</td></tr>
-    <tr class="flagged"><td class="first">0270</td><td>A4590</td><td>Cast supplies, fiberglass</td><td class="amt">$215.00</td></tr>
-    <tr class="flagged"><td class="first">0270</td><td>—</td><td>Cast padding / stockinette</td><td class="amt">$135.00</td></tr>
-    <tr class="flagged"><td class="first">0270</td><td>—</td><td>Procedure tray, casting</td><td class="amt">$85.00</td></tr>
+    <tr class="flagged"><td class="first">0270</td><td>A4590</td><td>Cast supplies, fiberglass <em>(unbundled — Finding 2)</em></td><td class="amt">$215.00</td></tr>
+    <tr class="flagged"><td class="first">0270</td><td>—</td><td>Cast padding / stockinette <em>(unbundled — Finding 2)</em></td><td class="amt">$135.00</td></tr>
+    <tr class="flagged"><td class="first">0270</td><td>—</td><td>Procedure tray, casting <em>(unbundled — Finding 2)</em></td><td class="amt">$85.00</td></tr>
     <tr><td class="first">0270</td><td>—</td><td>IV start kit</td><td class="amt">$125.00</td></tr>
     <tr><td class="first">0250</td><td>—</td><td>Lidocaine 1%, 10 mL</td><td class="amt">$90.00</td></tr>
     <tr><td class="first">0250</td><td>—</td><td>Pharmacy: ibuprofen 600mg, acetaminophen 650mg</td><td class="amt">$35.00</td></tr>
     <tr class="total"><td colspan="3">Line items sum to</td><td class="amt">$22,455.00</td></tr>
-    <tr class="total flagged"><td colspan="3">Stated subtotal on bill <em>(math error — $145 over)</em></td><td class="amt">$22,600.00</td></tr>
+    <tr class="total flagged"><td colspan="3">Stated subtotal on bill <em>(math error — $145 over · Finding 3)</em></td><td class="amt">$22,600.00</td></tr>
     <tr class="total"><td colspan="3">Insurance contractual adjustment</td><td class="amt">−$1,115.00</td></tr>
     <tr class="total"><td colspan="3">Patient responsibility</td><td class="amt">$21,485.00</td></tr>
   </tbody>
@@ -344,24 +372,10 @@
 
 <div class="page-break"></div>
 
-<div class="label">Findings · five disputable items</div>
+<div class="label">Findings · three disputable items</div>
 
 <div class="finding">
-  <div class="finding-num">Finding 01 · should not have been billed</div>
-  <h2 class="finding-headline">Trauma activation fee, Level III</h2>
-  <div class="finding-dollar">−$8,345.00</div>
-  <div class="finding-body">
-    <p>To bill a trauma activation lawfully, three things must be true: the hospital is a verified or state-designated trauma center, the trauma team is activated <strong>before patient arrival</strong> via EMS pre-notification or published criteria, and the trauma team actually responds. The patient walked in. No EMS transport, no pre-notification, no trauma surgeon note in the chart, no trauma activation log entry for the arrival.</p>
-    <div class="citation">Per the September 2025 HHS-OIG audit (Report A-01-23-00500), 77% of Medicare trauma team activation claims failed to comply with federal billing requirements. The most common deficiency: this exact walk-in pattern.</div>
-    <div class="dispute-block">
-      <div class="lbl">Dispute language</div>
-      I am disputing the trauma activation fee billed under revenue code 0683 in the amount of $8,345 on DOS [X]. Per CMS billing requirements and the September 2025 HHS-OIG audit (Report A-01-23-00500), trauma team activation requires (1) pre-hospital notification consistent with the hospital's activation criteria, (2) actual response by the trauma team, and (3) trauma team evaluation. The patient was a walk-in; the chart contains no trauma surgeon evaluation and no trauma activation log entry exists for the arrival. Please remove this charge.
-    </div>
-  </div>
-</div>
-
-<div class="finding">
-  <div class="finding-num">Finding 02 · duplicate line item</div>
+  <div class="finding-num">Finding 01 · duplicate line item</div>
   <h2 class="finding-headline">Same CPT, same modifier, same date</h2>
   <div class="finding-dollar">−$195.00</div>
   <div class="finding-body">
@@ -374,11 +388,11 @@
 </div>
 
 <div class="finding">
-  <div class="finding-num">Finding 03 · unbundled supplies (NCCI)</div>
+  <div class="finding-num">Finding 02 · suspected unbundling (NCCI)</div>
   <h2 class="finding-headline">Routine cast supplies already included in CPT 29075</h2>
   <div class="finding-dollar">−$435.00</div>
   <div class="finding-body">
-    <p>Three line items totaling $435 are billed alongside CPT 29075 (application of a short arm cast): cast supplies fiberglass ($215), cast padding/stockinette ($135), and a casting procedure tray ($85). Per CPT guidelines and NCCI edits, the cast application code 29075 already includes routine supplies needed to apply the cast — padding, stockinette, fiberglass or plaster, and the tray. Separately billing them is textbook unbundling.</p>
+    <p>Three line items totaling $435 are billed alongside CPT 29075 (application of a short arm cast): cast supplies fiberglass ($215, HCPCS A4590), cast padding/stockinette ($135), and a casting procedure tray ($85). Per CPT guidelines and NCCI edits, the cast application code 29075 already includes routine supplies needed to apply the cast — padding, stockinette, fiberglass or plaster, and the tray. Separately billing them is textbook unbundling.</p>
     <p>The lidocaine ($90) and IV start kit ($125) are closer calls — sometimes separately billable depending on use. Flagged for hospital justification, not as definitive errors. Overreaching on softer items weakens the airtight ones.</p>
     <div class="dispute-block">
       <div class="lbl">Dispute language</div>
@@ -388,7 +402,7 @@
 </div>
 
 <div class="finding">
-  <div class="finding-num">Finding 04 · math discrepancy</div>
+  <div class="finding-num">Finding 03 · math discrepancy</div>
   <h2 class="finding-headline">Line items don't sum to the stated subtotal</h2>
   <div class="finding-dollar">−$145.00</div>
   <div class="finding-body">
@@ -401,29 +415,19 @@
   </div>
 </div>
 
-<div class="finding">
-  <div class="finding-num">Finding 05 · No Surprises Act violation</div>
-  <h2 class="finding-headline">Out-of-network radiologist at an in-network facility</h2>
-  <div class="finding-dollar">−$320.00</div>
-  <div class="finding-body">
-    <p>The hospital was in-network. The ED physician group was in-network. The radiologist who read the head CT was out-of-network — a fact buried in the EOB, not flagged on the bill. The hospital billed the radiologist's professional component to the insurer, who paid it at out-of-network rates, and the patient is being charged the difference.</p>
-    <p>Under the No Surprises Act (45 CFR § 149.110), out-of-network ancillary providers at in-network facilities for services the patient could not meaningfully choose must bill at in-network cost-sharing. Balance-billing the difference is prohibited. The radiologist and insurer settle the rest through federal Independent Dispute Resolution.</p>
-    <div class="dispute-block">
-      <div class="lbl">Dispute language</div>
-      The bill includes charges for an out-of-network radiology read (CPT 70450-26) performed at an in-network facility on DOS [X]. Per the No Surprises Act (45 CFR § 149.110), cost-sharing for out-of-network ancillary providers at in-network facilities must be calculated at in-network rates; balance-billing the difference is prohibited. Please recalculate the patient's cost-sharing for this service at in-network rates and remove any balance-billed amount.
-    </div>
-  </div>
+<div class="not-flagged">
+  <div class="lbl">Category 4 · Contradictory evidence on the bill</div>
+  <div class="headline">No contradictory-evidence findings on this bill.</div>
+  <p>The bill's documentation (procedure descriptions, line-item notes, and stated outcomes) supports every remaining charge. No medication was billed against a "no medications administered" note, and no procedure was charged against contradictory documentation in the bill itself. TallyMD checks this category on every audit but only flags when there is quotable contradictory text from the bill — not from outside records.</p>
 </div>
 
 <div class="label">Totals</div>
 <table class="totals">
   <tr><td>Original patient responsibility</td><td class="amt">$21,485.00</td></tr>
-  <tr class="savings"><td>Finding 01 · Trauma activation removed</td><td class="amt">−$8,345.00</td></tr>
-  <tr class="savings"><td>Finding 02 · Duplicate radiology read removed</td><td class="amt">−$195.00</td></tr>
-  <tr class="savings"><td>Finding 03 · Unbundled cast supplies removed</td><td class="amt">−$435.00</td></tr>
-  <tr class="savings"><td>Finding 04 · Math error corrected</td><td class="amt">−$145.00</td></tr>
-  <tr class="savings"><td>Finding 05 · Balance billing corrected (NSA)</td><td class="amt">−$320.00</td></tr>
-  <tr class="final"><td>Patient responsibility after dispute</td><td class="amt">$12,045.00</td></tr>
+  <tr class="savings"><td>Finding 01 · Duplicate radiology read removed</td><td class="amt">−$195.00</td></tr>
+  <tr class="savings"><td>Finding 02 · Unbundled cast supplies removed</td><td class="amt">−$435.00</td></tr>
+  <tr class="savings"><td>Finding 03 · Math error corrected</td><td class="amt">−$145.00</td></tr>
+  <tr class="final"><td>Patient responsibility after dispute</td><td class="amt">$20,710.00</td></tr>
 </table>
 
 <div class="page-break"></div>
@@ -448,14 +452,12 @@
 
   <p>To Whom It May Concern,</p>
 
-  <p>I am writing to formally dispute five items on the itemized statement referenced above. I have audited the bill line-by-line against CPT/HCPCS coding rules, NCCI edits, federal billing requirements, and the No Surprises Act. The findings below total $9,440 in disputable charges and I request that they be removed or corrected before any further payment is owed.</p>
+  <p>I am writing to formally dispute three items on the itemized statement referenced above. I have audited the bill line-by-line against CPT/HCPCS coding rules and NCCI edits. The findings below total $775 in disputable charges and I request that they be removed or corrected before any further payment is owed.</p>
 
   <ol>
-    <li><strong>Trauma activation fee (Rev 0683, HCPCS G0390) — $8,345.</strong> Per CMS billing requirements and the September 2025 HHS-OIG audit (Report A-01-23-00500), trauma team activation requires pre-hospital notification, actual trauma team response, and trauma team evaluation. The patient was a walk-in; the chart contains no trauma surgeon evaluation and no trauma activation log entry. Please remove this charge.</li>
     <li><strong>Duplicate radiology read (CPT 70450-26) — $195.</strong> The same CPT with the same modifier appears twice on the same date for one head CT. Please remove one of the two line items.</li>
     <li><strong>Unbundled cast supplies — $435.</strong> Per CPT guidelines and NCCI Column 1 / Column 2 edits, routine supplies for cast application are included in CPT 29075. Please remove the three line items: cast supplies ($215), cast padding/stockinette ($135), and casting procedure tray ($85).</li>
     <li><strong>Math discrepancy — $145.</strong> Line items sum to $22,455.00. The stated subtotal is $22,600.00. The $145 difference is not accounted for by any adjustment, payment, or write-off. Please issue a corrected itemized statement.</li>
-    <li><strong>Balance billing for out-of-network radiology (CPT 70450-26) — $320.</strong> Per the No Surprises Act (45 CFR § 149.110), cost-sharing for out-of-network ancillary providers at in-network facilities must be calculated at in-network rates and balance-billing is prohibited. Please recalculate at in-network rates and remove any balance-billed amount.</li>
   </ol>
 
   <p>While this dispute is under review, please do not refer this account to collections or report it adversely to credit bureaus — both are prohibited under federal law during a good-faith billing dispute.</p>
@@ -473,8 +475,7 @@
 </div>
 
 <footer class="report-foot">
-  <p><strong>About this report.</strong> This is a sample audit report generated by TallyMD. It is a composite case study based on patterns in real hospital bills and the federal rules that govern them. The patient's name, the hospital, and identifying details have been changed; the bill structure, the CPT and HCPCS codes, the revenue codes, the NCCI edits cited, and the federal rules cited are all real. The resolutions reflect how audits of bills like this typically play out.</p>
-  <p><strong>What TallyMD does.</strong> Audits an itemized hospital bill in ~60 seconds against four categories: duplicate line items, math discrepancies, unbundled supplies and labs, and No Surprises Act balance-billing. Generates this findings report and the dispute letter shown above. $39 flat, refundable in the first 14 days if the audit finds nothing worth disputing.</p>
+  <p><strong>About this report.</strong> Sample report based on a real customer case. TallyMD's $39 automated audit detects four categories: <strong>duplicate line items, math discrepancies, suspected unbundling, and contradictory evidence on the bill</strong>. Findings vary by bill — this case had findings in three of the four categories. Identifying details (patient name, hospital, account number, date) have been changed; the bill structure, CPT and HCPCS codes, NCCI edits cited, and federal rules cited are all real.</p>
   <p><strong>What this is not.</strong> Not legal advice. Not medical advice. Not financial advice. TallyMD is a billing audit tool, not a law firm or licensed patient advocate. For complex situations — bills already in litigation, large insurance disputes, surprise-billing arbitration — consult a lawyer or licensed patient advocate.</p>
   <p style="margin-top: 14px;"><strong>tallymd.com</strong> · <a href="mailto:hello@tallymd.com">hello@tallymd.com</a> · Report № TM-SAMPLE-2026-05 · Generated for sample distribution</p>
 </footer>

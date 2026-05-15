@@ -66,13 +66,29 @@ Important caveat: not every separately-billed supply is unbundling. Contrast med
 
 If you don't know the specific bundling rule, mark it as "ask the hospital to justify this charge" rather than disputing it as an error. Confidence is your most valuable thing in a dispute letter.
 
-## 4. Balance billing
+## 4. Charges contradicted by the bill itself
 
-This one only matters if you have insurance. It's about the relationship between what the hospital charges and what your insurance contracted them to charge.
+This one is hard to spot but airtight when you find it: a charge on the bill that the bill's own documentation says shouldn't be there.
 
-If your insurance contracted with the hospital for a specific allowed amount on a procedure, the hospital is not legally allowed to charge you more than that amount for in-network care. If your bill shows you owing more than the EOB (Explanation of Benefits, what your insurance company sends separately) says you should, that's balance billing and it's illegal under the No Surprises Act for in-network care and most surprise out-of-network ER care.
+Examples:
 
-Compare your bill side by side with your EOB. If the patient responsibility number on the bill is bigger than the patient responsibility number on the EOB for in-network services, that's a documented error.
+- A medication line item where the bill's discharge notes printed at the bottom of the statement say "no medications administered."
+- An IV start or infusion charge where the bill's clinical summary section says "no IV access established."
+- A procedure line item whose description directly contradicts the diagnosis codes printed on the bill.
+
+The key is that the contradiction has to come from the bill itself — not from your memory of the visit, not from medical records you'd need to request separately. Hospital billing departments will respond to a documented contradiction from their own statement; they'll dismiss a "I don't think they actually gave me that medication" claim you can't substantiate from the document in front of them.
+
+How to find it: read every line description carefully. Then read the discharge summary or clinical notes section of the bill (if there is one). Look for any line item whose described service is contradicted by another part of the same statement.
+
+This category is rarer than the first three, but when it happens it's one of the strongest single-finding disputes you can make. The hospital cannot argue against its own documentation.
+
+## Adjacent issue: balance billing under the No Surprises Act
+
+Balance billing isn't one of the four categories TallyMD's automated audit detects — it requires comparing the bill against your EOB, which only you have — but it's worth checking yourself when you have insurance.
+
+If your insurance contracted with the hospital for a specific allowed amount on a procedure, the hospital is not legally allowed to charge you more than that amount for in-network care. If your bill shows you owing more than the EOB (Explanation of Benefits) says you should, that's balance billing and it's illegal under the No Surprises Act for in-network care and most surprise out-of-network ER care. See our [full No Surprises Act explainer](/blog/no-surprises-act-explained) for the criteria and how to dispute.
+
+Compare your bill side by side with your EOB. If the patient responsibility number on the bill is bigger than the patient responsibility number on the EOB for in-network services, that's a documented error worth raising — separately from the four categories above.
 
 ## What's NOT an error (despite what people online say)
 
@@ -92,8 +108,8 @@ Mixing these into a dispute letter as if they're errors is the fastest way to ge
 | Same CPT code billed twice on the same date with the same modifier | Yes | Duplicate line item |
 | Line items don't sum to the stated subtotal | Yes | Math discrepancy |
 | Surgical tray, gauze, or routine supplies billed separately from the parent procedure | Often | Unbundled charge (NCCI rules) |
-| In-network patient responsibility on bill is higher than EOB says | Yes | Balance billing (illegal under No Surprises Act for in-network and most ER care) |
-| Medication or procedure billed but chart says it wasn't given/done | Yes | Charge contradicts clinical record |
+| Medication or procedure billed but the bill's own notes say it wasn't given | Yes | Contradictory evidence on the bill (one of the 4 categories) |
+| In-network patient responsibility on bill is higher than EOB says | Yes | Balance billing (adjacent issue — illegal under No Surprises Act, requires your EOB to verify) |
 | $50 for a saline bag, $20 Tylenol, "10x what Medicare pays" | No | High prices, not errors — negotiate via financial assistance instead |
 | Insurance contractual adjustment shown as a negative line | No | That's the discount your insurer already negotiated |
 
@@ -104,8 +120,8 @@ Mixing these into a dispute letter as if they're errors is the fastest way to ge
 3. For each CPT/HCPCS code: check for duplicates with the same modifier on the same date.
 4. Add up every line item with a calculator. Confirm it matches the printed subtotal.
 5. Look for routine supplies, trays, or labs billed separately from a parent procedure code.
-6. Compare patient responsibility on the bill against the EOB for every in-network service.
-7. Cross-check at least the major medications and procedures against your discharge summary or chart.
+6. Read the bill's own discharge notes or clinical summary. Cross-check every medication and procedure against what the notes printed on the bill itself say happened.
+7. (Optional, adjacent issue) Compare patient responsibility on the bill against the EOB for every in-network service to catch balance billing.
 
 ## How to actually dispute
 
@@ -156,7 +172,7 @@ If all of this sounds like a lot, that's because it is. You're learning the tech
 
 I built TallyMD because my family kept getting bills that didn't make sense, and the existing options were either expensive medical bill advocates who take 25-35% of your savings, or free AI tools that flag everything as an error and inflate the numbers.
 
-TallyMD reads your bill against the four categories above, identifies actual documented errors with specific evidence, and generates a dispute letter ready to send. $39 flat, with a no-questions-asked refund within 14 days of purchase.
+TallyMD reads your bill against the four categories above, identifies actual documented errors with specific evidence, and generates a dispute letter ready to send. $39 flat, with a full refund within 14 days — including if we find nothing worth disputing.
 
 But honestly, even if you do this audit yourself with a calculator and the framework above, you're already ahead of 95% of patients. Hospitals depend on the fact that most people just pay. Don't be most people.
 

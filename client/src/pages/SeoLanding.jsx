@@ -57,8 +57,8 @@ export default function SeoLanding({ slug }) {
               </h2>
               <p className="post-cta__sub">
                 $39 flat. We find the documented errors, draft your dispute
-                letter, and refund you in full within 14 days if the audit
-                wasn&rsquo;t useful — no questions asked.
+                letter, and refund you in full within 14 days — including if
+                we find nothing worth disputing.
               </p>
               <a href="/#upload" className="post-cta__btn">
                 Upload your bill →

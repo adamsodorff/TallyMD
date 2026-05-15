@@ -47,7 +47,7 @@ const TERMS_HTML = `<div class="terms-doc">
 
 <h2>6. Refund Policy</h2>
 
-<p><strong>Full refund within fourteen (14) days of purchase, no questions asked.</strong></p>
+<p><strong>Full refund within fourteen (14) days of purchase — including if the audit finds nothing worth disputing.</strong></p>
 
 <p>If for any reason you are not satisfied with your audit — the findings were not useful, you changed your mind, the report did not meet your expectations, or any other reason — you may request a full refund of the $39 audit fee within fourteen (14) calendar days of your purchase.</p>
 

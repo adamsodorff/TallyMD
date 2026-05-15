@@ -231,7 +231,7 @@ Reading the bill is step one. The actual dispute process lives in the rest of th
 
 Once you've decoded your itemized bill against the five columns above and flagged the patterns you find:
 
-1. **Cross-check against the four documented error categories** in [The 4 Real Errors on Your Hospital Bill](/blog/hospital-bill-errors) — duplicates, math errors, unbundling, balance billing — and confirm the flags fit one of those categories. Anything that doesn't fit is a price complaint, not a billing error.
+1. **Cross-check against the four documented error categories** in [The 4 Real Errors on Your Hospital Bill](/blog/hospital-bill-errors) — duplicate line items, math discrepancies, suspected unbundling, contradictory evidence on the bill — and confirm the flags fit one of those categories. Anything that doesn't fit is a price complaint, not a billing error. Balance billing under the No Surprises Act is an adjacent issue checked separately against the EOB.
 2. **Write the dispute letter.** [Hospital Bill Dispute Letter Template](/blog/hospital-bill-dispute-letter-template) has the copy-and-paste structure. Each flagged line item gets its own paragraph: revenue code, CPT/HCPCS, modifier, units, charge, what's wrong, what rule it violates.
 3. **If the bill is large and the corrections didn't zero it out,** work the negotiation playbook in [How to Negotiate a Hospital Bill You Can't Afford](/blog/how-to-negotiate-a-hospital-bill) — charity care, the AGB rule, prompt-pay discounts, payment plans.
 4. **If anything in the bill involved emergency care or an out-of-network ancillary provider at an in-network facility,** read the [No Surprises Act Explained](/blog/no-surprises-act-explained) post and add the NSA-specific language to your dispute.

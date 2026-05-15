@@ -165,9 +165,13 @@ That's why most patients don't do it. It's not that the framework is hard; it's 
 
 ## How TallyMD compresses this
 
-TallyMD does the same audit in under a minute. Upload the itemized bill, the system scans for the four error categories — duplicates, math errors, unbundled supplies, and balance billing — flags the line items, and generates the dispute letter ready to send. **$39 flat, refundable in the first 14 days if we don't find anything worth disputing.**
+TallyMD's $39 audit scans your bill against four categories: **duplicate line items, math discrepancies, suspected unbundling, and contradictory evidence on the bill**. On this case, the automated audit would auto-detect three of the five findings above — the duplicate radiology read, the unbundled cast supplies, and the math discrepancy, totaling $775 in disputable charges. The trauma activation fee and the No Surprises Act balance-billing claim required deeper review beyond what the automated audit produces; together those represent the remaining $8,665.
 
-[Audit your bill at tallymd.com →](/)
+Most bills can be substantially reduced by the four automated categories alone. **$39 flat, full refund within 14 days — including if we find nothing worth disputing.**
+
+[Audit your bill at tallymd.com →](/hospital-bill-audit)
+
+You can also [download a sample audit report (PDF)](/sample-report.pdf) to see what TallyMD's $39 audit produces on a bill like this one.
 
 ## About this series
 
