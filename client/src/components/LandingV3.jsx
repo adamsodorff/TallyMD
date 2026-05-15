@@ -147,14 +147,14 @@ export function HeroV3({ onUploadClick, isBusy }) {
                 <span className="amt">$285.00</span>
               </div>
               <div className="bill-row">
-                <span className="code">73090</span>
+                <span className="code">70450-26</span>
                 <span className="desc">RADIOLOGY READ</span>
-                <span className="amt">$145.00</span>
+                <span className="amt">$195.00</span>
               </div>
               <div className="bill-row flagged strike">
-                <span className="code">73090</span>
+                <span className="code">70450-26</span>
                 <span className="desc">RADIOLOGY READ</span>
-                <span className="amt">$145.00</span>
+                <span className="amt">$195.00</span>
               </div>
               <div className="bill-row">
                 <span className="code">29075</span>
@@ -162,23 +162,23 @@ export function HeroV3({ onUploadClick, isBusy }) {
                 <span className="amt">$385.00</span>
               </div>
               <div className="bill-row flagged">
-                <span className="code">A4570</span>
-                <span className="desc">CAST TRAY</span>
+                <span className="code">A4590</span>
+                <span className="desc">CAST FIBERGLASS</span>
                 <span className="amt">$215.00</span>
               </div>
               <div className="bill-row flagged">
-                <span className="code">A4590</span>
-                <span className="desc">CAST MATERIAL</span>
-                <span className="amt">$95.00</span>
+                <span className="code">—</span>
+                <span className="desc">CAST PADDING</span>
+                <span className="amt">$135.00</span>
               </div>
 
               <div className="bill-totals">
                 <span className="label">SUBTOTAL</span>
-                <span className="val">$2,591.00</span>
+                <span className="val">$2,731.00</span>
                 <span className="label grand">AMOUNT DUE</span>
                 <span className="val grand">
-                  <span style={{ textDecoration: 'line-through', opacity: 0.4, marginRight: '0.45em', fontWeight: 'normal' }}>$2,591.00</span>
-                  <span style={{ color: 'var(--audit-red)' }}>$2,136.00</span>
+                  <span style={{ textDecoration: 'line-through', opacity: 0.4, marginRight: '0.45em', fontWeight: 'normal' }}>$2,731.00</span>
+                  <span style={{ color: 'var(--audit-red)' }}>$2,186.00</span>
                 </span>
               </div>
             </div>
@@ -187,15 +187,15 @@ export function HeroV3({ onUploadClick, isBusy }) {
             <div className="margin-notes-wrap">
               <div className="margin-note note-1">
                 duplicate read!<br />
-                <span className="arrow">↙ −$145</span>
+                <span className="arrow">↙ −$195</span>
               </div>
               <div className="margin-note note-2">
                 supplies bundled<br />
                 in 29075<br />
-                <span className="arrow">−$310 →</span>
+                <span className="arrow">−$350 →</span>
               </div>
               <div className="margin-note note-3">
-                saved $455<br />
+                saved $545<br />
                 <span className="arrow">↗</span>
               </div>
             </div>
@@ -812,32 +812,6 @@ export function PricingV3({ onUploadClick, isBusy }) {
         </div>
       </div>
     </section>
-  );
-}
-
-/* ============ STICKY MOBILE CTA ============ */
-export function StickyMobileCtaV3({ onUploadClick, isBusy }) {
-  const [dismissed, setDismissed] = useState(false);
-  if (dismissed) return null;
-  return (
-    <aside className="sticky-mobile-cta" role="region" aria-label="Audit your bill">
-      <button
-        type="button"
-        onClick={() => { trackEvent('sticky_mobile_cta_click'); onUploadClick(); }}
-        disabled={isBusy}
-        className="sticky-mobile-cta__btn"
-      >
-        {isBusy ? 'Working…' : 'Audit your bill — $39 →'}
-      </button>
-      <button
-        type="button"
-        onClick={() => setDismissed(true)}
-        className="sticky-mobile-cta__close"
-        aria-label="Dismiss this banner"
-      >
-        ×
-      </button>
-    </aside>
   );
 }
 
