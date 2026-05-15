@@ -15,6 +15,8 @@ Most of the complaints I see online ("they charged me $20 for a Tylenol," "this 
 
 What you can actually dispute, successfully, in writing, with the hospital legally obligated to take you seriously, falls into four narrow categories. These are documented violations of how billing is supposed to work. They show up on a real percentage of bills. And they're the only things worth putting in a dispute letter, because mixing them up with general complaints about prices is exactly what makes your dispute get dismissed.
 
+> **Want this done for you in 60 seconds?** TallyMD's [$39 hospital bill audit](/hospital-bill-audit) checks every line item against all four categories below and drafts the dispute letter for you. Full refund within 14 days — including if we find nothing worth disputing.
+
 ## 1. Duplicate line items
 
 The simplest one and one of the most common: the same procedure code billed twice on the same date with no reason for the repetition.
@@ -101,6 +103,8 @@ These come up constantly and they're not disputable on the merits:
 
 Mixing these into a dispute letter as if they're errors is the fastest way to get your dispute dismissed. Hospital billing departments have seen every "this is unfair" letter in the book. They take the documented-error letters seriously. They round-file the rest.
 
+If reading every line yourself sounds like a lot, [TallyMD's $39 audit](/hospital-bill-audit) is the same checklist in 60 seconds — no spreadsheet, no calculator, just the bill and a dispute letter at the end.
+
 ## Quick reference: what's an error vs. what's just expensive
 
 | Bill issue | Disputable error? | Why |
@@ -172,7 +176,7 @@ If all of this sounds like a lot, that's because it is. You're learning the tech
 
 I built TallyMD because my family kept getting bills that didn't make sense, and the existing options were either expensive medical bill advocates who take 25-35% of your savings, or free AI tools that flag everything as an error and inflate the numbers.
 
-TallyMD reads your bill against the four categories above, identifies actual documented errors with specific evidence, and generates a dispute letter ready to send. $39 flat, with a full refund within 14 days — including if we find nothing worth disputing.
+TallyMD reads your bill against the four categories above in under 60 seconds, identifies actual documented errors with specific evidence, and generates a dispute letter ready to send. $39 flat, with a full refund within 14 days — including if we find nothing worth disputing. [Start your audit →](/hospital-bill-audit)
 
 But honestly, even if you do this audit yourself with a calculator and the framework above, you're already ahead of 95% of patients. Hospitals depend on the fact that most people just pay. Don't be most people.
 

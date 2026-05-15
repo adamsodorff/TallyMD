@@ -60,8 +60,8 @@ export default function SeoLanding({ slug }) {
                 letter, and refund you in full within 14 days — including if
                 we find nothing worth disputing.
               </p>
-              <a href="/#upload" className="post-cta__btn">
-                Upload your bill →
+              <a href="/hospital-bill-audit" className="post-cta__btn">
+                Audit your bill for $39 →
               </a>
             </div>
           </div>

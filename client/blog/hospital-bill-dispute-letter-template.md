@@ -13,6 +13,8 @@ The goal is not to sound angry. The goal is to create a clear paper trail that s
 
 Below is a copy-and-paste hospital bill dispute letter template you can use, plus a checklist of what to ask for before you pay. For the broader, step-by-step process around the letter — itemized bill, EOB comparison, escalation paths — see our guide on [how to dispute a hospital bill](/dispute-hospital-bill).
 
+> **Or skip the template entirely.** [TallyMD's $39 audit](/hospital-bill-audit) reads your itemized bill in 60 seconds and drafts a personalized dispute letter referencing your account number, dates, and the specific CPT codes flagged. Full refund within 14 days — including if we find nothing worth disputing.
+
 ## Before You Send the Letter
 
 Do these three things first:
@@ -107,6 +109,8 @@ Your letter should ask the hospital to:
 - **Review financial assistance:** Ask for the hospital's financial assistance policy, application, and eligibility rules.
 - **Confirm in writing:** Ask for a written answer instead of relying only on phone calls.
 
+> **If the manual checklist feels like a lot:** [TallyMD's $39 audit](/hospital-bill-audit) does the line-item review and dispute-letter drafting in 60 seconds. Full refund within 14 days if we find nothing worth disputing.
+
 ## Common Mistakes to Avoid
 
 - **Paying before reviewing:** It can be harder to recover money after payment than to resolve a bill before paying.
@@ -117,7 +121,9 @@ Your letter should ask the hospital to:
 
 ## Need Help Turning Your Bill Into a Dispute Letter?
 
-TallyMD reviews your itemized hospital bill, finds the documented errors worth disputing, and drafts a personalized dispute letter you can send to the billing department — for $39, with a 14-day refund window if it didn't help.
+> **Don't want to write this yourself?** TallyMD audits your bill line by line in under 60 seconds and drafts the dispute letter for you. [Start your $39 audit →](/hospital-bill-audit)
+
+TallyMD reviews your itemized hospital bill against the four engine-detected error categories — duplicate line items, math discrepancies, suspected unbundling, and contradictory evidence on the bill — and drafts a personalized dispute letter you can send to the billing department. $39 flat, full refund within 14 days — including if we find nothing worth disputing.
 
 ## Related reading
 

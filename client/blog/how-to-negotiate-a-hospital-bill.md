@@ -32,6 +32,8 @@ This guide walks through the seven tactics in the order you should use them, wit
 
 ---
 
+> **Before you negotiate, audit.** Every dollar that's a documented billing error comes off the top before any negotiation begins. [TallyMD's $39 audit](/hospital-bill-audit) runs the four engine-detected categories in 60 seconds and drafts the dispute letter. Full refund within 14 days — including if we find nothing worth disputing.
+
 ## The Order of Operations (Don't Skip Steps)
 
 The order matters. Each step closes off the next one if you do it wrong.
@@ -207,11 +209,13 @@ Translation: the credit damage from medical debt is much less severe in 2026 tha
 
 ---
 
+> **The auditing step is the one most people skip.** [TallyMD's $39 audit](/hospital-bill-audit) does it for you in 60 seconds against the four engine categories. Full refund within 14 days — including if we find nothing worth disputing.
+
 ## Why Auditing Your Bill First Changes the Negotiation Math
 
 Skip this step and you're negotiating against an inflated balance.
 
-The 4 things actually worth disputing on a hospital bill — duplicate line items, math errors, suspected unbundling, and charges contradicted by the bill itself — come off the top before any negotiation begins. They're not "negotiated reductions"; they're corrections the hospital is legally required to make. Balance billing under the No Surprises Act is a related issue caught by comparing the bill against your EOB. Every dollar you remove via audit is a dollar that doesn't need to be negotiated, charity-cared, or payment-planned.
+The 4 things actually worth disputing on a hospital bill — duplicate line items, math errors, suspected unbundling, and charges contradicted by the bill itself — come off the top before any negotiation begins. [TallyMD's $39 audit](/hospital-bill-audit) is the fastest path through that step — 60 seconds, all four categories checked. They're not "negotiated reductions"; they're corrections the hospital is legally required to make. Balance billing under the No Surprises Act is a related issue caught by comparing the bill against your EOB. Every dollar you remove via audit is a dollar that doesn't need to be negotiated, charity-cared, or payment-planned.
 
 I covered the full framework in my last post on [the 4 real errors on a hospital bill](https://tallymd.com/blog/hospital-bill-errors). The short version: somewhere between 20% and 50% of hospital bills have at least one of those four documented errors on them, and the average error is in the $200–$1,500 range.
 

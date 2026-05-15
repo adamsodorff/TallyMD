@@ -402,7 +402,7 @@ Enclosures: Itemized statement; Explanation of Benefits
 </ol>
 
 <h2>If you&rsquo;d rather not write the letter yourself</h2>
-<p>TallyMD generates a dispute letter exactly like this one — populated with your account number, dates of service, and the specific CPT codes flagged in your bill — for $39 flat. <a href="/hospital-bill-audit">See how the audit works</a> or <a href="/#upload">upload your bill</a> to start.</p>
+<p>TallyMD generates a dispute letter exactly like this one — populated with your account number, dates of service, and the specific CPT codes flagged in your bill — for $39 flat. <a href="/hospital-bill-audit">Start your audit at the hospital bill audit page</a>.</p>
 
 <h2>Related guides</h2>
 <ul>

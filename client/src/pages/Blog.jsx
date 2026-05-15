@@ -102,11 +102,11 @@ export function BlogNav() {
           <a href="/#faq" className="nav-link">FAQ</a>
           <a href="/blog" className="nav-link nav-link--current">Blog</a>
           <a
-            href="/#upload"
+            href="/hospital-bill-audit"
             className="btn-ink"
             style={{ textDecoration: 'none' }}
           >
-            Upload your bill
+            Audit your bill
           </a>
         </div>
       </div>

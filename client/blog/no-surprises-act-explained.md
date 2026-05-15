@@ -19,6 +19,8 @@ The No Surprises Act protects insured patients from out-of-network "surprise" bi
 
 Ground ambulance, urgent care, and services where you signed a written waiver are the main carve-outs.
 
+> **Not sure if your bill has other documented errors too?** [TallyMD's $39 audit](/hospital-bill-audit) checks the four engine-detected categories — duplicates, math discrepancies, suspected unbundling, and contradictory evidence on the bill — in 60 seconds. Balance billing under the NSA is an adjacent issue caught by comparing against your EOB. Full refund within 14 days — including if we find nothing worth disputing.
+
 ## What the law does
 
 The No Surprises Act protects you from being billed at out-of-network rates in three specific situations.
@@ -104,7 +106,7 @@ You can still request a refund. Contact the provider in writing, cite the violat
 
 Spotting a No Surprises Act violation requires comparing your bill against your EOB, your insurance network status, and the date and setting of service. It's not hard — it's just tedious, and most people don't know what to look for.
 
-A [TallyMD audit](/hospital-bill-audit) checks every line item on your hospital bill against four specific error types: duplicate charges, math discrepancies, suspected unbundling, and No Surprises Act violations. Flat $39. Sixty seconds. If we don't find anything worth disputing in the first 14 days, you get your money back.
+A [TallyMD audit](/hospital-bill-audit) checks every line item on your hospital bill against four engine-detected error categories: **duplicate line items, math discrepancies, suspected unbundling, and contradictory evidence on the bill**. Balance billing under the No Surprises Act is an adjacent issue — it requires your EOB to verify, which only you have — and we draft the NSA-specific dispute language into the letter when the audit overlaps with an in-network ER or ancillary-provider scenario. Flat $39. Sixty seconds. Full refund within 14 days — including if we find nothing worth disputing. [Start your audit →](/hospital-bill-audit)
 
 Upload your bill at [tallymd.com](/). We'll tell you exactly what's wrong with it and exactly what to say to the billing department.
 

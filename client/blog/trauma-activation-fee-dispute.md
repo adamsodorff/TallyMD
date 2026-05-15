@@ -27,6 +27,8 @@ To bill it lawfully, three conditions must be met:
 
 If any of those are missing, the fee shouldn't be on your bill. The OIG audit found that the most common compliance failures were missing or inadequate documentation that pre-hospital criteria were met.
 
+> **Just want this checked on your own ER bill?** [TallyMD's $39 audit](/hospital-bill-audit) runs the four engine-detected categories (duplicates, math, unbundling, contradictory evidence on the bill) in 60 seconds and drafts the dispute letter. Trauma activation review still requires hands-on attention — the audit is the starting point. Full refund within 14 days — including if we find nothing worth disputing.
+
 ## How much trauma activation fees actually cost
 
 There's no national price. The fee is set by each hospital, and the variance is enormous.
@@ -68,6 +70,8 @@ The OIG audit and patient-side dispute experience point to the same red flags. I
 **The hospital wasn't a verified trauma center on your date of service.** Trauma center status is a public record — check the [American College of Surgeons verified trauma center list](https://www.facs.org/quality-programs/trauma/quality/verification-review-and-consultation-program/searchable-database/) or your state health department's trauma registry.
 
 **The activation level seems mismatched.** A Level I fee for a fall-from-standing in someone with stable vitals and no loss of consciousness is the textbook example.
+
+If you'd rather have the rest of the bill audited at the same time, [TallyMD's $39 audit](/hospital-bill-audit) does the duplicate / math / unbundling / contradictory checks in 60 seconds and drafts the dispute letter. Trauma activation goes into the same letter as a manual line item.
 
 ## How to dispute a trauma activation fee — step by step
 
