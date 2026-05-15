@@ -51,9 +51,11 @@ Here's the itemized bill, simplified. Revenue codes (the four-digit codes hospit
 
 Insurance was a PPO. The hospital and ED physician group were in-network. The radiologist who read the head CT was out-of-network — a fact buried in the EOB but not flagged on the bill.
 
-Five things are wrong with this bill. Together they account for $9,440 — 44% of what Maya is being asked to pay. Working through them in order of dollar impact.
+Five things are wrong with this bill. Together they account for $9,440 — 44% of what Maya is being asked to pay. Working through them in order of dollar impact. (Three of the five — duplicate radiology read, unbundled supplies, math error — are what [TallyMD's $39 audit](/hospital-bill-audit) catches automatically; the trauma activation and NSA findings are flagged in the dispute letter via manual review.)
 
-## Finding 1: Trauma activation fee ($8,345) — should not have been billed at all
+## The findings
+
+### Finding 1: Trauma activation fee ($8,345) — should not have been billed at all
 
 The biggest single line item on the bill is a trauma team activation, Level III, billed under revenue code 0683 with HCPCS G0390. It accounts for nearly 40% of what Maya is being asked to pay.
 
@@ -73,7 +75,7 @@ Per the September 2025 HHS-OIG audit (Report A-01-23-00500), **77% of Medicare t
 
 **Typical resolution:** Full removal, usually within 2–4 weeks of a certified-mail dispute. The OIG audit is strong leverage — hospitals rarely defend trauma activations against documented walk-in patterns once it's cited.
 
-## Finding 2: Duplicate radiology read ($195) — same code, same modifier, same date
+### Finding 2: Duplicate radiology read ($195) — same code, same modifier, same date
 
 Two charges, both CPT 70450 with modifier -26 (the professional component — i.e., the radiologist's interpretation), same date, same amount. The hospital was billing twice for one read of the head CT.
 
@@ -85,7 +87,7 @@ This is the textbook duplicate: same code, same modifier, same date, same charge
 
 **Typical resolution:** Full removal within 1–3 weeks. Duplicate line items with matching code, modifier, and date are among the cleanest dispute categories — hospitals almost never argue against them.
 
-## Finding 3: Unbundled cast supplies ($435) — already included in the application code
+### Finding 3: Unbundled cast supplies ($435) — already included in the application code
 
 Three line items totaling $435 were billed alongside CPT 29075 (application of a short arm cast):
 
@@ -103,7 +105,9 @@ The lidocaine and the IV start kit were closer calls. Lidocaine for a fracture r
 
 **Typical resolution:** Removal of the routine supply line items, often without an explicit acknowledgment of unbundling. Hospitals usually reframe the change as "coding review" or "supply charges adjusted."
 
-## Finding 4: Math error ($145) — line items don't sum to the stated subtotal
+> **Want the same line-by-line check on your own bill in 60 seconds?** [TallyMD's $39 audit](/hospital-bill-audit) runs the duplicate / math / unbundling / contradictory-evidence checks automatically and drafts the dispute letter for you. Full refund within 14 days — including if we find nothing worth disputing.
+
+### Finding 4: Math error ($145) — line items don't sum to the stated subtotal
 
 Add up every line item on the bill: **$22,455**. The stated subtotal: **$22,600**. The gap: **$145**, in the hospital's favor.
 
@@ -117,7 +121,7 @@ A common patient instinct on a math error is to skip it because it's "only" $145
 
 **Typical resolution:** Reissued bill with corrected math. The subtotal is adjusted down to match the line items, returning the gap to the patient.
 
-## Finding 5: Balance billing on the radiology read ($320 — No Surprises Act violation)
+### Finding 5: Balance billing on the radiology read ($320 — No Surprises Act violation)
 
 This one took the longest to surface, and it's the one most patients never catch.
 
@@ -146,7 +150,7 @@ Under the No Surprises Act, this is a textbook protected scenario: an out-of-net
 
 Total reduction: **$9,440, or 44% of the original bill** — with no negotiating on the underlying prices and no charity care applied. Maya could have applied for the hospital's Financial Assistance Policy on top of these corrections, which is a separate process and out of scope for an audit, but worth knowing about (see [how to negotiate a hospital bill you can't afford](/blog/how-to-negotiate-a-hospital-bill) for the full sequence).
 
-## What was NOT wrong with this bill
+### What was not flagged on this bill
 
 A few things on this bill looked outrageous but weren't disputable as errors. The dispute letter specifically did not mention any of them:
 
@@ -157,7 +161,7 @@ A few things on this bill looked outrageous but weren't disputable as errors. Th
 
 Confusing these with errors is what gets dispute letters round-filed. Hospital billing departments have seen every "this is unfair" letter in the book. They take the documented-error letters seriously. The rest get round-filed.
 
-## What this took, time-wise
+### What this took, time-wise
 
 End to end, an audit and dispute like this takes about 20–25 hours of patient time spread across three weeks — pulling the itemized bill, pulling the EOB, looking up the CPT codes, writing the letter, mailing it certified, following up on the response, escalating one finding to a supervisor.
 
@@ -165,9 +169,13 @@ That's why most patients don't do it. It's not that the framework is hard; it's 
 
 ## How TallyMD compresses this
 
-TallyMD does the same audit in under a minute. Upload the itemized bill, the system scans for the four error categories — duplicates, math errors, unbundled supplies, and balance billing — flags the line items, and generates the dispute letter ready to send. **$39 flat, refundable in the first 14 days if we don't find anything worth disputing.**
+TallyMD's $39 audit scans your bill against four categories: **duplicate line items, math discrepancies, suspected unbundling, and contradictory evidence on the bill**. On this case, the automated audit would auto-detect three of the five findings above — the duplicate radiology read, the unbundled cast supplies, and the math discrepancy, totaling $775 in disputable charges. The trauma activation fee and the No Surprises Act balance-billing claim required deeper review beyond what the automated audit produces; together those represent the remaining $8,665.
 
-[Audit your bill at tallymd.com →](/)
+Most bills can be substantially reduced by the four automated categories alone. **$39 flat. Sixty seconds. Full refund within 14 days — including if we find nothing worth disputing.**
+
+[Audit your bill at tallymd.com →](/hospital-bill-audit)
+
+You can also [download a sample audit report (PDF)](/sample-report.pdf) to see what TallyMD's $39 audit produces on a bill like this one.
 
 ## About this series
 

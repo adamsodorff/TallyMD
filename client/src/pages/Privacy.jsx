@@ -4,7 +4,7 @@ const PRIVACY_HTML = `<div class="privacy-doc">
 
 <h1>Privacy Policy</h1>
 
-<p><strong>Last updated: May 7, 2026</strong></p>
+<p><strong>Last updated: May 15, 2026</strong></p>
 
 <p>TallyMD takes your privacy seriously. This Privacy Policy explains what data we collect, what we do not, and what we do with it.</p>
 
@@ -36,7 +36,7 @@ const PRIVACY_HTML = `<div class="privacy-doc">
 <li><strong>We do not collect data from anyone under the age of 18.</strong> The Service is for adults handling their own (or their dependent's) bills.</li>
 </ul>
 
-<h2>4. How Bill Content Is Handled</h2>
+<h2 id="data">4. How Bill Content Is Handled</h2>
 
 <p>This is the most important section. When you upload your medical bill:</p>
 
@@ -153,23 +153,26 @@ export default function Privacy() {
   }, []);
 
   return (
-    <div style={{
-      maxWidth: '760px',
-      margin: '0 auto',
-      padding: '48px 24px 96px',
-      fontFamily: '-apple-system, BlinkMacSystemFont, Inter, sans-serif',
-      color: '#1a1a1a',
-      lineHeight: '1.6',
-    }}>
-      <a href="/" style={{
-        color: '#52C97A',
-        textDecoration: 'none',
-        fontSize: '14px',
-        fontWeight: '500',
-        marginBottom: '24px',
-        display: 'inline-block',
-      }}>Back to TallyMD</a>
-      <div dangerouslySetInnerHTML={{ __html: PRIVACY_HTML }} />
-    </div>
+    <>
+      <a href="#main-content" className="skip-link">Skip to main content</a>
+      <main id="main-content" style={{
+        maxWidth: '760px',
+        margin: '0 auto',
+        padding: '48px 24px 96px',
+        fontFamily: '-apple-system, BlinkMacSystemFont, Inter, sans-serif',
+        color: '#1a1a1a',
+        lineHeight: '1.6',
+      }}>
+        <a href="/" style={{
+          color: '#52C97A',
+          textDecoration: 'none',
+          fontSize: '14px',
+          fontWeight: '500',
+          marginBottom: '24px',
+          display: 'inline-block',
+        }}>Back to TallyMD</a>
+        <div dangerouslySetInnerHTML={{ __html: PRIVACY_HTML }} />
+      </main>
+    </>
   );
 }

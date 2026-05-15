@@ -1,6 +1,6 @@
 ---
 title: "What Is Unbundling on a Hospital Bill? (And How to Spot It)"
-description: "Unbundling is when a hospital splits one procedure into multiple charges. It's one of the most common errors on itemized bills, and your insurance often won't catch it."
+description: "Unbundling is when a hospital splits one procedure into multiple charges. One of the most common itemized-bill errors — and insurance won't catch it."
 slug: hospital-bill-unbundling
 date: 2026-05-08
 readTime: "7 min read"
@@ -16,6 +16,8 @@ Short version: a procedure that should be billed as one code gets split into mul
 The rules explicitly prohibit it. Your insurance often won't catch it. You have to find it yourself, or get someone to find it for you.
 
 Here's how it works.
+
+> **Want this checked for you in 60 seconds?** [TallyMD's $39 audit](/hospital-bill-audit) runs every line item against NCCI Column 1 / Column 2 edits and flags suspected unbundling automatically. Full refund within 14 days — including if we find nothing worth disputing.
 
 ## What unbundling actually is
 
@@ -75,6 +77,8 @@ NCCI edits — the National Correct Coding Initiative edits CMS publishes for Me
 
 And here's the key point: even when insurance catches a violation, the cost can still hit your patient responsibility. Your EOB will show "patient responsibility: $X" — unbundled charges are inside that number, and your insurance never told you they were there.
 
+If the next section feels like work you don't want to do yourself, [TallyMD's $39 audit](/hospital-bill-audit) automates exactly this check — every CPT pair on the bill against the NCCI edit table, in about 60 seconds.
+
 ## How to spot unbundling on your own bill
 
 You need three documents:
@@ -115,7 +119,7 @@ Doing this yourself takes 2–4 hours per bill if you've never done it before. Y
 
 I built **TallyMD** to do that in 60 seconds.
 
-Upload your itemized bill. Our system scans it for the four most common error categories — unbundling, duplicate line items, math discrepancies, and balance billing under the No Surprises Act. You get a flagged report and a dispute letter you can send the same day.
+Upload your itemized bill. Our system scans it for the four error categories TallyMD's engine detects — suspected unbundling, duplicate line items, math discrepancies, and charges contradicted by the bill itself. You get a flagged report and a dispute letter you can send the same day. Full refund within 14 days — including if we find nothing worth disputing. [Start your $39 audit →](/hospital-bill-audit)
 
 **$39, flat. No upsells. Files deleted after the audit.**
 

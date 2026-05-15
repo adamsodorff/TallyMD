@@ -68,11 +68,14 @@ export function extractStats(sections) {
   const warningCount = (allText.match(/⚠️/g) || []).length
   const fairCount = (allText.match(/✅/g) || []).length
 
-  // Pull savings amount: try range first, then single-number fallbacks.
+  // Pull savings amount: labeled total first, then explicit range. No
+  // unlabeled fallback — the legacy "2nd dollar amount" path could grab
+  // an arbitrary figure (bill total, line item, insurance adjustment).
+  // Safer to display "—" than to display the wrong number.
   let savingsMin = null
   let savingsMax = null
   const savingsText = sections.savings || ''
-  // HIGHEST PRIORITY: labeled "Maximum disputable: $X". Must run before range
+  // HIGHEST PRIORITY: labeled "Total disputable: $X". Must run before range
   // matching because the model may show its work with "$X − $Y" arithmetic.
   const labelRe = /(?:maximum\s+disputable|total\s+disputable|disputable\s+amount|disputable|recoverable)[\s:*]*\$\s*([\d,]+(?:\.\d+)?)/i
   const lm = savingsText.match(labelRe)
@@ -86,15 +89,16 @@ export function extractStats(sections) {
     if (m) {
       savingsMin = parseFloat(m[1].replace(/,/g, ''))
       savingsMax = parseFloat(m[2].replace(/,/g, ''))
-    } else {
-      // 2nd dollar amount in savings section (1st is usually bill total)
-      const allDollars = [...savingsText.matchAll(/\$\s*([\d,]+(?:\.\d+)?)/g)]
-      if (allDollars.length >= 2) {
-        const val = parseFloat(allDollars[1][1].replace(/,/g, ''))
-        savingsMin = val
-        savingsMax = val
-      }
     }
+    // Intentionally no further fallback.
+  }
+
+  // Safety gate: if Section 3A has zero 🚨 markers, savings must be 0 —
+  // the LLM occasionally produces a non-zero "Total disputable" line even
+  // when no error was actually flagged. Catch that here.
+  if (sections.errorsAndWins && !sections.errorsAndWins.includes('🚨')) {
+    savingsMin = 0
+    savingsMax = 0
   }
 
   // Pull bill total from summary if present.

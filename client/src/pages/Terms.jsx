@@ -4,7 +4,7 @@ const TERMS_HTML = `<div class="terms-doc">
 
 <h1>Terms of Service</h1>
 
-<p><strong>Last updated: April 30, 2026</strong></p>
+<p><strong>Last updated: May 15, 2026</strong></p>
 
 <p>Welcome to TallyMD. These Terms of Service ("Terms") govern your access to and use of the TallyMD website, products, and services (collectively, the "Service"). By accessing or using the Service, you agree to be bound by these Terms. If you do not agree, do not use the Service.</p>
 
@@ -47,7 +47,7 @@ const TERMS_HTML = `<div class="terms-doc">
 
 <h2>6. Refund Policy</h2>
 
-<p><strong>Full refund within fourteen (14) days of purchase, no questions asked.</strong></p>
+<p><strong>Full refund within fourteen (14) days of purchase — including if the audit finds nothing worth disputing.</strong></p>
 
 <p>If for any reason you are not satisfied with your audit — the findings were not useful, you changed your mind, the report did not meet your expectations, or any other reason — you may request a full refund of the $39 audit fee within fourteen (14) calendar days of your purchase.</p>
 
@@ -176,23 +176,26 @@ export default function Terms() {
   }, []);
 
   return (
-    <div style={{
-      maxWidth: '760px',
-      margin: '0 auto',
-      padding: '48px 24px 96px',
-      fontFamily: '-apple-system, BlinkMacSystemFont, Inter, sans-serif',
-      color: '#1a1a1a',
-      lineHeight: '1.6',
-    }}>
-      <a href="/" style={{
-        color: '#52C97A',
-        textDecoration: 'none',
-        fontSize: '14px',
-        fontWeight: '500',
-        marginBottom: '24px',
-        display: 'inline-block',
-      }}>Back to TallyMD</a>
-      <div dangerouslySetInnerHTML={{ __html: TERMS_HTML }} />
-    </div>
+    <>
+      <a href="#main-content" className="skip-link">Skip to main content</a>
+      <main id="main-content" style={{
+        maxWidth: '760px',
+        margin: '0 auto',
+        padding: '48px 24px 96px',
+        fontFamily: '-apple-system, BlinkMacSystemFont, Inter, sans-serif',
+        color: '#1a1a1a',
+        lineHeight: '1.6',
+      }}>
+        <a href="/" style={{
+          color: '#52C97A',
+          textDecoration: 'none',
+          fontSize: '14px',
+          fontWeight: '500',
+          marginBottom: '24px',
+          display: 'inline-block',
+        }}>Back to TallyMD</a>
+        <div dangerouslySetInnerHTML={{ __html: TERMS_HTML }} />
+      </main>
+    </>
   );
 }

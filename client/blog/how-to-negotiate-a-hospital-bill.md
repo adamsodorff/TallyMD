@@ -1,6 +1,6 @@
 ---
-title: "How to Negotiate a Hospital Bill You Can't Afford (2026 Guide)"
-description: "You have more options than you think. Charity care, the AGB rule, prompt-pay discounts, and 4 more tactics that can cut a hospital bill by 50–100% — even when the bill is technically correct."
+title: "How to Negotiate a Hospital Bill You Can't Afford (Guide)"
+description: "Charity care, the AGB rule, prompt-pay discounts, and 4 more tactics that can cut a hospital bill by 50–100% — even when the bill is technically correct."
 slug: how-to-negotiate-a-hospital-bill
 date: 2026-05-07
 readTime: "14 min read"
@@ -32,6 +32,8 @@ This guide walks through the seven tactics in the order you should use them, wit
 
 ---
 
+> **Before you negotiate, audit.** Every dollar that's a documented billing error comes off the top before any negotiation begins. [TallyMD's $39 audit](/hospital-bill-audit) runs the four engine-detected categories in 60 seconds and drafts the dispute letter. Full refund within 14 days — including if we find nothing worth disputing.
+
 ## The Order of Operations (Don't Skip Steps)
 
 The order matters. Each step closes off the next one if you do it wrong.
@@ -47,7 +49,7 @@ Skipping audit → charity care → AGB and going straight to a payment plan is 
 
 ---
 
-## Step 1: Apply for Charity Care (It's Free Money Most People Don't Know About)
+#### Step 1: Apply for Charity Care (It's Free Money Most People Don't Know About)
 
 This is the single most underused patient right in American healthcare.
 
@@ -90,7 +92,7 @@ Get the pause-on-collections in writing. Hospitals are required to suspend extra
 
 ---
 
-## Step 2: Use the AGB Rule to Cap Your Bill
+#### Step 2: Use the AGB Rule to Cap Your Bill
 
 This is the rule that makes charity care actually matter, and almost no patient knows it exists.
 
@@ -118,7 +120,7 @@ About 25% of US hospitals are for-profit. They're not bound by 501(r) and don't 
 
 ---
 
-## Step 3: Ask for a Prompt-Pay Discount
+#### Step 3: Ask for a Prompt-Pay Discount
 
 This is the easiest tactic and the one nobody uses. If you can pay the balance in full within ~30 days of receiving the bill, hospitals routinely offer **10–30% off**. You just have to ask.
 
@@ -138,7 +140,7 @@ Also worth knowing: if you didn't use insurance for the service (uninsured or se
 
 ---
 
-## Step 4: Set Up a Zero-Interest Payment Plan
+#### Step 4: Set Up a Zero-Interest Payment Plan
 
 If you can't pay the reduced balance in one shot, payment plans are universally available and almost always interest-free. Hospitals are not in the business of charging interest like credit cards do — they just want their money over time.
 
@@ -159,7 +161,7 @@ Don't accept the first plan they offer. They'll typically quote a 12-month plan 
 
 ---
 
-## Step 5: Negotiate Down With Medicare and Regional Rates as Your Benchmark
+### Step 5: Negotiate Down With Medicare and Regional Rates as Your Benchmark
 
 This is where the framing of "expensive prices aren't errors" matters. You can't dispute a $50 saline bag as a billing error — it's just an outrageous price the hospital is allowed to charge. But you can negotiate it down by anchoring to a fair benchmark.
 
@@ -177,7 +179,7 @@ Lead with the data. Don't lead with hardship. Hardship gets you charity care; da
 
 ---
 
-## Step 6: If It's Already in Collections, Settle for Cents on the Dollar
+### Step 6: If It's Already in Collections, Settle for Cents on the Dollar
 
 Different rules apply once a hospital sells your debt to a collector. The collector paid pennies on the dollar to acquire it, and they're profitable if they collect anything more than that.
 
@@ -207,11 +209,13 @@ Translation: the credit damage from medical debt is much less severe in 2026 tha
 
 ---
 
+> **The auditing step is the one most people skip.** [TallyMD's $39 audit](/hospital-bill-audit) does it for you in 60 seconds against the four engine categories. Full refund within 14 days — including if we find nothing worth disputing.
+
 ## Why Auditing Your Bill First Changes the Negotiation Math
 
 Skip this step and you're negotiating against an inflated balance.
 
-The 4 things actually worth disputing on a hospital bill — duplicate line items, math errors, unbundled supplies, and balance billing — come off the top before any negotiation begins. They're not "negotiated reductions"; they're corrections the hospital is legally required to make. Every dollar you remove via audit is a dollar that doesn't need to be negotiated, charity-cared, or payment-planned.
+The 4 things actually worth disputing on a hospital bill — duplicate line items, math errors, suspected unbundling, and charges contradicted by the bill itself — come off the top before any negotiation begins. [TallyMD's $39 audit](/hospital-bill-audit) is the fastest path through that step — 60 seconds, all four categories checked. They're not "negotiated reductions"; they're corrections the hospital is legally required to make. Balance billing under the No Surprises Act is a related issue caught by comparing the bill against your EOB. Every dollar you remove via audit is a dollar that doesn't need to be negotiated, charity-cared, or payment-planned.
 
 I covered the full framework in my last post on [the 4 real errors on a hospital bill](https://tallymd.com/blog/hospital-bill-errors). The short version: somewhere between 20% and 50% of hospital bills have at least one of those four documented errors on them, and the average error is in the $200–$1,500 range.
 
@@ -236,7 +240,7 @@ I built **TallyMD** because doing this manually takes hours and the existing opt
 
 ---
 
-## Sample Negotiation Phone Script
+### Sample Negotiation Phone Script
 
 Use this when you're ready to call billing. Modify for your situation, but the structure is what matters.
 
@@ -328,7 +332,7 @@ Charity care reduces or eliminates what you owe based on your income. A payment 
 
 ---
 
-## Official Resources
+### Official Resources
 
 If you want to read primary sources rather than take my word for it, three government-run pages are the most useful starting points:
 
@@ -344,13 +348,13 @@ Three nonprofits worth bookmarking:
 
 ---
 
-## What This Looks Like in Practice
+### What This Looks Like in Practice
 
 If all of this sounds like a lot, that's because it is. You're learning the terms and rules of an industry specifically designed to be hard to navigate.
 
 The order of operations is the thing. Audit first, charity care second, AGB third, prompt-pay discount fourth, payment plan fifth, settle for less if it's already in collections. Most patients skip to step five and end up paying $200/month on a balance that should have been zeroed out at step two.
 
-I built **TallyMD** because my family kept getting bills that didn't make sense, and the existing options were either expensive medical bill advocates who take 25–35% of your savings, or free AI tools that flag everything as an error and inflate the numbers. TallyMD reads your bill against a documented error framework, identifies actual errors with specific evidence, and generates a dispute letter ready to send. **$39 flat, with a no-questions-asked refund within 14 days of purchase.**
+I built **TallyMD** because my family kept getting bills that didn't make sense, and the existing options were either expensive medical bill advocates who take 25–35% of your savings, or free AI tools that flag everything as an error and inflate the numbers. TallyMD reads your bill against a documented error framework, identifies actual errors with specific evidence, and generates a dispute letter ready to send. **$39 flat, with a full refund within 14 days — including if we find nothing worth disputing.**
 
 But honestly, even if you do this whole sequence yourself with a calculator and the framework above, you're already ahead of 95% of patients. Hospitals depend on the fact that most people just pay. Don't be most people.
 

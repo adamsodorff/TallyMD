@@ -55,7 +55,7 @@ export default function BlogPost({ slug }) {
     <>
       <BlogNav />
 
-      <main className="blog-shell">
+      <main id="main-content" className="blog-shell">
         <article className="post">
           <header className="post-head container">
             <p className="blog-eyebrow">
@@ -73,6 +73,19 @@ export default function BlogPost({ slug }) {
               {post.author && <span>By {post.author}</span>}
             </div>
           </header>
+
+          {/* Top-of-post CTA banner — fires above the fold on every post */}
+          <div className="container">
+            <aside className="post-cta-top" aria-label="Audit your bill">
+              <div className="post-cta-top__copy">
+                <strong>Got a hospital bill in front of you?</strong>
+                <span> TallyMD audits it line by line in 60 seconds. $39 flat, full refund within 14 days if we find nothing worth disputing.</span>
+              </div>
+              <a href="/hospital-bill-audit" className="post-cta-top__btn">
+                Audit your bill for $39 →
+              </a>
+            </aside>
+          </div>
 
           {/*
             Pre-rendered HTML from client/scripts/build-blog-index.mjs.
@@ -95,12 +108,13 @@ export default function BlogPost({ slug }) {
                 Found something on your own bill that doesn't look right?
               </h2>
               <p className="post-cta__sub">
-                Upload it to TallyMD. We'll find the documented errors,
-                show you exactly what to dispute, and draft the letter for you.
-                $39, with a 14-day refund window if it didn't help.
+                Upload it to TallyMD. We'll find the documented errors against
+                the four engine categories, show you exactly what to dispute,
+                and draft the letter for you. $39 flat, full refund within 14
+                days — including if we find nothing worth disputing.
               </p>
-              <a href="/#upload" className="post-cta__btn">
-                Upload your bill →
+              <a href="/hospital-bill-audit" className="post-cta__btn">
+                Audit your bill for $39 →
               </a>
             </div>
           </div>

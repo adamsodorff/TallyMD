@@ -44,7 +44,7 @@ const INDEX_SHELL = path.join(DIST, 'index.html');
 
 const SITE_URL = 'https://tallymd.com';
 const SITE_NAME = 'TallyMD';
-const FALLBACK_OG_IMAGE = `${SITE_URL}/og-image.png`;
+const FALLBACK_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 const PUBLISHER_LOGO = `${SITE_URL}/favicon.svg`;
 const TODAY_ISO = new Date().toISOString().slice(0, 10);
 
@@ -232,20 +232,24 @@ const homepageFaq = [
     a: 'Itemized hospital, ER, surgical center, imaging, and lab bills. The audit needs every line item with its CPT or HCPCS code, units, and individual charge — that is where billing errors hide. Summary statements without line-item detail cannot be audited.',
   },
   {
-    q: "What's the TallyMD refund policy?",
-    a: 'Full refund within 14 days of purchase, no questions asked. If the audit was not useful to you, email hello@tallymd.com within 14 days and the refund is processed.',
+    q: "What if TallyMD doesn't find anything worth disputing?",
+    a: 'Full refund within 14 days — including if we find nothing worth disputing. Email hello@tallymd.com with your order number and the refund is processed the same day. We do not count insurance contractual adjustments as savings the way some competitors do.',
   },
   {
     q: 'How is TallyMD different from medical bill negotiation services?',
     a: 'Negotiation services like Resolve typically charge 30–50% of any savings, often with a $2,500 minimum, and take weeks to months. TallyMD charges $39 flat, audits the bill in about 60 seconds, and hands you the dispute letter so you keep 100% of any recovered amount.',
   },
   {
+    q: 'I already paid the hospital bill. Can I still dispute?',
+    a: 'Yes. If documented errors are confirmed, hospitals routinely refund overcharges on already-paid bills. The dispute letter just asks for a refund instead of a corrected balance. Statutes of limitations vary by state but are typically 1–3 years.',
+  },
+  {
     q: 'Is my hospital bill private when I upload it?',
-    a: 'Files are processed in memory and deleted as soon as the audit completes. No archive, no backup, no training data. The audit findings (the structured report, not your bill) are kept long enough to support the 14-day refund window then deleted.',
+    a: 'Files are processed in memory and deleted as soon as the audit completes. No archive, no backup, no training data. The audit findings (the structured report, not your bill) are kept long enough to support the 14-day refund window then deleted. We do not sell data to brokers, insurers, or advertisers.',
   },
   {
     q: 'Can TallyMD guarantee I will save money?',
-    a: 'No. TallyMD guarantees a real audit and a 14-day refund window. The hospital still has to accept the dispute on the merits. Audit findings are not legal, financial, medical, or insurance advice.',
+    a: 'No. TallyMD guarantees a real audit against four engine-detected categories (duplicate line items, math discrepancies, suspected unbundling, contradictory evidence on the bill) and a 14-day refund window. The hospital still has to accept the dispute on the merits.',
   },
   {
     q: 'Is TallyMD affiliated with my hospital or insurance?',
@@ -288,12 +292,12 @@ const homepageJsonLd = [
     },
     areaServed: { '@type': 'Country', name: 'United States' },
     description:
-      'AI-powered audit of an itemized hospital bill. Identifies duplicate charges, math errors, unbundled supplies, and charges that contradict the medical record. Includes a pre-drafted dispute letter.',
+      'AI-powered audit of an itemized hospital bill against four engine-detected categories: duplicate line items, math discrepancies, suspected unbundling, and contradictory evidence on the bill. Includes a pre-drafted dispute letter.',
     offers: {
       '@type': 'Offer',
       price: '39.00',
       priceCurrency: 'USD',
-      url: `${SITE_URL}/#upload`,
+      url: `${SITE_URL}/hospital-bill-audit`,
       availability: 'https://schema.org/InStock',
     },
   },
@@ -475,6 +479,27 @@ for (const seo of SEO_PAGES_LIST) {
   const jsonLd = [breadcrumbLd];
   if (faqLd) jsonLd.push(faqLd);
 
+  // Money page — additionally emit Service schema with the $39 offer.
+  if (seo.slug === 'hospital-bill-audit') {
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: 'TallyMD Hospital Bill Audit',
+      serviceType: 'Hospital bill audit',
+      provider: { '@type': 'Organization', name: 'TallyMD', url: SITE_URL },
+      areaServed: { '@type': 'Country', name: 'United States' },
+      description:
+        'AI-powered audit of an itemized hospital bill against four engine-detected categories: duplicate line items, math discrepancies, suspected unbundling, and contradictory evidence on the bill. Includes a pre-drafted dispute letter.',
+      offers: {
+        '@type': 'Offer',
+        price: '39.00',
+        priceCurrency: 'USD',
+        url: canonical,
+        availability: 'https://schema.org/InStock',
+      },
+    });
+  }
+
   const html = patchHead(shell, {
     title: `${seo.h1} | ${SITE_NAME}`,
     description: seo.metaDescription || seo.description,
@@ -518,18 +543,23 @@ function lastmodFromIso(iso) {
 }
 
 const sitemapUrls = [
-  { loc: `${SITE_URL}/`, lastmod: TODAY_ISO },
-  { loc: `${SITE_URL}/blog`, lastmod: TODAY_ISO },
+  { loc: `${SITE_URL}/`, lastmod: TODAY_ISO, priority: '1.0', changefreq: 'weekly' },
+  { loc: `${SITE_URL}/blog`, lastmod: TODAY_ISO, priority: '0.7', changefreq: 'weekly' },
   ...SEO_PAGES_LIST.map((p) => ({
     loc: `${SITE_URL}/${p.slug}`,
     lastmod: p.lastmod || TODAY_ISO,
+    // /hospital-bill-audit is the money page; other SEO landings 0.8
+    priority: p.slug === 'hospital-bill-audit' ? '0.9' : '0.8',
+    changefreq: 'monthly',
   })),
   ...posts.map((p) => ({
     loc: p.canonical,
     lastmod: lastmodFromIso(p.datePublished),
+    priority: '0.7',
+    changefreq: 'monthly',
   })),
-  { loc: `${SITE_URL}/privacy`, lastmod: TODAY_ISO },
-  { loc: `${SITE_URL}/terms`, lastmod: TODAY_ISO },
+  { loc: `${SITE_URL}/privacy`, lastmod: TODAY_ISO, priority: '0.3', changefreq: 'yearly' },
+  { loc: `${SITE_URL}/terms`, lastmod: TODAY_ISO, priority: '0.3', changefreq: 'yearly' },
 ];
 
 const sitemap =
@@ -538,7 +568,12 @@ const sitemap =
   sitemapUrls
     .map(
       (u) =>
-        `  <url>\n    <loc>${escapeHtml(u.loc)}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n  </url>`
+        `  <url>\n` +
+        `    <loc>${escapeHtml(u.loc)}</loc>\n` +
+        `    <lastmod>${u.lastmod}</lastmod>\n` +
+        `    <changefreq>${u.changefreq}</changefreq>\n` +
+        `    <priority>${u.priority}</priority>\n` +
+        `  </url>`
     )
     .join('\n') +
   `\n</urlset>\n`;

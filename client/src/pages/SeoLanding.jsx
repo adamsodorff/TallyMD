@@ -37,7 +37,7 @@ export default function SeoLanding({ slug }) {
     <>
       <BlogNav />
 
-      <main className="blog-shell">
+      <main id="main-content" className="blog-shell">
         <article className="post">
           <header className="post-head container">
             <p className="blog-eyebrow">Guide</p>
@@ -57,11 +57,11 @@ export default function SeoLanding({ slug }) {
               </h2>
               <p className="post-cta__sub">
                 $39 flat. We find the documented errors, draft your dispute
-                letter, and refund you in full within 14 days if the audit
-                wasn&rsquo;t useful — no questions asked.
+                letter, and refund you in full within 14 days — including if
+                we find nothing worth disputing.
               </p>
-              <a href="/#upload" className="post-cta__btn">
-                Upload your bill →
+              <a href="/hospital-bill-audit" className="post-cta__btn">
+                Audit your bill for $39 →
               </a>
             </div>
           </div>

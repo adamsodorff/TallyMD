@@ -4,8 +4,15 @@
  *
  * @param {string} url
  * @param {object} body - JSON body to POST
- * @param {object} handlers - { onDelta(text), onDone(meta), onError(msg) }
+ * @param {object} handlers - { onAnalysisId, onMode, onDelta, onValidating, onValidation, onDone, onError }
  * @param {AbortSignal} [signal]
+ *
+ * Event order on a successful audit:
+ *   analysis_id → mode → delta×N → validating → [validation] → done
+ * `validating` fires after the LLM stream completes; it gates the UI's
+ * "ready to unlock" state until `done` arrives (after server-side
+ * validation completes). `validation` only fires when findings were
+ * dropped — payload carries the per-drop reasons.
  */
 export async function streamSSE(url, body, handlers, signal) {
   const res = await fetch(url, {
@@ -55,6 +62,8 @@ export async function streamSSE(url, body, handlers, signal) {
       if (event === 'analysis_id') handlers.onAnalysisId?.(data);
       else if (event === 'mode') handlers.onMode?.(data);
       else if (event === 'delta') handlers.onDelta?.(data.text || '');
+      else if (event === 'validating') handlers.onValidating?.(data);
+      else if (event === 'validation') handlers.onValidation?.(data);
       else if (event === 'done') handlers.onDone?.(data);
       else if (event === 'error') handlers.onError?.(data.error || 'Stream error');
     }

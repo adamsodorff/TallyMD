@@ -1,5 +1,5 @@
 ---
-title: "No Surprises Act Explained: What Hospitals Can't Bill You For"
+title: "No Surprises Act: What Hospitals Can't Bill You For"
 description: "The No Surprises Act bans most surprise medical bills. Here's what the law covers, what it doesn't, and how to spot a hospital bill that violates it."
 slug: no-surprises-act-explained
 date: 2026-05-10
@@ -18,6 +18,8 @@ Here's what the law actually covers, where it doesn't, and how to tell which sid
 The No Surprises Act protects insured patients from out-of-network "surprise" bills in three situations: (1) emergency services at any hospital, (2) out-of-network providers (anesthesia, radiology, pathology, assistant surgeons) at in-network facilities, and (3) air ambulance services. In all three, you only owe your **in-network cost-sharing** — your normal copay, coinsurance, and deductible. The provider and insurer have to settle the rest between themselves.
 
 Ground ambulance, urgent care, and services where you signed a written waiver are the main carve-outs.
+
+> **Not sure if your bill has other documented errors too?** [TallyMD's $39 audit](/hospital-bill-audit) checks the four engine-detected categories — duplicates, math discrepancies, suspected unbundling, and contradictory evidence on the bill — in 60 seconds. Balance billing under the NSA is an adjacent issue caught by comparing against your EOB. Full refund within 14 days — including if we find nothing worth disputing.
 
 ## What the law does
 
@@ -41,7 +43,7 @@ Out-of-network air ambulance charges — historically some of the most catastrop
 
 In all three cases, the provider and your insurance company are required to work out the rest between themselves through a federal arbitration process called Independent Dispute Resolution. That's their problem. Not yours.
 
-## What the No Surprises Act doesn't cover
+### What the No Surprises Act doesn't cover
 
 The Act has real gaps, and the most important one is the most common ride to the hospital.
 
@@ -51,7 +53,7 @@ The Act has real gaps, and the most important one is the most common ride to the
 
 **Notice and consent waivers.** For certain non-emergency, non-ancillary out-of-network services, a provider can ask you to sign a written notice waiving your No Surprises Act protections at least 72 hours in advance. If you signed one, you may have given up the protection knowingly. Most people don't sign these, and providers cannot ask you to waive protections for emergency care or for ancillary services like anesthesia.
 
-## The Good Faith Estimate (for uninsured and self-pay patients)
+### The Good Faith Estimate (for uninsured and self-pay patients)
 
 If you're uninsured or paying cash, the No Surprises Act gives you a separate protection. Before a scheduled service, the provider has to give you a **Good Faith Estimate** of what it will cost. If your final bill comes in more than $400 above the estimate, you can dispute it through a federal patient-provider dispute resolution process.
 
@@ -104,7 +106,7 @@ You can still request a refund. Contact the provider in writing, cite the violat
 
 Spotting a No Surprises Act violation requires comparing your bill against your EOB, your insurance network status, and the date and setting of service. It's not hard — it's just tedious, and most people don't know what to look for.
 
-A [TallyMD audit](/hospital-bill-audit) checks every line item on your hospital bill against four specific error types: duplicate charges, math discrepancies, suspected unbundling, and No Surprises Act violations. Flat $39. Sixty seconds. If we don't find anything worth disputing in the first 14 days, you get your money back.
+A [TallyMD audit](/hospital-bill-audit) checks every line item on your hospital bill against four engine-detected error categories: **duplicate line items, math discrepancies, suspected unbundling, and contradictory evidence on the bill**. Balance billing under the No Surprises Act is an adjacent issue — it requires your EOB to verify, which only you have — and we draft the NSA-specific dispute language into the letter when the audit overlaps with an in-network ER or ancillary-provider scenario. Flat $39. Sixty seconds. Full refund within 14 days — including if we find nothing worth disputing. [Start your audit →](/hospital-bill-audit)
 
 Upload your bill at [tallymd.com](/). We'll tell you exactly what's wrong with it and exactly what to say to the billing department.
 

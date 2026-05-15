@@ -24,7 +24,7 @@ export default function Blog() {
     <>
       <BlogNav />
 
-      <main className="blog-shell">
+      <main id="main-content" className="blog-shell">
         <div className="container blog-hero">
           <p className="blog-eyebrow">TallyMD Journal</p>
           <h1 className="blog-title">Hospital bill dispute guides</h1>
@@ -78,8 +78,10 @@ export default function Blog() {
  */
 export function BlogNav() {
   return (
-    <nav>
-      <div className="nav-inner">
+    <>
+      <a href="#main-content" className="skip-link">Skip to main content</a>
+      <nav>
+        <div className="nav-inner">
         <div className="brand">
           <a
             href="/"
@@ -102,15 +104,16 @@ export function BlogNav() {
           <a href="/#faq" className="nav-link">FAQ</a>
           <a href="/blog" className="nav-link nav-link--current">Blog</a>
           <a
-            href="/#upload"
+            href="/hospital-bill-audit"
             className="btn-ink"
             style={{ textDecoration: 'none' }}
           >
-            Upload your bill
+            Audit your bill
           </a>
         </div>
       </div>
-    </nav>
+      </nav>
+    </>
   );
 }
 

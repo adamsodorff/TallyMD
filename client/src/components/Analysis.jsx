@@ -51,7 +51,7 @@ const flagAwareComponents = {
 }
 
 // ====== Streaming view (in-flight) ======
-function StreamingView({ text }) {
+function StreamingView({ text, validatingBanner }) {
   const ref = useRef(null)
   const followingRef = useRef(true)        // are we sticking to the bottom?
   const rafRef = useRef(null)               // requestAnimationFrame handle for smooth scroll
@@ -120,15 +120,18 @@ function StreamingView({ text }) {
         <div>
           <h2 className="analysis__title">
             <span className="analysis__pulse" />
-            Reviewing your bill
+            {validatingBanner ? 'Finalizing audit' : 'Reviewing your bill'}
           </h2>
           <p className="analysis__sub">
-            {completedSteps.length === 0
-              ? 'Reading the charges…'
-              : `Done with: ${completedSteps.join(' · ')}`}
+            {validatingBanner
+              ? 'Running a deterministic check on each finding before unlocking the dispute letter…'
+              : completedSteps.length === 0
+                ? 'Reading the charges…'
+                : `Done with: ${completedSteps.join(' · ')}`}
           </p>
         </div>
       </div>
+      {validatingBanner && <ValidatingBanner />}
       <div className="analysis__stream" ref={ref}>
         {text ? (
           <ReactMarkdown>{text}</ReactMarkdown>
@@ -140,7 +143,7 @@ function StreamingView({ text }) {
             <div className="skel-line" style={{ width: '70%' }} />
           </div>
         )}
-        {text && <span className="analysis__caret" />}
+        {text && !validatingBanner && <span className="analysis__caret" />}
       </div>
     </div>
   )
@@ -171,7 +174,7 @@ function StatsCard({ stats, isDemo }) {
       </div>
       <div className="stats-card__guarantee">
         <span className="stats-card__guarantee-icon"><Icon d={ICONS.shield} size={14} /></span>
-        14-day refund window · no questions asked
+        14-day refund · including if we find nothing worth disputing
         {isDemo && <span className="demo-pill">DEMO</span>}
       </div>
     </div>
@@ -398,14 +401,86 @@ function ErrorState({ error, onReset }) {
   )
 }
 
+// ====== Validating banner — fills the gap between last LLM chunk and `done` ======
+function ValidatingBanner() {
+  return (
+    <div className="validating-banner" role="status" aria-live="polite">
+      <span className="validating-banner__spinner" aria-hidden="true" />
+      <div className="validating-banner__body">
+        <strong className="validating-banner__title">Finalizing audit…</strong>
+        <span className="validating-banner__sub">
+          Running a deterministic check on each finding before unlocking the dispute letter.
+        </span>
+      </div>
+    </div>
+  )
+}
+
+// ====== Validation drops banner — server dropped one or more hallucinated findings ======
+function ValidationDropsBanner({ drops }) {
+  if (!drops || !drops.droppedCount) return null
+  return (
+    <div className="validation-drops" role="status">
+      <strong className="validation-drops__title">
+        {drops.droppedCount === 1 ? '1 finding' : `${drops.droppedCount} findings`} removed by post-audit validation.
+      </strong>
+      <p className="validation-drops__sub">
+        Our validator couldn't confirm {drops.droppedCount === 1 ? 'it' : 'them'} against your bill text, so {drops.droppedCount === 1 ? "it isn't" : "they aren't"} part of the disputable total below. Better to drop a real finding than to ship a wrong one.
+      </p>
+    </div>
+  )
+}
+
+// ====== Clean audit empty-state — 0 errors, frame as a good outcome ======
+function CleanAuditBanner() {
+  return (
+    <div className="clean-audit">
+      <div className="clean-audit__icon" aria-hidden="true">
+        <Icon d={ICONS.check} size={18} stroke={3} />
+      </div>
+      <div className="clean-audit__body">
+        <h2 className="clean-audit__title">We didn't find disputable errors on this bill.</h2>
+        <p className="clean-audit__lede">
+          That's a good outcome — it means the bill looks clean against the four
+          categories we check (duplicate line items, math discrepancies, suspected
+          unbundling, contradictory evidence on the bill).
+        </p>
+        <p className="clean-audit__refund">
+          <strong>You're entitled to a full refund.</strong> Email{' '}
+          <a href="mailto:hello@tallymd.com">hello@tallymd.com</a> with your order number
+          and we'll process it the same day. No survey, no fine print — including if
+          we find nothing worth disputing is the policy.
+        </p>
+      </div>
+    </div>
+  )
+}
+
 // ====== Main component ======
-export default function Analysis({ text, isStreaming, isPaid, isDemo, unlocking, onReset, onUnlock, error }) {
+export default function Analysis({ text, isStreaming, isValidating, validationDrops, isPaid, isDemo, unlocking, onReset, onUnlock, error }) {
   if (error) return <ErrorState error={error} onReset={onReset} />
-  if (isStreaming) return <StreamingView text={text} />
+  // While the LLM stream is mid-flight, render the streaming view. After
+  // the last chunk arrives the server runs validateFindings (1-2s); during
+  // that window `isValidating` is true and `isStreaming` is false. We
+  // keep the streaming view active during validation so the user doesn't
+  // see a half-rendered "done" state, with a small "Finalizing audit…"
+  // banner overlayed at the top.
+  if (isStreaming || isValidating) {
+    return <StreamingView text={text} validatingBanner={isValidating} />
+  }
 
   // Done streaming → parse and decide locked vs unlocked
   const sections = useMemo(() => parseAnalysis(text), [text])
   const stats = useMemo(() => extractStats(sections), [sections])
+
+  // Empty-state framing: when the engine confirmed zero billing errors,
+  // the streaming + locked-letter flow would render a $0 paywall that
+  // reads like a failure. Surface a positive "clean audit" banner above
+  // the rest so the customer sees the refund path first.
+  const isCleanAudit =
+    stats.errorCount === 0 &&
+    !isStreaming &&
+    !!sections.errorsAndWins // i.e. the audit actually completed Section 3
 
   return (
     <div className="results">
@@ -417,6 +492,11 @@ export default function Analysis({ text, isStreaming, isPaid, isDemo, unlocking,
         </div>
         <button className="results__reset" onClick={onReset}>New bill</button>
       </div>
+
+      {validationDrops && validationDrops.droppedCount > 0 && (
+        <ValidationDropsBanner drops={validationDrops} />
+      )}
+      {isCleanAudit && <CleanAuditBanner />}
 
       <StatsCard stats={stats} isDemo={isDemo} />
 

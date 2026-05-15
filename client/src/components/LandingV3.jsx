@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { trackEvent } from '../lib/track';
 // Note: LandingV3.css is imported by App.jsx (after App.css) to control cascade order.
 // If you use these components in a different host, also import './LandingV3.css' there.
 
@@ -38,7 +39,7 @@ export function NavV3({ onUploadClick }) {
           <a href="/blog" className="nav-link">Blog</a>
           <button
             type="button"
-            onClick={onUploadClick}
+            onClick={() => { trackEvent('nav_cta_click'); onUploadClick(); }}
             className="btn-ink"
             style={{ border: 'none', cursor: 'pointer', font: 'inherit' }}
           >
@@ -86,22 +87,28 @@ export function HeroV3({ onUploadClick, isBusy }) {
             </div>
             <h1>Find hospital bill errors <em>before you pay</em>.</h1>
             <p className="hero-lede">
-              Eight in ten itemized hospital bills contain billing errors. We audit yours in <strong>sixty seconds</strong>, draft the dispute letter, and charge <strong>$39 flat</strong>. Full refund within 14 days, no questions asked.
+              Upload your bill. Get a real audit and a dispute letter in <strong>sixty seconds</strong>. <strong>$39 flat</strong> — including a <strong>full refund within 14 days if we find nothing worth disputing</strong>.
             </p>
             <div className="hero-cta-row">
               <button
                 type="button"
-                onClick={onUploadClick}
+                onClick={() => { trackEvent('hero_cta_click'); onUploadClick(); }}
                 disabled={isBusy}
                 className="btn-ink"
                 style={{ border: 'none', cursor: isBusy ? 'wait' : 'pointer', font: 'inherit' }}
               >
                 {isBusy ? 'Working…' : 'Upload your bill →'}
               </button>
-              <a href="#how" className="secondary-link">See how an audit works</a>
+              <a
+                href="/sample-report.pdf"
+                className="secondary-link"
+                target="_blank"
+                rel="noopener"
+                onClick={() => trackEvent('sample_pdf_click')}
+              >See a real audit report (PDF) →</a>
             </div>
             <p className="hero-footnote">
-              No account. No upsell. Files are deleted after the audit completes. Full refund available within 14 days of purchase, no questions asked.
+              No account required · Files deleted after audit · Stripe-secured payment
             </p>
           </div>
 
@@ -196,7 +203,7 @@ export function HeroV3({ onUploadClick, isBusy }) {
 
           {/* Honesty caveat — composite, not a guarantee */}
           <p className="bill-caveat">
-            Composite based on real audits. Findings vary by bill — many audits find $200–$1,500 in disputable errors; some find none.
+            Sample shown. For a real audit walked through line by line, see <a href="/blog/bill-of-the-month-may-2026" style={{ color: 'inherit', textDecoration: 'underline' }}>May's Bill of the Month — $9,440 off a $21,485 ER bill →</a>
           </p>
           </div>
         </div>
@@ -212,8 +219,8 @@ export function LedgerV3() {
       <div className="container">
         <div className="ledger-grid">
           <div className="ledger-cell">
-            <div className="num">80%</div>
-            <div className="label">Of medical bills contain errors</div>
+            <div className="num">$200+</div>
+            <div className="label">Typical disputable when we find anything</div>
           </div>
           <div className="ledger-cell">
             <div className="num">4</div>
@@ -229,7 +236,7 @@ export function LedgerV3() {
           </div>
         </div>
         <div className="ledger-source">
-          Patient billing advocate estimates &amp; published industry reports
+          $200+ reflects what TallyMD typically flags on bills with findings · 4 = the engine's flag categories · 60s is median audit runtime · $39 is the one-time price
         </div>
       </div>
     </div>
@@ -276,24 +283,24 @@ export function WhatWeLookForV3() {
 
           <div className="error-row">
             <div className="error-num">iii.</div>
-            <div className="error-name">Unbundled charges</div>
+            <div className="error-name">Suspected unbundling</div>
             <div className="error-desc">
-              Routine supplies billed à la carte when they should be wrapped into the room rate. Lab components billed separately when they should be grouped under a single panel code. The classic "$48 box of gauze" trick — and the same trick repeated on bloodwork.
+              Component charges billed à la carte when an NCCI Column 1 / Column 2 edit says they belong inside a parent procedure. Lab panel components billed individually instead of grouped under one panel code. We only flag when both the bundled and parent codes appear on the bill — no speculation.
               <br /><br />
               <em style={{ color: 'var(--margin)', fontFamily: '"Newsreader", serif' }}>
-                "Seven metabolic tests billed individually instead of CPT 80053."
+                "CPT 36415 venipuncture billed alongside CPT 80053 — bundled by NCCI."
               </em>
             </div>
           </div>
 
           <div className="error-row">
             <div className="error-num">iv.</div>
-            <div className="error-name">Charges that contradict the medical record</div>
+            <div className="error-name">Contradictory evidence on the bill</div>
             <div className="error-desc">
-              A medication billed when the chart says nothing was administered. An IV insertion charged when the nursing notes show no IV access established. The most damning kind of error — the hospital's own documentation contradicts the bill.
+              A line item the bill's own documentation contradicts. A medication charged when the discharge notes printed on the bill say nothing was administered. An IV procedure charged when the bill's notes say no IV access was established. We only flag when the contradiction is quotable from the bill itself — never from outside records.
               <br /><br />
               <em style={{ color: 'var(--margin)', fontFamily: '"Newsreader", serif' }}>
-                "Zofran 4mg billed. Discharge summary: 'no medications administered.'"
+                "Zofran 4mg charged. Bill's discharge note: 'no medications administered.'"
               </em>
             </div>
           </div>
@@ -401,7 +408,7 @@ export function AuditInDetailV3() {
             <div className="flow-step-num">iv</div>
             <div className="flow-content">
               <h3>You get the findings report</h3>
-              <p>Every flagged charge with the dollar impact, the reason, and the citation (CPT code, billing rule, statute). Plain English. No jargon-walls, no vague language. If the audit isn't useful to you, request a refund within 14 days — no questions asked.</p>
+              <p>Every flagged charge with the dollar impact, the reason, and the citation (CPT code, billing rule, statute). Plain English. No jargon-walls, no vague language. If the audit doesn't flag anything material on your bill — or just isn't useful to you — request a refund within 14 days, including if we find nothing worth disputing.</p>
             </div>
             <div className="flow-tech">
               <strong>Report</strong>
@@ -528,6 +535,61 @@ export function WhatWeDontDoV3() {
   );
 }
 
+/* ============ TRUST BADGES (encryption / deletion / payments) ============ */
+export function TrustBadgesV3() {
+  const items = [
+    { label: 'Encrypted in transit', sub: 'TLS 1.3 end-to-end' },
+    { label: 'Files deleted after audit', sub: 'No archive, no training data' },
+    { label: 'No data sold', sub: 'Not to brokers, insurers, advertisers' },
+    { label: 'Stripe-secured payments', sub: 'PCI-compliant, never touches our servers' },
+  ];
+  return (
+    <section className="trust-badges-section" aria-label="Security and privacy">
+      <div className="container">
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gap: 24,
+            padding: '28px 0',
+            borderTop: '1px solid var(--rule)',
+            borderBottom: '1px solid var(--rule)',
+          }}
+        >
+          {items.map((it) => (
+            <div
+              key={it.label}
+              style={{ display: 'flex', flexDirection: 'column', gap: 4, textAlign: 'center' }}
+            >
+              <div
+                style={{
+                  fontFamily: '"JetBrains Mono", monospace',
+                  fontSize: 11,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  color: 'var(--ink)',
+                  fontWeight: 600,
+                }}
+              >
+                {it.label}
+              </div>
+              <div
+                style={{
+                  fontSize: 12,
+                  color: 'var(--margin)',
+                  fontFamily: '"IBM Plex Sans", sans-serif',
+                }}
+              >
+                {it.sub}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ============ FAQ ============ */
 export function FAQV3() {
   return (
@@ -542,7 +604,7 @@ export function FAQV3() {
         </p>
 
         <div className="faq-list">
-          <details className="faq-item">
+          <details className="faq-item" onToggle={(e) => { if (e.currentTarget.open) trackEvent('faq_expand', { question_id: e.currentTarget.querySelector('.faq-num')?.textContent || '?' }); }}>
             <summary>
               <span className="faq-num">01</span>
               <span>What kinds of bills work best for this?</span>
@@ -555,20 +617,20 @@ export function FAQV3() {
             </div>
           </details>
 
-          <details className="faq-item">
+          <details className="faq-item" onToggle={(e) => { if (e.currentTarget.open) trackEvent('faq_expand', { question_id: e.currentTarget.querySelector('.faq-num')?.textContent || '?' }); }}>
             <summary>
               <span className="faq-num">02</span>
-              <span>What's your refund policy?</span>
+              <span>What if you don't find anything worth disputing?</span>
               <span className="faq-toggle"></span>
             </summary>
             <div className="faq-body">
-              <p><strong>Full refund within 14 days of purchase. No questions asked.</strong></p>
-              <p>If the audit didn't find what you were hoping for, if you changed your mind, if the report wasn't useful — email us at <a href="mailto:hello@tallymd.com">hello@tallymd.com</a> within 14 days and we'll process the refund. No survey, no retention attempt, no fine print.</p>
-              <p>This is intentional. We want the price to be a no-brainer. If the audit isn't worth $39 to you, it shouldn't have cost you $39.</p>
+              <p><strong>Full refund within 14 days — including if we find nothing worth disputing.</strong> Email <a href="mailto:hello@tallymd.com">hello@tallymd.com</a> with your order number. Same-day refund, no forms, no friction.</p>
+              <p>We'd rather refund a few bills than make $39 from a customer we couldn't actually help. The point of the audit is to find disputable charges. If yours doesn't have any, we want you to walk away whole.</p>
+              <p>One thing worth knowing: we don't count insurance contractual adjustments as "savings" the way some competitors do. Those adjustments are automatic and not disputable. We only flag real, contestable errors. That means our finding totals are smaller — and real.</p>
             </div>
           </details>
 
-          <details className="faq-item">
+          <details className="faq-item" onToggle={(e) => { if (e.currentTarget.open) trackEvent('faq_expand', { question_id: e.currentTarget.querySelector('.faq-num')?.textContent || '?' }); }}>
             <summary>
               <span className="faq-num">03</span>
               <span>How is this different from Resolve, CareRoute, or other negotiation services?</span>
@@ -581,7 +643,7 @@ export function FAQV3() {
             </div>
           </details>
 
-          <details className="faq-item">
+          <details className="faq-item" onToggle={(e) => { if (e.currentTarget.open) trackEvent('faq_expand', { question_id: e.currentTarget.querySelector('.faq-num')?.textContent || '?' }); }}>
             <summary>
               <span className="faq-num">04</span>
               <span>I already paid the bill. Can I still dispute?</span>
@@ -593,7 +655,7 @@ export function FAQV3() {
             </div>
           </details>
 
-          <details className="faq-item">
+          <details className="faq-item" onToggle={(e) => { if (e.currentTarget.open) trackEvent('faq_expand', { question_id: e.currentTarget.querySelector('.faq-num')?.textContent || '?' }); }}>
             <summary>
               <span className="faq-num">05</span>
               <span>What happens if the hospital just ignores my dispute letter?</span>
@@ -610,7 +672,7 @@ export function FAQV3() {
             </div>
           </details>
 
-          <details className="faq-item">
+          <details className="faq-item" onToggle={(e) => { if (e.currentTarget.open) trackEvent('faq_expand', { question_id: e.currentTarget.querySelector('.faq-num')?.textContent || '?' }); }}>
             <summary>
               <span className="faq-num">06</span>
               <span>Is my bill private? What happens to it after the audit?</span>
@@ -623,7 +685,7 @@ export function FAQV3() {
             </div>
           </details>
 
-          <details className="faq-item">
+          <details className="faq-item" onToggle={(e) => { if (e.currentTarget.open) trackEvent('faq_expand', { question_id: e.currentTarget.querySelector('.faq-num')?.textContent || '?' }); }}>
             <summary>
               <span className="faq-num">07</span>
               <span>Can you guarantee I'll save money?</span>
@@ -635,7 +697,7 @@ export function FAQV3() {
             </div>
           </details>
 
-          <details className="faq-item">
+          <details className="faq-item" onToggle={(e) => { if (e.currentTarget.open) trackEvent('faq_expand', { question_id: e.currentTarget.querySelector('.faq-num')?.textContent || '?' }); }}>
             <summary>
               <span className="faq-num">08</span>
               <span>Are you affiliated with my hospital, insurance, or any third party?</span>
@@ -647,7 +709,7 @@ export function FAQV3() {
             </div>
           </details>
 
-          <details className="faq-item">
+          <details className="faq-item" onToggle={(e) => { if (e.currentTarget.open) trackEvent('faq_expand', { question_id: e.currentTarget.querySelector('.faq-num')?.textContent || '?' }); }}>
             <summary>
               <span className="faq-num">09</span>
               <span>Is this legal advice?</span>
@@ -680,7 +742,7 @@ export function PricingV3({ onUploadClick, isBusy }) {
           className="section-deck"
           style={{ textAlign: 'center', marginLeft: 'auto', marginRight: 'auto' }}
         >
-          Full refund available within 14 days of purchase. No questions asked.
+          $39 per audit · one-time · full refund within 14 days if we find nothing worth disputing.
         </p>
 
         <div className="invoice-wrap">
@@ -723,7 +785,7 @@ export function PricingV3({ onUploadClick, isBusy }) {
             <div className="invoice-line">
               <div className="desc">
                 14-day refund window
-                <small>Full refund, no questions asked</small>
+                <small>Full refund if we find nothing worth disputing</small>
               </div>
               <div className="price">included</div>
             </div>
@@ -735,7 +797,7 @@ export function PricingV3({ onUploadClick, isBusy }) {
 
             <button
               type="button"
-              onClick={onUploadClick}
+              onClick={() => { trackEvent('pricing_cta_click'); onUploadClick(); }}
               disabled={isBusy}
               className="invoice-cta"
               style={{ border: 'none', cursor: isBusy ? 'wait' : 'pointer', font: 'inherit' }}
@@ -750,6 +812,32 @@ export function PricingV3({ onUploadClick, isBusy }) {
         </div>
       </div>
     </section>
+  );
+}
+
+/* ============ STICKY MOBILE CTA ============ */
+export function StickyMobileCtaV3({ onUploadClick, isBusy }) {
+  const [dismissed, setDismissed] = useState(false);
+  if (dismissed) return null;
+  return (
+    <aside className="sticky-mobile-cta" role="region" aria-label="Audit your bill">
+      <button
+        type="button"
+        onClick={() => { trackEvent('sticky_mobile_cta_click'); onUploadClick(); }}
+        disabled={isBusy}
+        className="sticky-mobile-cta__btn"
+      >
+        {isBusy ? 'Working…' : 'Audit your bill — $39 →'}
+      </button>
+      <button
+        type="button"
+        onClick={() => setDismissed(true)}
+        className="sticky-mobile-cta__close"
+        aria-label="Dismiss this banner"
+      >
+        ×
+      </button>
+    </aside>
   );
 }
 

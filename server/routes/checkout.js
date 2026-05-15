@@ -7,7 +7,7 @@ const router = express.Router();
 
 const PRICE_USD_CENTS = 3900;
 const PRODUCT_NAME = 'TallyMD — Hospital Bill Audit';
-const PRODUCT_DESC = 'Full dispute letter + line-item breakdown. 14-day refund window, no questions asked.';
+const PRODUCT_DESC = 'Full dispute letter + line-item breakdown. Full refund within 14 days if we find nothing worth disputing.';
 
 let _stripe = null;
 function getStripe() {

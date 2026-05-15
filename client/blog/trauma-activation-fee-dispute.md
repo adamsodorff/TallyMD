@@ -1,6 +1,6 @@
 ---
-title: "Trauma Activation Fee Explained: How to Dispute a Massive ER Charge"
-description: "Trauma activation fees can hit $50,000 — even for minor injuries. A 2025 federal audit found 77% of these charges didn't meet the rules. Here's how to dispute one."
+title: "Trauma Activation Fee: How to Dispute the ER Charge"
+description: "Trauma activation fees can hit $50,000 — even for minor injuries. A 2025 federal audit found 77% didn't meet the rules. Here's how to dispute one."
 slug: trauma-activation-fee-dispute
 date: 2026-05-11
 readTime: "8 min read"
@@ -27,6 +27,8 @@ To bill it lawfully, three conditions must be met:
 
 If any of those are missing, the fee shouldn't be on your bill. The OIG audit found that the most common compliance failures were missing or inadequate documentation that pre-hospital criteria were met.
 
+> **Just want this checked on your own ER bill?** [TallyMD's $39 audit](/hospital-bill-audit) runs the four engine-detected categories (duplicates, math, unbundling, contradictory evidence on the bill) in 60 seconds and drafts the dispute letter. Trauma activation review still requires hands-on attention — the audit is the starting point. Full refund within 14 days — including if we find nothing worth disputing.
+
 ## How much trauma activation fees actually cost
 
 There's no national price. The fee is set by each hospital, and the variance is enormous.
@@ -42,7 +44,7 @@ A Health Affairs analysis of trauma activation pricing found median Level I fees
 
 The price isn't the dispute. **The legitimacy of the charge is the dispute.**
 
-## When the fee is legitimate
+### When the fee is legitimate
 
 A trauma activation fee is properly billed when all of the following are true:
 
@@ -68,6 +70,8 @@ The OIG audit and patient-side dispute experience point to the same red flags. I
 **The hospital wasn't a verified trauma center on your date of service.** Trauma center status is a public record — check the [American College of Surgeons verified trauma center list](https://www.facs.org/quality-programs/trauma/quality/verification-review-and-consultation-program/searchable-database/) or your state health department's trauma registry.
 
 **The activation level seems mismatched.** A Level I fee for a fall-from-standing in someone with stable vitals and no loss of consciousness is the textbook example.
+
+If you'd rather have the rest of the bill audited at the same time, [TallyMD's $39 audit](/hospital-bill-audit) does the duplicate / math / unbundling / contradictory checks in 60 seconds and drafts the dispute letter. Trauma activation goes into the same letter as a manual line item.
 
 ## How to dispute a trauma activation fee — step by step
 
@@ -113,7 +117,7 @@ If the hospital won't engage:
 
 The OIG report is your single most powerful piece of leverage. Hospitals know the audit identified $2.4 billion in unallowable trauma activation charges. A dispute letter that cites it directly tends to get a real response.
 
-## What if I already paid?
+### What if I already paid?
 
 You can still recover. Send the same dispute letter, with the additional request that the hospital refund the disputed amount. Statutes of limitations on billing errors vary by state — typically one to three years from the date of payment, sometimes longer. The sooner you raise it, the easier the path.
 
@@ -135,13 +139,13 @@ Federal rules give you significant protection while a medical bill is in active 
 For most trauma activation disputes — no. The framework above plus a written dispute letter handles the majority of cases. For bills above $25,000, anything already in collections, or class-action–type situations involving a single hospital system, talk to a healthcare attorney or licensed patient advocate.
 
 **What other errors should I check while I'm at it?**
-Trauma activation isn't the only thing wrong on most ER bills. See [the four real errors on your hospital bill](/blog/hospital-bill-errors) — duplicate line items, math discrepancies, [unbundling](/blog/hospital-bill-unbundling), and balance-billing violations under the [No Surprises Act](/blog/no-surprises-act-explained). Auditing all four at once gives you the strongest dispute letter.
+Trauma activation isn't the only thing wrong on most ER bills. See [the four real errors on your hospital bill](/blog/hospital-bill-errors) — duplicate line items, math discrepancies, [suspected unbundling](/blog/hospital-bill-unbundling), and charges contradicted by the bill itself. Balance billing under the [No Surprises Act](/blog/no-surprises-act-explained) is an adjacent issue worth checking against your EOB. Auditing the four categories at once gives you the strongest dispute letter.
 
 ## Where TallyMD fits in
 
 A trauma activation fee is exactly the kind of charge a [TallyMD audit](/hospital-bill-audit) is built for: a single high-dollar line item with specific federal billing rules that are routinely violated. Upload your itemized bill, our auditor checks the activation against the federal requirements, and you get a dispute letter that cites the OIG audit and the specific deficiencies on your chart.
 
-Flat $39. Sixty seconds. If we don't find anything worth disputing in the first 14 days, refund — no questions asked.
+Flat $39. Sixty seconds. Full refund within 14 days — including if we find nothing worth disputing.
 
 Upload at [tallymd.com](/).
 

@@ -19,9 +19,9 @@ export const SEO_PAGES_LIST = [
     title: 'Hospital Bill Audit',
     h1: 'How to audit your hospital bill (and what an audit actually checks)',
     description:
-      'A hospital bill audit is a line-by-line review of an itemized statement to find duplicate charges, math errors, unbundled supplies, and charges that contradict the medical record. Here is exactly what an audit looks for, who needs one, and how TallyMD does it for $39.',
+      'A hospital bill audit is a line-by-line review of an itemized statement to find duplicate line items, math discrepancies, suspected unbundling, and charges contradicted by the bill itself. Here is exactly what an audit looks for, who needs one, and how TallyMD does it for $39.',
     metaDescription:
-      'A hospital bill audit reviews every line on your itemized statement for duplicates, math errors, unbundled charges, and chart-vs-bill contradictions. TallyMD audits yours in 60 seconds for $39 flat.',
+      'A hospital bill audit reviews every line on your itemized statement for duplicates, math discrepancies, suspected unbundling, and contradictory evidence on the bill. TallyMD audits yours in 60 seconds for $39 flat.',
     lastmod: '2026-05-06',
     body: `
 <p>A <strong>hospital bill audit</strong> is a line-by-line review of an itemized hospital statement against established billing rules. The point of an audit isn&rsquo;t to argue that the prices are too high — that&rsquo;s a separate problem. The point is to find the <em>documented errors</em> a hospital is legally obligated to fix or explain.</p>
@@ -32,7 +32,7 @@ export const SEO_PAGES_LIST = [
   <li><strong>Duplicate line items.</strong> Same CPT or HCPCS code billed more than once on the same date of service with the same modifier and no clinical reason for repetition.</li>
   <li><strong>Math discrepancies.</strong> Line items that don&rsquo;t sum to the printed subtotal, or units &times; rate that don&rsquo;t match the charged amount.</li>
   <li><strong>Unbundled charges.</strong> Routine supplies, surgical trays, and lab components billed separately when National Correct Coding Initiative (NCCI) rules require them to be wrapped into a parent code.</li>
-  <li><strong>Charges that contradict the medical record.</strong> Medications billed when the chart says nothing was administered. Procedures charged when nursing notes show they weren&rsquo;t done.</li>
+  <li><strong>Contradictory evidence on the bill.</strong> Medications charged when the bill&rsquo;s own discharge notes say nothing was administered. Procedures billed when the bill&rsquo;s clinical summary says they weren&rsquo;t done. We only flag when the contradiction is quotable from the bill itself.</li>
 </ol>
 
 <h2>Who actually needs a hospital bill audit</h2>
@@ -50,7 +50,7 @@ export const SEO_PAGES_LIST = [
   <li>A plain-English findings report listing every flagged charge with the reasoning and dollar impact.</li>
   <li>A pre-drafted <a href="/medical-bill-dispute-letter-template">medical bill dispute letter</a> referencing your account number, dates of service, and each disputed line.</li>
 </ul>
-<p>You review the findings, sign the letter, and send it. If the audit isn&rsquo;t useful to you, request a refund within 14 days — no questions asked.</p>
+<p>You review the findings, sign the letter, and send it. Full refund within 14 days — including if we find nothing worth disputing.</p>
 
 <h2>What an audit will <em>not</em> do</h2>
 <p>An audit is not a negotiation service and not a substitute for legal or financial advice. We don&rsquo;t guarantee the hospital will accept the dispute, and we don&rsquo;t argue that prices are too high — high prices are a market problem, not a billing error. For bills above ~$25K, complex denial-of-claim cases, or matters already in litigation, talk to a licensed patient advocate or attorney.</p>
@@ -71,7 +71,7 @@ export const SEO_PAGES_LIST = [
 <h2>Frequently asked questions</h2>
 
 <h3>How much does a hospital bill audit cost?</h3>
-<p>TallyMD charges $39 flat for a one-time audit, with a no-questions-asked refund within 14 days of purchase. Traditional medical bill negotiation services typically charge 20–50% of any savings, often with a $2,500 minimum, and take weeks to months.</p>
+<p>TallyMD charges $39 flat for a one-time audit, with a full refund within 14 days — including if we find nothing worth disputing. Traditional medical bill negotiation services typically charge 20–50% of any savings, often with a $2,500 minimum, and take weeks to months.</p>
 
 <h3>How long does an audit take?</h3>
 <p>The TallyMD audit completes in about 60 seconds. Manually auditing a bill yourself usually takes 1–2 hours per statement once you know the four error patterns.</p>
@@ -85,7 +85,7 @@ export const SEO_PAGES_LIST = [
     faq: [
       {
         q: 'How much does a hospital bill audit cost?',
-        a: 'TallyMD charges $39 flat for a one-time audit, with a no-questions-asked refund within 14 days of purchase. Traditional medical bill negotiation services typically charge 20–50% of any savings, often with a $2,500 minimum, and take weeks to months.',
+        a: 'TallyMD charges $39 flat for a one-time audit, with a full refund within 14 days — including if we find nothing worth disputing. Traditional medical bill negotiation services typically charge 20–50% of any savings, often with a $2,500 minimum, and take weeks to months.',
       },
       {
         q: 'How long does an audit take?',
@@ -252,7 +252,7 @@ export const SEO_PAGES_LIST = [
 <p><a href="/blog/hospital-bill-errors">The full guide</a> explains each step in detail with examples.</p>
 
 <h2>If you don&rsquo;t want to do it yourself</h2>
-<p>TallyMD audits an itemized bill in about 60 seconds for $39 flat. We check the four error patterns, return a plain-English findings report, and draft a <a href="/medical-bill-dispute-letter-template">dispute letter</a> referencing your specific account number, dates, and line items. Refund within 14 days, no questions asked.</p>
+<p>TallyMD audits an itemized bill in about 60 seconds for $39 flat. We check the four error patterns, return a plain-English findings report, and draft a <a href="/medical-bill-dispute-letter-template">dispute letter</a> referencing your specific account number, dates, and line items. Full refund within 14 days — including if we find nothing worth disputing.</p>
 
 <h2>Related guides</h2>
 <ul>
@@ -402,7 +402,7 @@ Enclosures: Itemized statement; Explanation of Benefits
 </ol>
 
 <h2>If you&rsquo;d rather not write the letter yourself</h2>
-<p>TallyMD generates a dispute letter exactly like this one — populated with your account number, dates of service, and the specific CPT codes flagged in your bill — for $39 flat. <a href="/hospital-bill-audit">See how the audit works</a> or <a href="/#upload">upload your bill</a> to start.</p>
+<p>TallyMD generates a dispute letter exactly like this one — populated with your account number, dates of service, and the specific CPT codes flagged in your bill — for $39 flat. <a href="/hospital-bill-audit">Start your audit at the hospital bill audit page</a>.</p>
 
 <h2>Related guides</h2>
 <ul>

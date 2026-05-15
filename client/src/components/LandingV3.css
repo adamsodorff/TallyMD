@@ -1447,3 +1447,59 @@
     .bill { padding: 22px 18px 26px; }
     .terminal-body { padding: 16px 18px 20px; }
   }
+
+  /* ============ Sticky mobile CTA ============ */
+  .sticky-mobile-cta {
+    display: none; /* desktop: hidden */
+  }
+  @media (max-width: 767px) {
+    .sticky-mobile-cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 100;
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(21, 24, 31, 0.96);
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.18);
+      backdrop-filter: saturate(140%) blur(12px);
+      -webkit-backdrop-filter: saturate(140%) blur(12px);
+    }
+    .sticky-mobile-cta__btn {
+      flex: 1;
+      min-height: 48px;
+      border: none;
+      border-radius: 6px;
+      background: var(--audit-red);
+      color: var(--paper);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.005em;
+      cursor: pointer;
+      transition: background 140ms ease;
+    }
+    .sticky-mobile-cta__btn:hover:not(:disabled) { background: var(--audit-red-deep); }
+    .sticky-mobile-cta__btn:disabled { cursor: wait; opacity: 0.7; }
+    .sticky-mobile-cta__close {
+      flex-shrink: 0;
+      width: 40px;
+      min-height: 48px;
+      margin-left: 8px;
+      border: 1px solid rgba(244, 239, 227, 0.25);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--paper);
+      font-size: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 140ms ease;
+    }
+    .sticky-mobile-cta__close:hover { background: rgba(244, 239, 227, 0.08); }
+    /* Leave room at the bottom so the sticky bar doesn't obscure
+       the last footer line on mobile. */
+    footer { padding-bottom: 72px; }
+  }
