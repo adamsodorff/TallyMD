@@ -4,10 +4,15 @@ import { getClient } from '../lib/claude.js';
 import { DEMO_ANALYSIS } from '../lib/demoFixture.js';
 import * as store from '../lib/store.js';
 import { parseStats } from '../lib/parseStats.js';
+import { validateFindings } from '../lib/validateFindings.js';
 import * as meta from '../lib/meta.js';
 
 const router = express.Router();
 
+// LOCKED — do not change without versioning the prompt + regenerating
+// regression fixtures. Sonnet 4.5 at temp 0 is the calibrated production
+// pair; temperature 0 (not 0.3) is intentional so two audits of the same
+// bill produce the same findings.
 const MODEL = 'claude-sonnet-4-5';
 // Output budget: the v3 system prompt is ~5K tokens; a long itemized hospital
 // bill needs Step 2 line-by-line analysis + Section 3A/3B/3C + Step 4 +
@@ -165,11 +170,46 @@ router.post('/analyze', express.json({ limit: '25mb' }), async (req, res) => {
 
       // Persist savings stats so the eventual paid-row update has them.
       // Errors here are non-fatal — the stream succeeds either way.
+      //
+      // validateFindings is authoritative for the dollar total. It re-runs
+      // each Section 3A finding through deterministic checks against the
+      // source bill text (for text-input bills) or the LLM's own STEP 2
+      // (for image-input bills) and drops anything that can't be confirmed.
+      // parseStats remains as a redundant flag-count counter for the badge.
       try {
-        const stats = parseStats(accumulated);
+        const validation = validateFindings({
+          analysisText: accumulated,
+          billText: hasText ? billText : '',
+        });
+        const rawEmoji = parseStats(accumulated);
+
+        const stats = {
+          savings_min: validation.validatedTotalDisputable,
+          savings_max: validation.validatedTotalDisputable,
+          flag_count: Math.max(
+            0,
+            (rawEmoji.flag_count || 0) - validation.droppedCount,
+          ),
+        };
         await store.setSavings(analysisId, stats);
+
+        // Notify the client of any dropped findings so the UI can render
+        // a validation banner above the streamed analysis.
+        if (validation.droppedCount > 0) {
+          sse(res, 'validation', {
+            droppedCount: validation.droppedCount,
+            keptCount: validation.keptCount,
+            validatedTotalDisputable: validation.validatedTotalDisputable,
+            sourceMode: validation.sourceMode,
+            drops: validation.drops.map((d) => ({
+              type: d.type,
+              reason: d.validationReason,
+              amount: d.amount,
+            })),
+          });
+        }
       } catch (e) {
-        console.error('[analyze] setSavings failed:', e.message);
+        console.error('[analyze] validation/setSavings failed:', e.message);
       }
 
       sse(res, 'done', {
