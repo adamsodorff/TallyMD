@@ -33,7 +33,7 @@ The bill you actually need is the **itemized bill** — every individual code, e
 
 Hospitals will not send you these unless you ask in writing. The summary statement is the default.
 
-## How to get your itemized hospital bill
+### How to get your itemized hospital bill
 
 Under [HIPAA, 45 CFR § 164.524](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.524), every patient has a **right of access** to records in the "designated record set" of any HIPAA-covered entity. The designated record set explicitly includes **billing and payment records** alongside medical records. The hospital has to act on a written request within **30 calendar days**, and the only fee they can charge is the actual labor for copying, supplies, and postage — they cannot charge per-page fees for electronic copies and they cannot charge any retrieval or "administrative" fee.
 
@@ -51,7 +51,7 @@ Send it by email or certified mail. Keep the date you sent it. If 30 days pass w
 
 If the hospital sends back a "summary" that lacks codes, push back. The right of access is to the actual billing record, not a marketing-friendly version of it.
 
-## EOB vs. itemized hospital bill: what each one does
+### EOB vs. itemized hospital bill: what each one does
 
 These are the two documents you need side by side to audit a bill, and they are not interchangeable. The single most common confusion I see is patients paying their EOB instead of their bill, or paying their bill without checking it against their EOB.
 
@@ -87,7 +87,7 @@ Here's the standard anatomy of a UB-04 line item. Different hospitals format it 
 
 The five that catch errors are below. The four that don't are after them. Audit the first set. Stop looking at the second set.
 
-## The 5 columns that catch overcharges
+### The 5 columns that catch overcharges
 
 ### 1. Revenue code (the 4-digit code)
 
@@ -178,7 +178,7 @@ The charge column is not a dispute lever on its own. It's the input to a negotia
 
 > **Five columns × every line item on a 4-page ED bill** is what makes auditing slow by hand — 20-25 hours, in my experience, the first time you do it. [TallyMD does the same five-column audit in 60 seconds for $39](/hospital-bill-audit). Refundable if we don't find anything worth disputing.
 
-## The 4 columns that DON'T catch overcharges
+### The 4 columns that DON'T catch overcharges
 
 These exist on the bill. Patients spend hours on them. Hospitals don't lose sleep over the disputes that come back referencing only these.
 
@@ -206,7 +206,7 @@ The negative line near the bottom showing the discount the insurance company alr
 
 The exception: in-network patients sometimes find that the contractual adjustment on the bill is *smaller* than the contractual adjustment on their EOB. That's a real discrepancy and it falls under balance billing (see the [No Surprises Act explainer](/blog/no-surprises-act-explained) and the balance-billing section of the [4 real errors](/blog/hospital-bill-errors)). But it's caught by reconciling against the EOB, not by staring at the contractual adjustment line alone.
 
-## A decoded mini-example
+### A decoded mini-example
 
 Here are four line items from a hypothetical ED bill, and what each column tells you.
 

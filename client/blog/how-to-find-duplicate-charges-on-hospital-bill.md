@@ -47,7 +47,7 @@ The last condition — no clinical reason — is the one that determines whether
 
 You don't need to be a coder to apply this test. You need the itemized bill (the UB-04, not the summary statement) and your medical record. For background on how to request both and what each column means, see [How to Read an Itemized Hospital Bill](/blog/how-to-read-an-itemized-hospital-bill).
 
-## Real duplicates vs. things that look like duplicates but aren't
+### Real duplicates vs. things that look like duplicates but aren't
 
 This is where dispute letters die. Patients see the same code twice, write "I was double-charged" in the dispute letter, and the hospital comes back with the modifier explanation that vaporizes the dispute. Then every other documented error in the same letter gets round-filed with it. Confidence is the most valuable thing in a dispute, which means knowing what NOT to call a duplicate is as important as knowing what to call one.
 
@@ -65,7 +65,7 @@ The five patterns that look like duplicates but aren't:
 
 The thing that makes these five patterns look like duplicates is that the description column on the bill often makes them sound redundant. The codes and modifiers tell the truth; the descriptions don't.
 
-## The 4 places duplicate charges actually hide
+### The 4 places duplicate charges actually hide
 
 Once you know what's not a duplicate, the real ones cluster in four specific spots. These are the patterns worth scanning for.
 
@@ -79,7 +79,7 @@ Once you know what's not a duplicate, the real ones cluster in four specific spo
 
 > **Four hiding spots × every CPT row × the modifier column for each match** is the manual matrix to scan. On a 4-page ED bill, that's a 20–30 minute project — assuming you know what to look for. [TallyMD runs that exact scan in 60 seconds for $39](/hospital-bill-audit), then flags each suspected duplicate with the modifier and date context next to it.
 
-## What duplicate charges actually cost patients
+### What duplicate charges actually cost patients
 
 The OIG Sarasota Memorial audit (February 2026) sampled 100 Medicare claims and found 26 billing violations — a 26% error rate at a single nonprofit teaching hospital that's audited regularly. The errors included incorrect HCPCS coding and short-stay inpatient claims that should have been observation. The hospital received $12.1 million in Medicare overpayments. Commercial-insurance bills aren't audited at anywhere near that intensity, which is why the duplicate rate on patient-facing bills runs higher.
 
