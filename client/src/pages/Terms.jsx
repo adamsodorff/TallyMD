@@ -4,7 +4,7 @@ const TERMS_HTML = `<div class="terms-doc">
 
 <h1>Terms of Service</h1>
 
-<p><strong>Last updated: April 30, 2026</strong></p>
+<p><strong>Last updated: May 15, 2026</strong></p>
 
 <p>Welcome to TallyMD. These Terms of Service ("Terms") govern your access to and use of the TallyMD website, products, and services (collectively, the "Service"). By accessing or using the Service, you agree to be bound by these Terms. If you do not agree, do not use the Service.</p>
 

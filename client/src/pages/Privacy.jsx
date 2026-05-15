@@ -4,7 +4,7 @@ const PRIVACY_HTML = `<div class="privacy-doc">
 
 <h1>Privacy Policy</h1>
 
-<p><strong>Last updated: May 7, 2026</strong></p>
+<p><strong>Last updated: May 15, 2026</strong></p>
 
 <p>TallyMD takes your privacy seriously. This Privacy Policy explains what data we collect, what we do not, and what we do with it.</p>
 
@@ -36,7 +36,7 @@ const PRIVACY_HTML = `<div class="privacy-doc">
 <li><strong>We do not collect data from anyone under the age of 18.</strong> The Service is for adults handling their own (or their dependent's) bills.</li>
 </ul>
 
-<h2>4. How Bill Content Is Handled</h2>
+<h2 id="data">4. How Bill Content Is Handled</h2>
 
 <p>This is the most important section. When you upload your medical bill:</p>
 
