@@ -263,8 +263,14 @@ function App() {
 
       window.location.href = data.url
     } catch (err) {
+      // Stripe call failed (network, parse, or 5xx). Rather than block the
+      // user from the audit they already ran, fall back to instant unlock
+      // and surface a non-alert banner so they know the charge didn't go
+      // through. The audit is still useful; we'd rather give it free than
+      // strand them on an error screen.
+      console.warn('[checkout] failed, falling back to unlock:', err?.message || err)
       setUnlocking(false)
-      alert(`Checkout error: ${err.message}\n\nFalling back to instant unlock.`)
+      setPaymentBanner('checkout-error')
       setIsPaid(true)
     }
   }
@@ -375,6 +381,15 @@ function App() {
           <span className="payment-banner__icon">⚠</span>
           <div>
             <strong>Payment canceled.</strong> Your analysis is still here — unlock when you're ready.
+          </div>
+          <button onClick={() => setPaymentBanner(null)}>×</button>
+        </div>
+      )}
+      {paymentBanner === 'checkout-error' && (
+        <div className="payment-banner payment-banner--canceled">
+          <span className="payment-banner__icon">⚠</span>
+          <div>
+            <strong>Checkout couldn't connect to Stripe.</strong> No charge was made, but we've unlocked your audit + dispute letter below anyway. Email <a href="mailto:hello@tallymd.com" style={{ color: 'inherit', textDecoration: 'underline' }}>hello@tallymd.com</a> if anything looks off.
           </div>
           <button onClick={() => setPaymentBanner(null)}>×</button>
         </div>

@@ -398,6 +398,31 @@ function ErrorState({ error, onReset }) {
   )
 }
 
+// ====== Clean audit empty-state — 0 errors, frame as a good outcome ======
+function CleanAuditBanner() {
+  return (
+    <div className="clean-audit">
+      <div className="clean-audit__icon" aria-hidden="true">
+        <Icon d={ICONS.check} size={18} stroke={3} />
+      </div>
+      <div className="clean-audit__body">
+        <h2 className="clean-audit__title">We didn't find disputable errors on this bill.</h2>
+        <p className="clean-audit__lede">
+          That's a good outcome — it means the bill looks clean against the four
+          categories we check (duplicate line items, math discrepancies, suspected
+          unbundling, contradictory evidence on the bill).
+        </p>
+        <p className="clean-audit__refund">
+          <strong>You're entitled to a full refund.</strong> Email{' '}
+          <a href="mailto:hello@tallymd.com">hello@tallymd.com</a> with your order number
+          and we'll process it the same day. No survey, no fine print — including if
+          we find nothing worth disputing is the policy.
+        </p>
+      </div>
+    </div>
+  )
+}
+
 // ====== Main component ======
 export default function Analysis({ text, isStreaming, isPaid, isDemo, unlocking, onReset, onUnlock, error }) {
   if (error) return <ErrorState error={error} onReset={onReset} />
@@ -406,6 +431,15 @@ export default function Analysis({ text, isStreaming, isPaid, isDemo, unlocking,
   // Done streaming → parse and decide locked vs unlocked
   const sections = useMemo(() => parseAnalysis(text), [text])
   const stats = useMemo(() => extractStats(sections), [sections])
+
+  // Empty-state framing: when the engine confirmed zero billing errors,
+  // the streaming + locked-letter flow would render a $0 paywall that
+  // reads like a failure. Surface a positive "clean audit" banner above
+  // the rest so the customer sees the refund path first.
+  const isCleanAudit =
+    stats.errorCount === 0 &&
+    !isStreaming &&
+    !!sections.errorsAndWins // i.e. the audit actually completed Section 3
 
   return (
     <div className="results">
@@ -417,6 +451,8 @@ export default function Analysis({ text, isStreaming, isPaid, isDemo, unlocking,
         </div>
         <button className="results__reset" onClick={onReset}>New bill</button>
       </div>
+
+      {isCleanAudit && <CleanAuditBanner />}
 
       <StatsCard stats={stats} isDemo={isDemo} />
 
