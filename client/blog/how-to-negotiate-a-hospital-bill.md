@@ -1,6 +1,6 @@
 ---
-title: "How to Negotiate a Hospital Bill You Can't Afford (2026 Guide)"
-description: "You have more options than you think. Charity care, the AGB rule, prompt-pay discounts, and 4 more tactics that can cut a hospital bill by 50–100% — even when the bill is technically correct."
+title: "How to Negotiate a Hospital Bill You Can't Afford (Guide)"
+description: "Charity care, the AGB rule, prompt-pay discounts, and 4 more tactics that can cut a hospital bill by 50–100% — even when the bill is technically correct."
 slug: how-to-negotiate-a-hospital-bill
 date: 2026-05-07
 readTime: "14 min read"
@@ -49,7 +49,7 @@ Skipping audit → charity care → AGB and going straight to a payment plan is 
 
 ---
 
-## Step 1: Apply for Charity Care (It's Free Money Most People Don't Know About)
+#### Step 1: Apply for Charity Care (It's Free Money Most People Don't Know About)
 
 This is the single most underused patient right in American healthcare.
 
@@ -92,7 +92,7 @@ Get the pause-on-collections in writing. Hospitals are required to suspend extra
 
 ---
 
-## Step 2: Use the AGB Rule to Cap Your Bill
+#### Step 2: Use the AGB Rule to Cap Your Bill
 
 This is the rule that makes charity care actually matter, and almost no patient knows it exists.
 
@@ -120,7 +120,7 @@ About 25% of US hospitals are for-profit. They're not bound by 501(r) and don't 
 
 ---
 
-## Step 3: Ask for a Prompt-Pay Discount
+#### Step 3: Ask for a Prompt-Pay Discount
 
 This is the easiest tactic and the one nobody uses. If you can pay the balance in full within ~30 days of receiving the bill, hospitals routinely offer **10–30% off**. You just have to ask.
 
@@ -140,7 +140,7 @@ Also worth knowing: if you didn't use insurance for the service (uninsured or se
 
 ---
 
-## Step 4: Set Up a Zero-Interest Payment Plan
+#### Step 4: Set Up a Zero-Interest Payment Plan
 
 If you can't pay the reduced balance in one shot, payment plans are universally available and almost always interest-free. Hospitals are not in the business of charging interest like credit cards do — they just want their money over time.
 
@@ -161,7 +161,7 @@ Don't accept the first plan they offer. They'll typically quote a 12-month plan 
 
 ---
 
-## Step 5: Negotiate Down With Medicare and Regional Rates as Your Benchmark
+### Step 5: Negotiate Down With Medicare and Regional Rates as Your Benchmark
 
 This is where the framing of "expensive prices aren't errors" matters. You can't dispute a $50 saline bag as a billing error — it's just an outrageous price the hospital is allowed to charge. But you can negotiate it down by anchoring to a fair benchmark.
 
@@ -179,7 +179,7 @@ Lead with the data. Don't lead with hardship. Hardship gets you charity care; da
 
 ---
 
-## Step 6: If It's Already in Collections, Settle for Cents on the Dollar
+### Step 6: If It's Already in Collections, Settle for Cents on the Dollar
 
 Different rules apply once a hospital sells your debt to a collector. The collector paid pennies on the dollar to acquire it, and they're profitable if they collect anything more than that.
 
@@ -240,7 +240,7 @@ I built **TallyMD** because doing this manually takes hours and the existing opt
 
 ---
 
-## Sample Negotiation Phone Script
+### Sample Negotiation Phone Script
 
 Use this when you're ready to call billing. Modify for your situation, but the structure is what matters.
 
@@ -332,7 +332,7 @@ Charity care reduces or eliminates what you owe based on your income. A payment 
 
 ---
 
-## Official Resources
+### Official Resources
 
 If you want to read primary sources rather than take my word for it, three government-run pages are the most useful starting points:
 
@@ -348,7 +348,7 @@ Three nonprofits worth bookmarking:
 
 ---
 
-## What This Looks Like in Practice
+### What This Looks Like in Practice
 
 If all of this sounds like a lot, that's because it is. You're learning the terms and rules of an industry specifically designed to be hard to navigate.
 

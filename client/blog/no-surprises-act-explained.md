@@ -1,5 +1,5 @@
 ---
-title: "No Surprises Act Explained: What Hospitals Can't Bill You For"
+title: "No Surprises Act: What Hospitals Can't Bill You For"
 description: "The No Surprises Act bans most surprise medical bills. Here's what the law covers, what it doesn't, and how to spot a hospital bill that violates it."
 slug: no-surprises-act-explained
 date: 2026-05-10
@@ -43,7 +43,7 @@ Out-of-network air ambulance charges — historically some of the most catastrop
 
 In all three cases, the provider and your insurance company are required to work out the rest between themselves through a federal arbitration process called Independent Dispute Resolution. That's their problem. Not yours.
 
-## What the No Surprises Act doesn't cover
+### What the No Surprises Act doesn't cover
 
 The Act has real gaps, and the most important one is the most common ride to the hospital.
 
@@ -53,7 +53,7 @@ The Act has real gaps, and the most important one is the most common ride to the
 
 **Notice and consent waivers.** For certain non-emergency, non-ancillary out-of-network services, a provider can ask you to sign a written notice waiving your No Surprises Act protections at least 72 hours in advance. If you signed one, you may have given up the protection knowingly. Most people don't sign these, and providers cannot ask you to waive protections for emergency care or for ancillary services like anesthesia.
 
-## The Good Faith Estimate (for uninsured and self-pay patients)
+### The Good Faith Estimate (for uninsured and self-pay patients)
 
 If you're uninsured or paying cash, the No Surprises Act gives you a separate protection. Before a scheduled service, the provider has to give you a **Good Faith Estimate** of what it will cost. If your final bill comes in more than $400 above the estimate, you can dispute it through a federal patient-provider dispute resolution process.
 

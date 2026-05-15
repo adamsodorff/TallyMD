@@ -1,6 +1,6 @@
 ---
 title: "What Is Unbundling on a Hospital Bill? (And How to Spot It)"
-description: "Unbundling is when a hospital splits one procedure into multiple charges. It's one of the most common errors on itemized bills, and your insurance often won't catch it."
+description: "Unbundling is when a hospital splits one procedure into multiple charges. One of the most common itemized-bill errors — and insurance won't catch it."
 slug: hospital-bill-unbundling
 date: 2026-05-08
 readTime: "7 min read"

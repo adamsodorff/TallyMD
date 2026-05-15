@@ -1,6 +1,6 @@
 ---
-title: "The 4 Real Errors on Your Hospital Bill (And the 4 Things People Wrongly Call Errors)"
-description: "Most 'errors' people complain about online aren't actually errors. They're just expensive prices, which is legal. Here are the four things that ARE genuinely wrong on a hospital bill, and how to spot them."
+title: "The 4 Real Errors on Your Hospital Bill (And What's Not)"
+description: "Most 'errors' patients complain about are just legal high prices. Here are the 4 things that are actually wrong on a hospital bill, and how to spot them."
 slug: hospital-bill-errors
 date: 2026-05-04
 readTime: "6 min read"
@@ -17,7 +17,9 @@ What you can actually dispute, successfully, in writing, with the hospital legal
 
 > **Want this done for you in 60 seconds?** TallyMD's [$39 hospital bill audit](/hospital-bill-audit) checks every line item against all four categories below and drafts the dispute letter for you. Full refund within 14 days — including if we find nothing worth disputing.
 
-## 1. Duplicate line items
+## The 4 documented errors
+
+### 1. Duplicate line items
 
 The simplest one and one of the most common: the same procedure code billed twice on the same date with no reason for the repetition.
 
@@ -39,7 +41,7 @@ A few other patterns that look like duplicates but aren't, in case you're starin
 
 The litmus test: same code, same modifier, same date, no clinical reason for the repetition. If all four are true, you have a duplicate.
 
-## 2. Math errors
+### 2. Math errors
 
 This one sounds dumb but I see it more often than I expected. The line items literally don't add up to the stated subtotal.
 
@@ -53,7 +55,7 @@ There are three checks worth running:
 
 Any "no" answer is a math discrepancy. The amount of the gap is what's disputable. Even if it's small, even if you suspect one of the figures is "probably the right one," it's still a documented error and the hospital has to either fix it or explain it.
 
-## 3. Unbundled supplies
+### 3. Unbundled supplies
 
 This is where it gets technical, but the principle is simple. Some supplies and services are supposed to be included in a procedure code automatically. They're not separately billable. NCCI rules (National Correct Coding Initiative, what Medicare uses) prohibit billing them on top of the parent code.
 
@@ -68,7 +70,7 @@ Important caveat: not every separately-billed supply is unbundling. Contrast med
 
 If you don't know the specific bundling rule, mark it as "ask the hospital to justify this charge" rather than disputing it as an error. Confidence is your most valuable thing in a dispute letter.
 
-## 4. Charges contradicted by the bill itself
+### 4. Charges contradicted by the bill itself
 
 This one is hard to spot but airtight when you find it: a charge on the bill that the bill's own documentation says shouldn't be there.
 
@@ -84,7 +86,7 @@ How to find it: read every line description carefully. Then read the discharge s
 
 This category is rarer than the first three, but when it happens it's one of the strongest single-finding disputes you can make. The hospital cannot argue against its own documentation.
 
-## Adjacent issue: balance billing under the No Surprises Act
+### Adjacent issue: balance billing under the No Surprises Act
 
 Balance billing isn't one of the four categories TallyMD's automated audit detects — it requires comparing the bill against your EOB, which only you have — but it's worth checking yourself when you have insurance.
 
@@ -117,7 +119,7 @@ If reading every line yourself sounds like a lot, [TallyMD's $39 audit](/hospita
 | $50 for a saline bag, $20 Tylenol, "10x what Medicare pays" | No | High prices, not errors — negotiate via financial assistance instead |
 | Insurance contractual adjustment shown as a negative line | No | That's the discount your insurer already negotiated |
 
-## A simple checklist before you write your dispute letter
+### A simple checklist before you write your dispute letter
 
 1. Get the **fully itemized bill** (not the summary statement). Hospitals must provide it for free under HIPAA.
 2. Pull the matching **Explanation of Benefits (EOB)** from your insurer.
@@ -127,7 +129,7 @@ If reading every line yourself sounds like a lot, [TallyMD's $39 audit](/hospita
 6. Read the bill's own discharge notes or clinical summary. Cross-check every medication and procedure against what the notes printed on the bill itself say happened.
 7. (Optional, adjacent issue) Compare patient responsibility on the bill against the EOB for every in-network service to catch balance billing.
 
-## How to actually dispute
+## How to dispute
 
 For the full process end-to-end, see our [step-by-step guide to disputing a hospital bill](/dispute-hospital-bill). The short version:
 
@@ -141,7 +143,7 @@ Once you've identified specific errors in the four categories above:
 
 Most disputes don't get fixed on the first letter. The hospitals that fight back are betting that you'll give up. Patients who follow up with two or three escalation letters tend to win.
 
-## Official resources worth bookmarking
+### Official resources worth bookmarking
 
 If you want to read primary sources rather than take a stranger's word for it, two government-run pages are the most useful starting points:
 

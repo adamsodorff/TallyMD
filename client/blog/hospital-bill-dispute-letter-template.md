@@ -1,6 +1,6 @@
 ---
-title: "Hospital Bill Dispute Letter Template: What to Say Before You Pay"
-description: "Use this hospital bill dispute letter template to ask for an itemized review, challenge errors, request financial assistance, and pause collections while your bill is reviewed."
+title: "Free Hospital Bill Dispute Letter Template (Copy-Paste)"
+description: "Free hospital bill dispute letter template. Request an itemized bill, challenge errors, pause collections, and ask about financial assistance."
 slug: hospital-bill-dispute-letter-template
 date: 2026-05-06
 readTime: "7 min read"
@@ -71,7 +71,9 @@ Thank you,
 [Your Mailing Address]
 [Your Email]
 
-## When to Mention the No Surprises Act
+## Adapting the letter for your situation
+
+### When to Mention the No Surprises Act
 
 If your bill includes emergency care, an out-of-network provider at an in-network facility, or a charge that is much higher than a good faith estimate, add this paragraph:
 
@@ -79,7 +81,7 @@ If your bill includes emergency care, an out-of-network provider at an in-networ
 
 The No Surprises Act protects many patients from certain unexpected out-of-network bills for emergency services and some non-emergency services at in-network facilities ([CMS](https://www.cms.gov/newsroom/fact-sheets/no-surprises-understand-your-rights-against-surprise-medical-bills)). If you were uninsured or did not use insurance and your final bill is at least $400 higher than your good faith estimate, you may be eligible for the federal patient-provider dispute resolution process, but CMS says the initial bill must generally be within the last 120 calendar days and the process has a $25 administrative fee ([CMS](https://www.cms.gov/medical-bill-rights/help/dispute-a-bill)).
 
-## If the Bill Is Already in Collections
+### If the Bill Is Already in Collections
 
 If a debt collector is contacting you, do not ignore it. Ask the collector to verify the debt and provide information showing that the bill is yours and that the amount is correct. The CFPB says consumers can ask debt collectors to verify medical debt and can dispute information they believe is wrong ([Consumer Financial Protection Bureau](https://www.consumerfinance.gov/about-us/blog/know-your-rights-and-protections-when-it-comes-to-medical-bills-and-collections/)).
 
@@ -87,7 +89,7 @@ You can add this paragraph to your letter:
 
 > I dispute this debt and request written verification of the amount, the original provider, the date of service, the account number, and any documents showing that I owe the balance. Please also provide a full itemized breakdown of the charges and any payments, adjustments, or insurance processing already applied.
 
-## What to Attach
+### What to Attach
 
 Attach copies, not originals, of:
 
@@ -135,6 +137,6 @@ TallyMD reviews your itemized hospital bill against the four engine-detected err
 - [What is unbundling on a hospital bill](/blog/hospital-bill-unbundling) — how to spot bundled supplies billed twice
 - [How to negotiate a hospital bill you can't afford](/blog/how-to-negotiate-a-hospital-bill) — what to do after the dispute
 
-## Disclaimer
+### Disclaimer
 
 This article is for general educational purposes only and is not legal, medical, financial, or insurance advice. Billing rules vary by state, provider, insurer, and situation. If you are facing collections, a lawsuit, or a deadline, consider contacting a qualified consumer attorney, patient advocate, or state insurance department.

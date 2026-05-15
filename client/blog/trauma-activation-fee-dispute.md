@@ -1,6 +1,6 @@
 ---
-title: "Trauma Activation Fee Explained: How to Dispute a Massive ER Charge"
-description: "Trauma activation fees can hit $50,000 — even for minor injuries. A 2025 federal audit found 77% of these charges didn't meet the rules. Here's how to dispute one."
+title: "Trauma Activation Fee: How to Dispute the ER Charge"
+description: "Trauma activation fees can hit $50,000 — even for minor injuries. A 2025 federal audit found 77% didn't meet the rules. Here's how to dispute one."
 slug: trauma-activation-fee-dispute
 date: 2026-05-11
 readTime: "8 min read"
@@ -44,7 +44,7 @@ A Health Affairs analysis of trauma activation pricing found median Level I fees
 
 The price isn't the dispute. **The legitimacy of the charge is the dispute.**
 
-## When the fee is legitimate
+### When the fee is legitimate
 
 A trauma activation fee is properly billed when all of the following are true:
 
@@ -117,7 +117,7 @@ If the hospital won't engage:
 
 The OIG report is your single most powerful piece of leverage. Hospitals know the audit identified $2.4 billion in unallowable trauma activation charges. A dispute letter that cites it directly tends to get a real response.
 
-## What if I already paid?
+### What if I already paid?
 
 You can still recover. Send the same dispute letter, with the additional request that the hospital refund the disputed amount. Statutes of limitations on billing errors vary by state — typically one to three years from the date of payment, sometimes longer. The sooner you raise it, the easier the path.
 
