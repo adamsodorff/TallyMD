@@ -22,7 +22,6 @@ and undefineds are stripped by `sanitize()` in track.js.
 | `hero_cta_click` | HeroV3 primary "Upload your bill →" button | — |
 | `nav_cta_click` | NavV3 top-right upload button | — |
 | `pricing_cta_click` | PricingV3 invoice-card upload button | — |
-| `sticky_mobile_cta_click` | StickyMobileCtaV3 bottom bar button (mobile only) | — |
 | `sample_pdf_click` | Hero secondary "See a real audit report (PDF) →" link | — |
 | `bom_link_click` | Any link to `/blog/bill-of-the-month-*` from anywhere | `from_path` |
 | `blog_inline_cta_click` | Any link to `/hospital-bill-audit` inside a `/blog/*` or SEO landing | `post_slug`, `position` (top/inline/bottom) |
