@@ -23,6 +23,7 @@ import {
   FAQV3,
   PricingV3,
   FooterV3,
+  StickyMobileCtaV3,
 } from './components/LandingV3'
 import { streamSSE } from './lib/sse'
 import { trackLead, trackInitiateCheckout, trackPurchase, trackViewContent } from './lib/fbq'
@@ -412,6 +413,7 @@ function App() {
           <FAQV3 />
           <PricingV3 onUploadClick={triggerUpload} isBusy={isBusy} />
           <FooterV3 />
+          <StickyMobileCtaV3 onUploadClick={triggerUpload} isBusy={isBusy} />
         </main>
       )}
 

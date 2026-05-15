@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 // Note: LandingV3.css is imported by App.jsx (after App.css) to control cascade order.
 // If you use these components in a different host, also import './LandingV3.css' there.
 
@@ -805,6 +805,32 @@ export function PricingV3({ onUploadClick, isBusy }) {
         </div>
       </div>
     </section>
+  );
+}
+
+/* ============ STICKY MOBILE CTA ============ */
+export function StickyMobileCtaV3({ onUploadClick, isBusy }) {
+  const [dismissed, setDismissed] = useState(false);
+  if (dismissed) return null;
+  return (
+    <aside className="sticky-mobile-cta" role="region" aria-label="Audit your bill">
+      <button
+        type="button"
+        onClick={onUploadClick}
+        disabled={isBusy}
+        className="sticky-mobile-cta__btn"
+      >
+        {isBusy ? 'Working…' : 'Audit your bill — $39 →'}
+      </button>
+      <button
+        type="button"
+        onClick={() => setDismissed(true)}
+        className="sticky-mobile-cta__close"
+        aria-label="Dismiss this banner"
+      >
+        ×
+      </button>
+    </aside>
   );
 }
 
