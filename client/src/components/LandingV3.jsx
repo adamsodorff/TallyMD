@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { trackEvent } from '../lib/track';
 // Note: LandingV3.css is imported by App.jsx (after App.css) to control cascade order.
 // If you use these components in a different host, also import './LandingV3.css' there.
 
@@ -38,7 +39,7 @@ export function NavV3({ onUploadClick }) {
           <a href="/blog" className="nav-link">Blog</a>
           <button
             type="button"
-            onClick={onUploadClick}
+            onClick={() => { trackEvent('nav_cta_click'); onUploadClick(); }}
             className="btn-ink"
             style={{ border: 'none', cursor: 'pointer', font: 'inherit' }}
           >
@@ -91,14 +92,20 @@ export function HeroV3({ onUploadClick, isBusy }) {
             <div className="hero-cta-row">
               <button
                 type="button"
-                onClick={onUploadClick}
+                onClick={() => { trackEvent('hero_cta_click'); onUploadClick(); }}
                 disabled={isBusy}
                 className="btn-ink"
                 style={{ border: 'none', cursor: isBusy ? 'wait' : 'pointer', font: 'inherit' }}
               >
                 {isBusy ? 'Working…' : 'Upload your bill →'}
               </button>
-              <a href="/sample-report.pdf" className="secondary-link" target="_blank" rel="noopener">See a real audit report (PDF) →</a>
+              <a
+                href="/sample-report.pdf"
+                className="secondary-link"
+                target="_blank"
+                rel="noopener"
+                onClick={() => trackEvent('sample_pdf_click')}
+              >See a real audit report (PDF) →</a>
             </div>
             <p className="hero-footnote">
               No account required · Files deleted after audit · Stripe-secured payment
@@ -597,7 +604,7 @@ export function FAQV3() {
         </p>
 
         <div className="faq-list">
-          <details className="faq-item">
+          <details className="faq-item" onToggle={(e) => { if (e.currentTarget.open) trackEvent('faq_expand', { question_id: e.currentTarget.querySelector('.faq-num')?.textContent || '?' }); }}>
             <summary>
               <span className="faq-num">01</span>
               <span>What kinds of bills work best for this?</span>
@@ -610,7 +617,7 @@ export function FAQV3() {
             </div>
           </details>
 
-          <details className="faq-item">
+          <details className="faq-item" onToggle={(e) => { if (e.currentTarget.open) trackEvent('faq_expand', { question_id: e.currentTarget.querySelector('.faq-num')?.textContent || '?' }); }}>
             <summary>
               <span className="faq-num">02</span>
               <span>What if you don't find anything worth disputing?</span>
@@ -623,7 +630,7 @@ export function FAQV3() {
             </div>
           </details>
 
-          <details className="faq-item">
+          <details className="faq-item" onToggle={(e) => { if (e.currentTarget.open) trackEvent('faq_expand', { question_id: e.currentTarget.querySelector('.faq-num')?.textContent || '?' }); }}>
             <summary>
               <span className="faq-num">03</span>
               <span>How is this different from Resolve, CareRoute, or other negotiation services?</span>
@@ -636,7 +643,7 @@ export function FAQV3() {
             </div>
           </details>
 
-          <details className="faq-item">
+          <details className="faq-item" onToggle={(e) => { if (e.currentTarget.open) trackEvent('faq_expand', { question_id: e.currentTarget.querySelector('.faq-num')?.textContent || '?' }); }}>
             <summary>
               <span className="faq-num">04</span>
               <span>I already paid the bill. Can I still dispute?</span>
@@ -648,7 +655,7 @@ export function FAQV3() {
             </div>
           </details>
 
-          <details className="faq-item">
+          <details className="faq-item" onToggle={(e) => { if (e.currentTarget.open) trackEvent('faq_expand', { question_id: e.currentTarget.querySelector('.faq-num')?.textContent || '?' }); }}>
             <summary>
               <span className="faq-num">05</span>
               <span>What happens if the hospital just ignores my dispute letter?</span>
@@ -665,7 +672,7 @@ export function FAQV3() {
             </div>
           </details>
 
-          <details className="faq-item">
+          <details className="faq-item" onToggle={(e) => { if (e.currentTarget.open) trackEvent('faq_expand', { question_id: e.currentTarget.querySelector('.faq-num')?.textContent || '?' }); }}>
             <summary>
               <span className="faq-num">06</span>
               <span>Is my bill private? What happens to it after the audit?</span>
@@ -678,7 +685,7 @@ export function FAQV3() {
             </div>
           </details>
 
-          <details className="faq-item">
+          <details className="faq-item" onToggle={(e) => { if (e.currentTarget.open) trackEvent('faq_expand', { question_id: e.currentTarget.querySelector('.faq-num')?.textContent || '?' }); }}>
             <summary>
               <span className="faq-num">07</span>
               <span>Can you guarantee I'll save money?</span>
@@ -690,7 +697,7 @@ export function FAQV3() {
             </div>
           </details>
 
-          <details className="faq-item">
+          <details className="faq-item" onToggle={(e) => { if (e.currentTarget.open) trackEvent('faq_expand', { question_id: e.currentTarget.querySelector('.faq-num')?.textContent || '?' }); }}>
             <summary>
               <span className="faq-num">08</span>
               <span>Are you affiliated with my hospital, insurance, or any third party?</span>
@@ -702,7 +709,7 @@ export function FAQV3() {
             </div>
           </details>
 
-          <details className="faq-item">
+          <details className="faq-item" onToggle={(e) => { if (e.currentTarget.open) trackEvent('faq_expand', { question_id: e.currentTarget.querySelector('.faq-num')?.textContent || '?' }); }}>
             <summary>
               <span className="faq-num">09</span>
               <span>Is this legal advice?</span>
@@ -790,7 +797,7 @@ export function PricingV3({ onUploadClick, isBusy }) {
 
             <button
               type="button"
-              onClick={onUploadClick}
+              onClick={() => { trackEvent('pricing_cta_click'); onUploadClick(); }}
               disabled={isBusy}
               className="invoice-cta"
               style={{ border: 'none', cursor: isBusy ? 'wait' : 'pointer', font: 'inherit' }}
@@ -816,7 +823,7 @@ export function StickyMobileCtaV3({ onUploadClick, isBusy }) {
     <aside className="sticky-mobile-cta" role="region" aria-label="Audit your bill">
       <button
         type="button"
-        onClick={onUploadClick}
+        onClick={() => { trackEvent('sticky_mobile_cta_click'); onUploadClick(); }}
         disabled={isBusy}
         className="sticky-mobile-cta__btn"
       >

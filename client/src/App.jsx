@@ -27,6 +27,9 @@ import {
 } from './components/LandingV3'
 import { streamSSE } from './lib/sse'
 import { trackLead, trackInitiateCheckout, trackPurchase, trackViewContent } from './lib/fbq'
+import { trackEvent } from './lib/track'
+import { useScrollDepth } from './lib/scrollDepth'
+import { useGlobalClickTracking } from './lib/clickTracking'
 import './App.css'
 import './components/LandingV3.css'
 
@@ -106,9 +109,15 @@ function App() {
   const abortRef = useRef(null)
   const fileInputRef = useRef(null)
 
+  // Wire scroll-depth + outbound/inline-CTA click tracking on every route.
+  // useScrollDepth keys on the current path so it resets per navigation.
+  useScrollDepth(typeof window !== 'undefined' ? window.location.pathname : '/')
+  useGlobalClickTracking()
+
   // Trigger the hidden file input — wired to every "Upload your bill" CTA on the page.
   const triggerUpload = () => {
     if (isBusy) return
+    trackEvent('file_picker_opened', { path: typeof window !== 'undefined' ? window.location.pathname : '/' })
     fileInputRef.current?.click()
   }
 
@@ -118,6 +127,11 @@ function App() {
     e.target.value = ''
     if (!file) return
 
+    trackEvent('file_selected', {
+      file_size_kb: Math.round(file.size / 1024),
+      file_type: file.type || 'unknown',
+    })
+
     // Mobile users tap the CTA at the bottom of the hero; the OS file
     // picker takes over and on dismissal they're still scrolled where
     // they were. Snap to top so AnalysisStatus is in viewport when
@@ -125,6 +139,7 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'auto' })
 
     if (file.size > MAX_FILE_BYTES) {
+      trackEvent('error_encountered', { error_type: 'file_too_large', path: window.location.pathname })
       setError(`File too large. Maximum size is ${Math.round(MAX_FILE_BYTES / 1024 / 1024)} MB.`)
       setStage(STAGES.ERROR)
       return
@@ -153,8 +168,27 @@ function App() {
   useEffect(() => {
     if (stage === STAGES.DONE && analysisId) {
       trackLead(analysisId)
+      // Custom funnel event with finding counts so we can read where
+      // bills fall out — clean audits vs. paying conversions.
+      const errors = (analysisText.match(/🚨/g) || []).length
+      const isZero = errors === 0
+      trackEvent('audit_completed', {
+        analysis_id: analysisId,
+        findings_count: errors,
+        zero_findings: isZero,
+      })
+      if (isZero) {
+        trackEvent('audit_zero_findings', { analysis_id: analysisId })
+      }
     }
-  }, [stage, analysisId])
+  }, [stage, analysisId, analysisText])
+
+  // ---- Fire dispute_letter_viewed when unlock completes ----
+  useEffect(() => {
+    if (isPaid && analysisId) {
+      trackEvent('dispute_letter_viewed', { analysis_id: analysisId })
+    }
+  }, [isPaid, analysisId])
 
   // ---- On mount: handle Stripe redirect return ----
   useEffect(() => {
@@ -207,11 +241,13 @@ function App() {
         // the pair. trackPurchase() is sessionStorage-deduped so a
         // page refresh after the redirect doesn't double-fire.
         trackPurchase(id)
+        trackEvent('purchase_completed', { value: 39, currency: 'USD' })
         setIsPaid(true)
         clearAnalysis(id)
       }
     } catch {
       // Even if verify fails, we still show unlocked — webhook will catch up
+      trackEvent('error_encountered', { error_type: 'verify_payment_failed', path: window.location.pathname })
       setIsPaid(true)
     }
   }
@@ -261,6 +297,7 @@ function App() {
       // Browser InitiateCheckout. Server CAPI fires its own with the
       // same eventID (ic-${analysisId}); Meta dedupes the pair.
       trackInitiateCheckout(analysisId)
+      trackEvent('stripe_checkout_opened', { analysis_id: analysisId })
 
       window.location.href = data.url
     } catch (err) {
@@ -283,6 +320,7 @@ function App() {
     setIsPaid(false)
     setPaymentBanner(null)
     setStage(STAGES.UPLOADING)
+    trackEvent('audit_started', { file_type: file.type || 'unknown' })
 
     const form = new FormData()
     form.append('file', file)
@@ -319,8 +357,11 @@ function App() {
           onAnalysisId: (m) => setAnalysisId(m.analysisId),
           onMode: (m) => setIsDemo(Boolean(m.demo)),
           onDelta: (chunk) => setAnalysisText(prev => prev + chunk),
-          onDone: () => setStage(STAGES.DONE),
+          onDone: () => {
+            setStage(STAGES.DONE)
+          },
           onError: (msg) => {
+            trackEvent('error_encountered', { error_type: 'audit_stream_failed', path: window.location.pathname })
             setError(msg)
             setStage(STAGES.ERROR)
           },
