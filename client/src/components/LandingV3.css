@@ -225,18 +225,9 @@
     font-style: italic;
     font-weight: 400;
     color: var(--audit-red);
-    position: relative;
-  }
-  .hero h1 em::after {
-    content: '';
-    position: absolute;
-    left: -0.05em;
-    right: -0.05em;
-    bottom: 0.08em;
-    height: 0.18em;
-    background: var(--highlight);
-    z-index: -1;
-    transform: rotate(-0.6deg);
+    background-image: linear-gradient(transparent 72%, var(--highlight) 72%, var(--highlight) 92%, transparent 92%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   .hero-lede {
