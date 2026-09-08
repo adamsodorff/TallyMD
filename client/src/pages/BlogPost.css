@@ -195,7 +195,7 @@
   justify-content: space-between;
   gap: 22px;
   padding: 18px 24px;
-  margin: 0 0 36px;
+  margin: 0 auto 36px;
   background: var(--paper-deep);
   border: 1px solid var(--rule);
   border-left: 4px solid var(--audit-red);
